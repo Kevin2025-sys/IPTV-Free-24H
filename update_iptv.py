@@ -200,11 +200,11 @@ def main():
     for k in keys:
         lines = final[k][:3]
         for idx, e in enumerate(lines):
-            sel.append(f'#EXTINF:-1 tvg-name="{esc(e["name"])}" group-title="{esc(e["group"])}",{e["name"]}')
-            sel.append(e['url']) if idx == 0 else None
-            alll.append(f'#EXTINF:-1 tvg-name="{esc(e["name"])}" group-title="{esc(e["group"])}",{e["name"]}')
-            alll.append(e['url'])
-    open(os.path.join(ROOT, 'playlist.m3u'), 'w', encoding='utf-8').write('\n'.join(x for x in sel if x is not None) + '\n')
+            item = [f'#EXTINF:-1 tvg-name="{esc(e["name"])}" group-title="{esc(e["group"])}",{e["name"]}', e['url']]
+            alll += item
+            if idx == 0:
+                sel += item
+    open(os.path.join(ROOT, 'playlist.m3u'), 'w', encoding='utf-8').write('\n'.join(sel) + '\n')
     open(os.path.join(ROOT, 'playlist_all.m3u'), 'w', encoding='utf-8').write('\n'.join(alll) + '\n')
     n_ch = len(keys)
     n_line = sum(len(final[k][:3]) for k in keys)
