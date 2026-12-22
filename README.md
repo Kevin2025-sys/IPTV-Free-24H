@@ -4,7 +4,7 @@
 
 [![自动更新](https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/workflows/update.yml/badge.svg)](https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/workflows/update.yml)
 
-<!-- STATS -->最近自动更新：2026-12-22 07:40 UTC ｜ 频道 45 个 ｜ 线路 47 条<!-- /STATS -->
+<!-- STATS -->最近自动更新：2026-12-22 07:58 UTC ｜ 频道 487 个 ｜ 线路 541 条<!-- /STATS -->
 
 ## 快速使用
 
