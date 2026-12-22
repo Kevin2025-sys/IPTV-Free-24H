@@ -6,7 +6,7 @@
 3) 用 ffprobe 实测每条候选（可解码 + 非 VOD），并保留原有可用线路；
 4) 生成 playlist.m3u（每频道一条最优线路）和 playlist_all.m3u（含备用线路）。
 """
-import os, re, ssl, sys, json, time, subprocess, urllib.request, urllib.parse, collections
+import os, re, ssl, sys, json, time, subprocess, urllib.request, urllib.parse, collections, tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +56,11 @@ CURATED += [
     ('广东频道', '广州南国都市', 'https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8'),
 ]
 
+# catvod 直播源（每次运行重新拉取，自动过滤无信号/Logo 占位流；URL 内含时效参数，需持续刷新）
+CATVOD_URL = 'https://live.catvod.com/?tk=b44af77f61b0d44124e437d28a455370'
+# catvod 自家占位画面的 dHash（www.catvod.com 猫头 Logo），用于识别不可用频道的占位流
+CATVOD_PHASH = 1267058320585654665556810373433048280783877347073581988365823743841602702361
+
 UPSTREAM = [
     'https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8',
     'https://iptv-org.github.io/iptv/countries/cn.m3u',
@@ -67,7 +72,7 @@ UPSTREAM = [
 ]
 TARGET = re.compile(r'CCTV|央视|CGTN|凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线新闻|無綫新聞|TVB|RTHK|港台|'
                     r'澳门|澳門|澳视|澳視|澳廣視|TDM|Macau|广东|廣東|珠江|广州|廣州|深圳|大湾区|大灣區|南方卫视|南方衛視', re.I)
-BAD_HOST = ('catvod.com', 'jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '223.110.',
+BAD_HOST = ('jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '223.110.',
             'hkdtmb', 'chinamobile', 'l68.fun', '101.35.240.114', '221.7.175.154',
             'epg.pw', 'files4.ott.pm')
 
@@ -75,16 +80,49 @@ BAD_HOST = ('catvod.com', 'jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '
 def canon_name(name):
     """把上游名单里的同频道不同写法归并，避免重复频道。"""
     n = (name or '').strip()
-    m = re.search(r'(RTHK\s*TV\s*3[1-5]|港台電視3[1-5]|港台电视3[1-5])', n, re.I)
+    m = re.search(r'(RTHK\s*TV\s*3[1-5]|RHK\s*3[1-5]|港台電視3[1-5]|港台电视3[1-5])', n, re.I)
     if m:
         d = re.search(r'3[1-5]', m.group(1)).group(0)
         return f'港台电视{d}'
-    if re.search(r'鳳凰資訊|凤凰资讯', n):
+    if re.search(r'鳳凰資訊|凤凰资讯|鳳凰资讯', n):
         return '凤凰卫视资讯台'
+    if re.search(r'鳳凰香港|凤凰香港', n):
+        return '凤凰卫视香港台'
     if re.search(r'鳳凰中文|凤凰中文', n):
         return '凤凰卫视中文台'
+    if re.search(r'^凤凰卫视$|^鳳凰衛視$', n):
+        return '凤凰卫视中文台'
+    if re.search(r'iNews|互動新聞|互动新闻', n, re.I):
+        return '无线新闻台'
     if re.search(r'TVBS[\s\-]*Asia|TVBS亞洲|TVBS亚洲', n, re.I):
         return 'TVBS 亚洲'
+    if re.search(r'^珍珠台$', n):
+        return '明珠台'
+    if re.search(r'8K', n, re.I) and re.search(r'CCTV', n, re.I):
+        return 'CCTV-8K 超高清'
+    if re.search(r'^CCTV[\s\-_]*16\s*[\(（]?\s*4K', n, re.I):
+        return 'CCTV-16 4K'
+    if re.search(r'^CCTV[\s\-_]*4K', n, re.I):
+        return 'CCTV-4K 超高清'
+    m = re.match(r'^CGTN', n, re.I)
+    if m:
+        rest = re.sub(r'^CGTN[\s\-_]*', '', n).strip()
+        rest = re.sub(r'[\(（]?(外語|外语)?紀錄|纪录$', '纪录', rest)
+        cmap = {'': '英语', '英语': '英语', '纪录': '记录', '记录': '记录', '西班牙语': '西语', '西语': '西语',
+                '阿拉伯语': '阿语', '阿语': '阿语', '法语': '法语', '俄语': '俄语'}
+        return 'CGTN' + cmap.get(rest, rest)
+    if re.match(r'^CCTV[\s\-_]*第一剧场', n):
+        return 'CCTV 第一剧场'
+    if re.match(r'^CCTV[\s\-_]*风云剧场', n):
+        return 'CCTV 风云剧场'
+    if re.match(r'^CCTV[\s\-_]*怀旧剧场', n):
+        return 'CCTV 怀旧剧场'
+    if n in ('CETV1', 'CETV-1', '中国教育', '中国教育1', '中国教育电视台1'):
+        return 'CETV-1 中国教育'
+    if n in ('国学', '国学频道'):
+        return '国学频道'
+    if n in ('西藏卫视',):
+        return '西藏卫视（中文）'
     m = re.match(r'^CCTV[\s\-_]*(\d+)(\+)?', n, re.I)
     if m:
         num, plus = m.group(1), m.group(2)
@@ -111,7 +149,119 @@ def canon_name(name):
     return n
 
 
-GROUP_ORDER = ['央视频道', '卫视频道', '广东频道', '地方频道', '港澳台频道', '影视剧场']
+# 分组排列顺序：央视 → 港澳台 → 广东 → 卫视（中文）→ 地方/影视 → 英文台 → 其他语种
+GROUP_ORDER = ['央视频道', '港澳台频道', '广东频道', '卫视频道', '地方频道', '影视剧场', '英文频道']
+EN_GROUPS = {'英文频道', '国际·UK', '国际·USA', '国际·Canada', '国际·Australia', '国际·Ireland',
+             '国际·News', '国际·Documentaries (EN)', '国际·Music (EN)'}
+
+
+def natkey(s):
+    return [int(t) if t.isdigit() else (t or '').lower() for t in re.split(r'(\d+)', s or '')]
+
+
+CATVOD_SKIP_GROUPS = {'一起看', '原创IP', '轮播', '电视剧', '电影', '动漫', '解说', '综艺', '最新',
+                      '📢 温馨提示', '体育赛事', '咪视通', '印尼甲', '孟加拉杯', '澳女篮'}
+
+
+def catvod_group(raw_group, name):
+    """把 catvod 直播源的分组映射到本项目分组；返回 None 表示不收录。"""
+    g = raw_group or ''
+    n = name or ''
+    if n.startswith('CCTV ') and n.endswith('剧场'):
+        return '影视剧场'
+    if n in ('CETV-1 中国教育', '国学频道', '中国气象'):
+        return '地方频道'
+    if re.match(r'^(CCTV|CGTN)', n) or n.startswith(('中国教育', '中国气象')):
+        return '央视频道'
+    if re.search(r'凤凰|翡翠|明珠|无线|TVB|港台|澳门|ViuTV', n) or g in ('香港', '台湾'):
+        return '港澳台频道'
+    if re.search(r'广东|深圳|广州|珠江|大湾区', n) and (re.search(r'卫视|广东|深圳|广州|珠江|大湾区', n)):
+        return '广东频道'
+    if n.endswith('卫视'):
+        return '卫视频道'
+    if g in ('央视频道', '央视频', '央视', '央视APP', '央视APP2', '央视TV', '央视网', '央视频WEB'):
+        if re.search(r'剧场|影院|电影|轮播|纪录', n):
+            return None
+        return '卫视频道'
+    if g in ('卫视频道', '卫视'):
+        return '卫视频道'
+    if g in ('地方频道', '中国', '其它频道'):
+        if re.search(r'轮播|影视|影厅|电影|CHC|剧场|巡礼|放映|经典|新片|赛事', n):
+            return None
+        return '地方频道'
+    if g == '新闻频道':
+        return '港澳台频道' if re.search(r'[\u4e00-\u9fff]', n) and not re.search(r'CCTV|CGTN', n) else '英文频道'
+    if g in ('英国',):
+        return '英文频道'
+    if g in ('纪录频道', '电影频道', '儿童频道', '体育频道'):
+        return '港澳台频道' if re.search(r'[\u4e00-\u9fff]', n) else '英文频道'
+    if g in ('Singapore',):
+        if re.search(r'Channel\s*5|CNA|NewsAsia|Channel\s*NewsAsia', n, re.I):
+            return '英文频道'
+        return '其他语种·新加坡'
+    if g in ('新加坡', '马来西亚', '菲律宾', '印度尼西亚', '印度', '泰国', '韩国', '日本', '越南'):
+        cmap = {'新加坡': '新加坡', '马来西亚': '马来西亚', '菲律宾': '菲律宾', '印度尼西亚': '印尼',
+                '印度': '印度', '泰国': '泰国', '韩国': '韩国', '日本': '日本', '越南': '越南'}
+        return f'其他语种·{cmap[g]}'
+    return None
+
+
+def parse_catvod(text):
+    """从 catvod 大列表里筛选直播电视频道（排除点播/轮播/占位与备份线路），每个频道最多保留 2 条候选。"""
+    out = []
+    seen_key = collections.Counter()
+    seen_url = set()
+    for e in parse_m3u(text, 'catvod'):
+        g = e.get('group', '')
+        raw = e.get('name', '')
+        if g in CATVOD_SKIP_GROUPS or not e.get('url'):
+            continue
+        if re.search(r'back\s*up|備\s*[:：]|备用|测试|轮播|影厅|点播', raw, re.I):
+            continue
+        name = canon_name(raw)
+        tg = catvod_group(g, name)
+        if not tg:
+            continue
+        k = (tg, name)
+        if seen_key[k] >= 2 or e['url'] in seen_url:
+            continue
+        seen_key[k] += 1
+        seen_url.add(e['url'])
+        out.append({'group': tg, 'name': name, 'url': e['url'], 'src': 'catvod', 'raw_group': g})
+    return out
+
+
+def dhash_img(im):
+    im = im.convert('L').resize((17, 16))
+    px = list(im.getdata())
+    bits = 0
+    for r in range(16):
+        for c in range(16):
+            bits = (bits << 1) | (1 if px[r * 17 + c] > px[r * 17 + c + 1] else 0)
+    return bits
+
+
+def catvod_is_placeholder(url):
+    """抽取 catvod 流首帧，判断是否为 catvod 自家 Logo 占位画面（不可用）。"""
+    fd, tp = tempfile.mkstemp(suffix='.jpg')
+    os.close(fd)
+    try:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-user_agent', UA,
+                        '-headers', 'Referer: https://live.catvod.com/\r\n', '-rw_timeout', '10000000',
+                        '-i', url, '-frames:v', '1', '-vf', 'scale=160:90', '-q:v', '6', tp],
+                       capture_output=True, timeout=18)
+        if not os.path.exists(tp) or os.path.getsize(tp) < 500:
+            return True
+        from PIL import Image
+        dist = bin(dhash_img(Image.open(tp)) ^ CATVOD_PHASH).count('1')
+        return dist <= 30
+    except Exception:
+        return True
+    finally:
+        try:
+            os.remove(tp)
+        except Exception:
+            pass
 
 # 24 小时必需频道检查清单：每次运行都会确认下列频道是否有可播放线路；
 # 缺失时会自动从上游公开列表补充搜索候选并实测，仍不可用的在 STATUS.md 中标记。
@@ -119,7 +269,7 @@ REQUIRED = (
     [('央视频道', f'CCTV-{i} {s}') for i, s in [
         (1, '综合'), (2, '财经'), (3, '综艺'), (4, '中文国际'), (5, '体育'), (6, '电影'), (7, '国防军事'),
         (8, '电视剧'), (9, '纪录'), (10, '科教'), (11, '戏曲'), (12, '社会与法'), (13, '新闻'), (14, '少儿'),
-        (15, '音乐'), (17, '农业农村')]] + [('央视频道', 'CCTV-5+ 体育赛事')]
+        (15, '音乐'), (16, '奥林匹克'), (17, '农业农村')]] + [('央视频道', 'CCTV-5+ 体育赛事')]
     + [('港澳台频道', n) for n in ['凤凰卫视中文台', '凤凰卫视资讯台', '凤凰卫视香港台', '翡翠台', '明珠台',
                                  '无线新闻台', 'TVB Plus', 'TVB星河', '港台电视31', '港台电视32', '澳门澳视澳门']]
     + [('广东频道', n) for n in ['广东卫视', '深圳卫视', '广东珠江', '广东体育', '广东新闻', '广东公共', '广东影视',
@@ -146,7 +296,7 @@ def parse_m3u(text, src):
     return out
 
 
-def probe(url):
+def probe(url, catvod=False):
     """返回 (ok, width, height, codec, reason)"""
     if not url.startswith(('http://', 'https://')):
         return (False, 0, 0, '', 'scheme')
@@ -173,6 +323,8 @@ def probe(url):
         d = json.loads(r.stdout.decode('utf-8', 'ignore') or '{}')
         if d.get('streams') and d['streams'][0].get('width'):
             s = d['streams'][0]
+            if (catvod or 'catvod.com' in url) and catvod_is_placeholder(url):
+                return (False, 0, 0, '', 'catvod-placeholder')
             return (True, int(s['width']), int(s['height']), s.get('codec_name', ''), 'ok')
         return (False, 0, 0, '', 'no video')
     except subprocess.TimeoutExpired:
@@ -206,6 +358,14 @@ def main():
             print('fetched', url, len(cands), flush=True)
         except Exception as ex:
             print('fetch fail', url, type(ex).__name__, ex, flush=True)
+    # catvod 直播源：每次运行重新拉取并做去占位检测
+    try:
+        st, final_u, body = http_get(CATVOD_URL, timeout=30, maxb=6_000_000)
+        ce = parse_catvod(body.decode('utf-8', 'ignore'))
+        cands += ce
+        print('fetched catvod candidates', len(ce), flush=True)
+    except Exception as ex:
+        print('fetch fail catvod', type(ex).__name__, ex, flush=True)
 
     # 按 URL 去重，优先采用 CURATED / 已有标签名
     by_url = collections.OrderedDict()
@@ -219,7 +379,12 @@ def main():
 
     def work(u):
         time.sleep(0.02)
-        return u, probe(u)
+        is_cv = 'catvod.com' in u
+        r = probe(u, catvod=is_cv)
+        if is_cv and not r[0]:
+            time.sleep(0.4)
+            r = probe(u, catvod=True)
+        return u, r
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = [ex.submit(work, u) for u in urls]
@@ -234,7 +399,9 @@ def main():
             continue
         c = by_url[u]
         g = c['group'] or '其他频道'
-        if c.get('src') == 'upstream':
+        if c.get('src') == 'catvod':
+            g = c.get('group') or g
+        elif c.get('src') == 'upstream':
             nm = c['name']
             if nm.startswith(('CCTV', 'CGTN')):
                 g = '央视频道'
@@ -260,13 +427,35 @@ def main():
             final[k] = [{'group': k[0], 'name': k[1], 'url': e['url'], 'width': 0, 'height': 0, 'codec': '', 'ms': 0}
                         for e in lst[:3]]
 
+    def cctv_rank(n):
+        if n.startswith('CCTV-4K'):
+            return (95, 0, natkey(n))
+        if n.startswith('CCTV-8K'):
+            return (96, 0, natkey(n))
+        if n.startswith('CCTV+'):
+            return (97, 0, natkey(n))
+        m = re.match(r'^CCTV-(\d+)(\+)?', n)
+        if m:
+            num = int(m.group(1))
+            var = 1 if m.group(2) else 0
+            if ' 4K' in n or n.endswith('4K'):
+                var = 2
+            return (num, var, natkey(n))
+        if n.startswith('CGTN'):
+            return (200, 0, natkey(n))
+        return (300, 0, natkey(n))
+
     def gkey(k):
-        g = k[0]
+        g, n = k[0], k[1]
         if g in GROUP_ORDER:
-            return (0, GROUP_ORDER.index(g), k[1])
+            return (0, GROUP_ORDER.index(g), cctv_rank(n) if g == '央视频道' else natkey(n))
+        if g in EN_GROUPS or (g.startswith('英文')):
+            return (1, 0 if g == '英文频道' else 1, g, natkey(n))
+        if g.startswith('其他语种'):
+            return (2, 1, g, natkey(n))
         if g.startswith('国际·'):
-            return (1, 0, g, k[1])
-        return (2, 0, g, k[1])
+            return (2, 0, g, natkey(n))
+        return (3, 0, g, natkey(n))
 
     keys = sorted(final, key=gkey)
 
