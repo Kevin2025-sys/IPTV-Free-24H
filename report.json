@@ -1,18 +1,16 @@
 {
- "updated_at": "2026-12-22 07:58 UTC",
- "updated_at_cn": "2026-12-22 15:58 北京时间",
- "run_url": "https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/runs/51003477336",
- "channels": 487,
- "lines": 541,
- "required_total": 40,
- "required_ok": 29,
+ "updated_at": "2026-12-22 13:36 UTC",
+ "updated_at_cn": "2026-12-22 21:36 北京时间",
+ "run_url": "https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/runs/51068223626",
+ "channels": 511,
+ "lines": 593,
+ "required_total": 41,
+ "required_ok": 32,
  "missing": [
   "凤凰卫视香港台",
-  "无线新闻台",
   "港台电视32",
   "澳门澳视澳门",
   "广东珠江",
-  "广东体育",
   "广东公共",
   "广东影视",
   "广东少儿",
@@ -157,6 +155,15 @@
   },
   {
    "group": "央视频道",
+   "name": "CCTV-16 奥林匹克",
+   "ok": true,
+   "lines": 3,
+   "url": "https://iptv.catvod.com/catvods/cctv16.m3u8?h=884590f3f8d5cca4551d01e4200bb2fa&e=1829467027",
+   "host": "iptv.catvod.com",
+   "resolution": "1920x1080"
+  },
+  {
+   "group": "央视频道",
    "name": "CCTV-17 农业农村",
    "ok": true,
    "lines": 3,
@@ -177,7 +184,7 @@
    "group": "港澳台频道",
    "name": "凤凰卫视中文台",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://cdn3.indevs.in/stream/live/fhzw/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -221,11 +228,11 @@
   {
    "group": "港澳台频道",
    "name": "无线新闻台",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "https://live.i-news.tv/hls/stream.m3u8",
+   "host": "live.i-news.tv",
+   "resolution": "1280x720"
   },
   {
    "group": "港澳台频道",
@@ -240,7 +247,7 @@
    "group": "港澳台频道",
    "name": "TVB星河",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://cdn3.indevs.in/stream/live/tvbxh/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -285,7 +292,7 @@
    "group": "广东频道",
    "name": "深圳卫视",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8",
    "host": "shangyan-livod-cdn.cmsrict.com",
    "resolution": "1920x1080"
@@ -302,11 +309,11 @@
   {
    "group": "广东频道",
    "name": "广东体育",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://218.13.170.98:9901/tsfile/live/0019_1.m3u8",
+   "host": "218.13.170.98:9901",
+   "resolution": "1920x1080"
   },
   {
    "group": "广东频道",
@@ -366,18 +373,18 @@
    "group": "广东频道",
    "name": "广州综合",
    "ok": true,
-   "lines": 2,
-   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
-   "host": "tencentplaybusiness.gztv.com",
+   "lines": 1,
+   "url": "http://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=c8dbe86d6f86eb1a21999ab479fd5667&txTime=18d3c4690e8",
+   "host": "tencentplay.gztv.com",
    "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广州新闻",
    "ok": true,
-   "lines": 2,
-   "url": "https://tencentplaybusiness.gztv.com/live/xinwen.m3u8",
-   "host": "tencentplaybusiness.gztv.com",
+   "lines": 1,
+   "url": "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3",
+   "host": "tencentplay.gztv.com",
    "resolution": "1280x720"
   }
  ]
