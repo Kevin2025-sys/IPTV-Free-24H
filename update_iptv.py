@@ -60,7 +60,24 @@ UPSTREAM = [
 ]
 TARGET = re.compile(r'凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线新闻|無綫新聞|TVB|RTHK|港台|澳门|澳門|澳视|澳視|澳廣視|TDM|Macau|大湾区|广东卫视|广东珠江', re.I)
 BAD_HOST = ('catvod.com', 'jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '223.110.',
-            'hkdtmb', 'chinamobile', 'l68.fun', '101.35.240.114', '221.7.175.154')
+            'hkdtmb', 'chinamobile', 'l68.fun', '101.35.240.114', '221.7.175.154',
+            'epg.pw', 'files4.ott.pm')
+
+
+def canon_name(name):
+    """把上游名单里的同频道不同写法归并，避免重复频道。"""
+    n = (name or '').strip()
+    m = re.search(r'(RTHK\s*TV\s*3[1-5]|港台電視3[1-5]|港台电视3[1-5])', n, re.I)
+    if m:
+        d = re.search(r'3[1-5]', m.group(1)).group(0)
+        return f'港台电视{d}'
+    if re.search(r'鳳凰資訊|凤凰资讯', n):
+        return '凤凰卫视资讯台'
+    if re.search(r'鳳凰中文|凤凰中文', n):
+        return '凤凰卫视中文台'
+    if re.search(r'TVBS[\s\-]*Asia|TVBS亞洲|TVBS亚洲', n, re.I):
+        return 'TVBS 亚洲'
+    return n
 GROUP_ORDER = ['央视频道', '卫视频道', '地方频道', '港澳台频道', '影视剧场']
 
 
@@ -98,6 +115,8 @@ def probe(url):
             txt = body.decode('utf-8', 'ignore')
             if '#EXT-X-ENDLIST' in txt or '#EXT-X-PLAYLIST-TYPE:VOD' in txt:
                 return (False, 0, 0, '', 'VOD')
+            if 'nosignal' in txt.lower() or 'nosignal' in final.lower():
+                return (False, 0, 0, '', 'nosignal-placeholder')
     except Exception as e:
         return (False, 0, 0, '', type(e).__name__)
     try:
@@ -132,6 +151,7 @@ def main():
             st, final, body = http_get(url, timeout=20, maxb=3_000_000)
             for e in parse_m3u(body.decode('utf-8', 'ignore'), 'upstream'):
                 if e.get('url') and TARGET.search(e['name']):
+                    e['name'] = canon_name(e['name'])
                     cands.append(e)
             print('fetched', url, len(cands), flush=True)
         except Exception as ex:
