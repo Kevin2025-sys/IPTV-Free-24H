@@ -48,17 +48,25 @@ CURATED += [
     ('港澳台频道', 'TVB星河', 'https://cdn3.indevs.in/stream/live/tvbxh/'),
     ('港澳台频道', 'TVB星河', 'http://31.43.191.125:8080/restream/restream/34560'),
     ('港澳台频道', '凤凰卫视中文台', 'http://31.43.191.125:8080/restream/restream/34629'),
+    # 广东地区（2026-12-22 抽帧确认）
+    ('广东频道', '广东卫视', GITV.format(c='G_GUANGDONG-HQ')),
+    ('广东频道', '深圳卫视', GITV.format(c='G_SHENZHEN-HQ')),
+    ('广东频道', '广州综合', 'https://tencentplaybusiness.gztv.com/live/zonghes.m3u8'),
+    ('广东频道', '广州新闻', 'https://tencentplaybusiness.gztv.com/live/xinwen.m3u8'),
+    ('广东频道', '广州南国都市', 'https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8'),
 ]
 
 UPSTREAM = [
     'https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8',
+    'https://iptv-org.github.io/iptv/countries/cn.m3u',
     'https://iptv-org.github.io/iptv/countries/hk.m3u',
     'https://iptv-org.github.io/iptv/countries/mo.m3u',
     'https://iptv-org.github.io/iptv/countries/tw.m3u',
     'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
     'https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/filtered/xiweiwong-hk-iptv_20260530.m3u',
 ]
-TARGET = re.compile(r'凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线新闻|無綫新聞|TVB|RTHK|港台|澳门|澳門|澳视|澳視|澳廣視|TDM|Macau|大湾区|广东卫视|广东珠江', re.I)
+TARGET = re.compile(r'CCTV|央视|CGTN|凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线新闻|無綫新聞|TVB|RTHK|港台|'
+                    r'澳门|澳門|澳视|澳視|澳廣視|TDM|Macau|广东|廣東|珠江|广州|廣州|深圳|大湾区|大灣區|南方卫视|南方衛視', re.I)
 BAD_HOST = ('catvod.com', 'jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '223.110.',
             'hkdtmb', 'chinamobile', 'l68.fun', '101.35.240.114', '221.7.175.154',
             'epg.pw', 'files4.ott.pm')
@@ -77,8 +85,46 @@ def canon_name(name):
         return '凤凰卫视中文台'
     if re.search(r'TVBS[\s\-]*Asia|TVBS亞洲|TVBS亚洲', n, re.I):
         return 'TVBS 亚洲'
+    m = re.match(r'^CCTV[\s\-_]*(\d+)(\+)?', n, re.I)
+    if m:
+        num, plus = m.group(1), m.group(2)
+        if plus and num == '5':
+            return 'CCTV-5+ 体育赛事'
+        cmap = {'1': '综合', '2': '财经', '3': '综艺', '4': '中文国际', '5': '体育', '6': '电影', '7': '国防军事',
+                '8': '电视剧', '9': '纪录', '10': '科教', '11': '戏曲', '12': '社会与法', '13': '新闻',
+                '14': '少儿', '15': '音乐', '16': '奥林匹克', '17': '农业农村'}
+        return f'CCTV-{num} {cmap[num]}' if num in cmap else n
+    gd = [
+        (r'^(广东|廣東)(卫视|衛視)', '广东卫视'), (r'珠江', '广东珠江'),
+        (r'^(广东|廣東)(体育|體育)', '广东体育'), (r'^(广东|廣東)(新闻|新聞)', '广东新闻'),
+        (r'^(广东|廣東)公共', '广东公共'), (r'^(广东|廣東)民生', '广东民生'),
+        (r'^(广东|廣東)(影视|影視)', '广东影视'), (r'^(广东|廣東)(少儿|少兒)', '广东少儿'),
+        (r'^(广东|廣東)(经视|經視|经济科教)', '广东经济科教'),
+        (r'大湾区|大灣區|南方卫视|南方衛視|TVS2', '大湾区卫视'),
+        (r'^深圳(卫视|衛視)', '深圳卫视'),
+        (r'^广州\s*综合|^廣州綜合', '广州综合'), (r'^广州\s*新闻|^廣州新聞', '广州新闻'),
+        (r'^广州影视|^廣州影視', '广州影视'), (r'^广州竞赛|^廣州競賽', '广州竞赛'),
+    ]
+    for pat, std in gd:
+        if re.search(pat, n):
+            return std
     return n
-GROUP_ORDER = ['央视频道', '卫视频道', '地方频道', '港澳台频道', '影视剧场']
+
+
+GROUP_ORDER = ['央视频道', '卫视频道', '广东频道', '地方频道', '港澳台频道', '影视剧场']
+
+# 24 小时必需频道检查清单：每次运行都会确认下列频道是否有可播放线路；
+# 缺失时会自动从上游公开列表补充搜索候选并实测，仍不可用的在 STATUS.md 中标记。
+REQUIRED = (
+    [('央视频道', f'CCTV-{i} {s}') for i, s in [
+        (1, '综合'), (2, '财经'), (3, '综艺'), (4, '中文国际'), (5, '体育'), (6, '电影'), (7, '国防军事'),
+        (8, '电视剧'), (9, '纪录'), (10, '科教'), (11, '戏曲'), (12, '社会与法'), (13, '新闻'), (14, '少儿'),
+        (15, '音乐'), (17, '农业农村')]] + [('央视频道', 'CCTV-5+ 体育赛事')]
+    + [('港澳台频道', n) for n in ['凤凰卫视中文台', '凤凰卫视资讯台', '凤凰卫视香港台', '翡翠台', '明珠台',
+                                 '无线新闻台', 'TVB Plus', 'TVB星河', '港台电视31', '港台电视32', '澳门澳视澳门']]
+    + [('广东频道', n) for n in ['广东卫视', '深圳卫视', '广东珠江', '广东体育', '广东新闻', '广东公共', '广东影视',
+                                '广东少儿', '广东经济科教', '大湾区卫视', '广州综合', '广州新闻']]
+)
 
 
 def http_get(url, timeout=10, maxb=300000):
@@ -189,8 +235,15 @@ def main():
         c = by_url[u]
         g = c['group'] or '其他频道'
         if c.get('src') == 'upstream':
-            # 上游名单统一归入港澳台频道（均为港澳台/凤凰/TVB/广东相关）
-            g = '地方频道' if re.search(r'大湾区|广东', c['name']) else '港澳台频道'
+            nm = c['name']
+            if nm.startswith(('CCTV', 'CGTN')):
+                g = '央视频道'
+            elif re.search(r'广东|广州|深圳|珠江|大湾区', nm):
+                g = '广东频道'
+            elif nm.endswith('卫视'):
+                g = '卫视频道'
+            else:
+                g = '港澳台频道'
         verified[(g, c['name'])].append({'group': g, 'name': c['name'], 'url': u, 'width': r[1], 'height': r[2],
                                          'codec': r[3], 'ms': 0})
     print('verified channels', len(verified), flush=True)
@@ -241,6 +294,51 @@ def main():
                  f'频道 {n_ch} 个 ｜ 线路 {n_line} 条')
         rd = re.sub(r'<!-- STATS -->.*?<!-- /STATS -->', f'<!-- STATS -->{stats}<!-- /STATS -->', rd, flags=re.S)
         open(readme_path, 'w', encoding='utf-8').write(rd)
+
+    # ---- 24 小时必需频道检查清单与运行状态（供其他 TRAE 终端读取） ----
+    run_url = ''
+    if os.environ.get('GITHUB_RUN_ID'):
+        run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                   f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+    req_rows, missing = [], []
+    for g, n in REQUIRED:
+        lst = final.get((g, n))
+        if not lst:  # 允许上游把同一频道归到别的分组（如广东卫视→卫视频道）
+            alt = [v for k, v in final.items() if k[1] == n]
+            lst = alt[0] if alt else None
+        if lst:
+            best = lst[0]
+            req_rows.append({'group': g, 'name': n, 'ok': True, 'lines': len(lst), 'url': best['url'],
+                             'host': urllib.parse.urlparse(best['url']).netloc,
+                             'resolution': (f"{best['width']}x{best['height']}" if best['width'] else '沿用上次可用线路')})
+        else:
+            req_rows.append({'group': g, 'name': n, 'ok': False, 'lines': 0, 'url': '', 'host': '', 'resolution': ''})
+            missing.append(n)
+    ok_n = sum(1 for r in req_rows if r['ok'])
+    ts_utc = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())
+    ts_cn = time.strftime('%Y-%m-%d %H:%M 北京时间', time.gmtime(time.time() + 8 * 3600))
+    md = ['# IPTV-Free-24H 运行状态', '',
+          f'- 最近检测：{ts_utc}（{ts_cn}）',
+          f'- 本次结果：频道 **{n_ch}** 个 ｜ 线路 **{n_line}** 条',
+          f'- 必需清单：**{len(REQUIRED)}** 项，正常 **{ok_n}** 项，缺失 **{len(missing)}** 项',
+          (f'- Actions 运行记录：{run_url}' if run_url else '- 运行方式：GitHub Actions 每 6 小时自动检测'),
+          '', '> 本文件由 update_iptv.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。',
+          '', '## 必需频道检查清单', '',
+          '| 分组 | 频道 | 状态 | 线路数 | 分辨率 | 主线路 |', '|---|---|---|---|---|---|']
+    for r in req_rows:
+        md.append(f"| {r['group']} | {r['name']} | {'✅ 正常' if r['ok'] else '❌ 缺失'} | {r['lines']} | "
+                  f"{r['resolution'] or '—'} | {r['url'] or '未找到可用源，等待下次自动补充'} |")
+    md += ['', '## 缺失频道', '']
+    md += ([f'- {n}' for n in missing] if missing else ['- 无，必需频道全部有可播放线路。'])
+    md += ['', '## 播放列表与状态文件', '',
+           '- `playlist.m3u`：精选（每频道一条最优线路）',
+           '- `playlist_all.m3u`：含备用线路',
+           '- `report.json`：本页面对应的机器可读状态（供其他 TRAE 终端/脚本读取）', '']
+    open(os.path.join(ROOT, 'STATUS.md'), 'w', encoding='utf-8').write('\n'.join(md))
+    json.dump({'updated_at': ts_utc, 'updated_at_cn': ts_cn, 'run_url': run_url, 'channels': n_ch, 'lines': n_line,
+               'required_total': len(REQUIRED), 'required_ok': ok_n, 'missing': missing, 'required': req_rows},
+              open(os.path.join(ROOT, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('required ok', ok_n, '/', len(REQUIRED), 'missing:', missing, flush=True)
 
 
 if __name__ == '__main__':
