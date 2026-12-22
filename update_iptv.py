@@ -140,6 +140,10 @@ def main():
     prev_path = os.path.join(ROOT, 'playlist_all.m3u')
     if os.path.exists(prev_path):
         prev_entries = parse_m3u(open(prev_path, encoding='utf-8', errors='ignore').read(), 'prev')
+        # 归一化旧列表中的同频道写法，并剔除已知占位/失效主机（防止保底逻辑把坏源带回来）
+        for e in prev_entries:
+            e['name'] = canon_name(e['name'])
+        prev_entries = [e for e in prev_entries if e.get('url') and not any(b in e['url'] for b in BAD_HOST)]
 
     cands = []
     for g, n, u in CURATED:
