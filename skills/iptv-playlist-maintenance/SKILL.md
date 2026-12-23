@@ -23,10 +23,12 @@ description: "本机每日更新并推送 IPTV-Free-24H 播放列表：源检测
 | 本地 Git 仓库（脚本主目录） | `e:\Users\QDL\Desktop\迈戈系统说明书\IPTV-Free-24H` |
 | GitHub 仓库 | `https://github.com/Kevin2025-sys/IPTV-Free-24H`（分支 `main`） |
 | 更新主脚本 | `IPTV-Free-24H\local_update.py` |
+| GDTV 本地解析服务 | `IPTV-Free-24H\gdtv_proxy.mjs`（监听 `http://127.0.0.1:8765`，`/health` 状态） |
+| GDTV 服务启动/注册 | `IPTV-Free-24H\run_gdtv_proxy.bat`、`start_gdtv_proxy.vbs`、`install_gdtv_task.ps1` |
 | 计划任务启动脚本 | `IPTV-Free-24H\run_update.bat` |
 | 计划任务注册脚本 | `IPTV-Free-24H\install_daily_task.ps1` |
-| 本机计划任务 | `IPTV-Free-24H-LocalUpdate`（每天 08:00，错过后开机补跑） |
-| 运行日志 | `IPTV-Free-24H\logs\update.log` |
+| 本机计划任务 | `IPTV-Free-24H-LocalUpdate`（每天 08:00，错过后开机补跑）；`IPTV-GDTV-Resolver`（登录自启 GDTV 解析服务） |
+| 运行日志 | `IPTV-Free-24H\logs\update.log`、`IPTV-Free-24H\logs\gdtv_proxy.log` |
 | 本地订阅文件（脚本自动同步） | 根目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json` |
 | 历史交付文档（非脚本更新） | 根目录 `IPTV直播源检测明细.xlsx`、`IPTV源整理报告.html` |
 | Skill 自带脚本备份 | 本目录 `scripts\`（与仓库主脚本保持一致） |
@@ -48,6 +50,7 @@ description: "本机每日更新并推送 IPTV-Free-24H 播放列表：源检测
 6. **保底逻辑**：本机验证失败的已有频道保留上一版线路，避免本地网络差异误删其他网络可用源；已知失效/占位主机（`epg.pw`、`jdshipin`、`freetv.fun`、`163189.xyz`、`files4.ott.pm` 等）强制剔除。
 7. **Git 推送**：使用本机已保存的 Git Credential Manager 凭据（`GCM_INTERACTIVE=never`）；访问 GitHub 时优先走本机代理 `http://127.0.0.1:7897`，失败回退直连。不要把 token 写进脚本、URL 或仓库。
 8. **不要破坏本地交付文件**：`local_update.py` 结束会自动把 `playlist.m3u` / `playlist_all.m3u` / `STATUS.md` / `report.json` 复制到工作区根目录并 commit+push；手工修改时保持两边一致。
+9. **广东台（GDTV）官方流必须走本机解析服务**：gdtv.cn 的 m3u8 带约 2 分钟短效 `t_token`，不能把官方直链写进静态播放列表；统一用 `gdtv_proxy.mjs` 提供的 `http://127.0.0.1:8765/gdtv/<code>.m3u8` 入口（仅本机可播）。`local_update.py` 通过 `GDTV_CHANNELS` 写入 CURATED（17 个广东台频道，不含南方购物），并对本机代理 URL 放宽 HTTP 探测超时；`REQUIRED_ALIAS` 允许用“广东民生”匹配旧名“广东公共”。
 
 ## 标准操作流程
 
@@ -84,11 +87,20 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 
 注意：`.ps1` 若含中文必须保存为 **UTF-8 with BOM**，否则 Windows PowerShell 5.1 会报解析错误。
 
+### 3.1 GDTV 本地解析服务（广东台短效 token）
+
+- 安装/自启：`powershell -ExecutionPolicy Bypass -File .\install_gdtv_task.ps1`（任务 `IPTV-GDTV-Resolver`，登录自启）。
+- 立即启动：`Start-ScheduledTask -TaskName "IPTV-GDTV-Resolver"` 或运行 `start_gdtv_proxy.vbs` / `run_gdtv_proxy.bat`。
+- 状态检查：`curl http://127.0.0.1:8765/health`、`curl http://127.0.0.1:8765/gdtv/channels.json`、`curl http://127.0.0.1:8765/gdtv/playlist.m3u`；日志 `logs\gdtv_proxy.log`。
+- 单频道验证：`ffprobe -v error -extension_picky 0 -user_agent "Mozilla/5.0" -rw_timeout 30000000 -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "http://127.0.0.1:8765/gdtv/gdzj.m3u8"`。
+- 说明：服务用无头 Chrome/Edge 访问 gdtv.cn 详情页并捕获最新 `playUrl`，30 秒缓存后自动刷新；`/gdtv/<code>.m3u8` 由服务端拉取并返回最新 m3u8 内容（不返回 302，避免播放器缓存短效跳转地址）。需要本机 Node.js 和 Chrome/Edge（`CHROME_PATH` 可覆盖）。播放列表中的 `127.0.0.1` 线路在其他设备上不可用。
+
 ### 4. 新增或替换直播源
 
 - 已抽帧核验的稳定源：编辑 `local_update.py` 的 `CURATED` 列表。
 - 公开列表上游：编辑 `UPSTREAM`。**注意**：`xJEYDAin` 的大列表会引入 1000+ 噪声候选（本地测试由 656 增至 1831 条，耗时翻倍），已移除；如需加入请先评估数量。
-- 名称归一化：`canon_name()`；catvod 分组映射：`catvod_group()` / `parse_catvod()`；缓存占位判定：`CATVOD_PHASH` + `catvod_is_placeholder()`。
+- 名称归一化：`canon_name()`（已保护“大湾区卫视（海外版）”，并识别广东公共/广东民生）；catvod 分组映射：`catvod_group()` / `parse_catvod()`；缓存占位判定：`CATVOD_PHASH` + `catvod_is_placeholder()`。
+- 广东台 GDTV：修改 `gdtv_proxy.mjs` 的 `CHANNELS`（code/pk/name）与 `local_update.py` 的 `GDTV_CHANNELS` 保持一致；pk 来源 `https://gdtv-api.gdtv.cn/api/tv/v2/tvChannel?category=0`（需签名）或浏览器捕获。
 - 修改后至少本地跑通一次，或至少用 `python -m py_compile local_update.py` 并手工验证新增 URL（ffprobe + 抽帧）。
 
 ### 5. 修改分组顺序 / 排序
@@ -101,12 +113,12 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 
 ### 6. 同步 Skill 脚本备份
 
-仓库里的 `local_update.py` / `run_update.bat` / `install_daily_task.ps1` 更新后，同步到本 Skill 的 `scripts\`，并把本 Skill 同步到仓库 `skills\iptv-playlist-maintenance\` 后推送。
+仓库里的 `local_update.py` / `gdtv_proxy.mjs` / `run_update.bat` / `install_daily_task.ps1` / `run_gdtv_proxy.bat` / `start_gdtv_proxy.vbs` / `install_gdtv_task.ps1` 更新后，同步到本 Skill 的 `scripts\`，并把本 Skill 同步到仓库 `skills\iptv-playlist-maintenance\` 后推送。
 
 ## 交付前验证清单
 
 1. `python -m py_compile local_update.py` 通过；
-2. `report.json` 中 `required_total == 41`，`channels`、`lines` 合理（当前基线约 512 频道 / 564 线路，33/41 正常）；
+2. `report.json` 中 `required_total == 41`，`channels`、`lines` 合理（当前基线 524 频道 / 576 线路，37/41 正常，缺失 4 项：凤凰卫视香港台、港台电视32、澳门澳视澳门、广东经济科教）；
 3. 播放列表可被解析：EXTINF 数与 URL 数匹配，无 `#EXTINF` 后缺 URL；
 4. 分组顺序为新的 7 级顺序，CCTV 序号为 1~17 自然顺序；
 5. 本地根目录两份 M3U 与仓库内一致；
@@ -118,6 +130,7 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 - **catvod 全部返回 catvod Logo / 无法播放**：令牌被限流后 `live.catvod.com` 会 302 到 `https://www.catvod.com/backup.m3u8`（占位视频）；LR 中继流不可用，仅 `fx:` 解码出的直连 URL 可用。详见 `references/project-context.md`。
 - **ffprobe 对 indevs 源报错**：分片是 MPEG-TS 但后缀 `.jpg`，需加 `-extension_picky 0`；VLC/ExoPlayer 可播，严格 FFmpeg 播放器可能报错。
 - **restream 403**：`31.43.191.125:8080` 高频请求会临时 403/5xx，脚本保留备用线路，稍后重试。
+- **GDTV 频道 403 / 无法播放**：gdtv.cn 官方 m3u8 的 `t_token` 只有约 2 分钟有效期；确认 `http://127.0.0.1:8765/health` 正常、任务 `IPTV-GDTV-Resolver` 在运行、Chrome/Edge 可用，并查看 `logs\gdtv_proxy.log`；不要把官方直链直接写入 M3U。
 - **git push 失败**：确认代理 `127.0.0.1:7897` 在线，`GCM_INTERACTIVE=never git -c http.proxy=http://127.0.0.1:7897 push origin main` 可手动测试；凭据来自 Windows 凭据管理器，不要重新生成/写入 token。
 - **计划任务没跑/中文乱码**：检查 `logs\update.log`；`.ps1` 必须是 UTF-8 BOM；`run_update.bat` 已设置 `chcp 65001` 与 `PYTHONUTF8=1`。
 - **详情与历史经验**：读取本目录 `references/project-context.md`。

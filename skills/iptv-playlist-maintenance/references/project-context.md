@@ -3,9 +3,10 @@
 ## 1. 项目现状快照
 
 - 频道分组顺序：`央视频道 → 港澳台频道 → 广东频道 → 卫视频道 → 地方频道 → 影视剧场 → 英文台 → 其他语种`
-- 当前基线（本机 2026-12-23 13:24 更新并推送）：**512 个频道 / 564 条线路**；必需清单 **33 / 41 正常**
-- 当前缺失（`report.json.missing`）：`凤凰卫视香港台`、`港台电视32`、`澳门澳视澳门`、`广东珠江`、`广东公共`、`广东影视`、`广东少儿`、`广东经济科教`
-- 已解决的历史缺口：`CCTV-16 奥林匹克`（catvod 直连补源）、`广东新闻`、`港台电视31`（云端历史验证；本机可能 403 地域限制）、`港台电视32` 缺失；`凤凰卫视资讯台`、`TVB Plus`、`TVB星河`、`明珠台`、`翡翠台/4K`、`凤凰卫视中文台` 已收录。
+- 当前基线（本机 2026-12-23 15:07 更新并推送）：**524 个频道 / 576 条线路**；必需清单 **37 / 41 正常**
+- 当前缺失（`report.json.missing`）：`凤凰卫视香港台`、`港台电视32`、`澳门澳视澳门`、`广东经济科教`
+- 已解决的历史缺口：`CCTV-16 奥林匹克`（catvod 直连补源）、`广东新闻`、`广东珠江`、`广东影视`、`广东少儿`、`广东公共`（匹配已更名的广东民生）、`大湾区卫视（海外版）`（均通过 GDTV 本地解析服务接入）；`港台电视32` 仍缺失；`凤凰卫视资讯台`、`TVB Plus`、`TVB星河`、`明珠台`、`翡翠台/4K`、`凤凰卫视中文台` 已收录。
+- 广东频道当前 24 条线路，其中 17 条为 `http://127.0.0.1:8765/gdtv/<code>.m3u8` 本机解析入口（仅本机可播）。
 
 ## 2. 41 项必需频道检查清单（`local_update.py` 的 `REQUIRED`）
 
@@ -55,6 +56,39 @@
   - 澳门 TDM：`live3.tdm.com.mo`、`61.244.22.4/5` 本机超时。
   - `haititivi.com` 的“無綫新聞”实为海地 iNews；`liveopen.siliconweb.com` 的 HOY 实为希腊 Open TV；`indevs` 的 `/stream/live/hlt/` 抽帧为 Astro 英超。均不采用。
 - **其他不可用**：`iTV`/`ifeng` 官方流超时、`cdn.hkdtmb.com` 超时；`sz.l68.fun` 域名失效；`stream1.freetv.fun` 网络劫持。`61.221.215.25:8800` 系列从本机不可达。
+
+## 5.1 GDTV / 荔枝网官方直播（2026-12-23 新增）
+
+- 页面：`https://www.gdtv.cn/tvChannelDetail/43`（43 = 广东卫视）；`tvChannel?category=0` 共 18 路。
+- 链路：`GET https://tcdn-api.itouchtv.cn/getParam`（返回 `node`，去掉结尾 `-1` 后 base64）→ `GET https://gdtv-api.gdtv.cn/api/tv/v2/tvChannel/{pk}?tvChannelPk={pk}&node=<b64>`（带 `X-ITOUCHTV-CLIENT/DEVICE-ID/Ca-Timestamp/Ca-Key/Ca-Signature` 签名头，WASM 模块 265）→ `playUrl.hd` 为 `https://tcdn.itouchtv.cn/live/{code}.m3u8?t_token=...`。
+- **`t_token` 是短效鉴权（约 132 秒；curl/ffprobe 重放约 66~115 秒后 403），不能静态写入 M3U/GitHub 列表**；另一个频道 94 的 `lbplay.grtn.cn/...?auth_key=` 有效约 30 分钟。浏览器内持续播放由页面自行刷新 token。
+- 官方 18 路（排除南方购物 pk42/nfgw，共收录 17 路）：
+
+| pk | code | 名称（播放列表名） |
+|---:|---|---|
+| 43 | gdws | 广东卫视 |
+| 44 | gdzj | 广东珠江 |
+| 45 | xwpd | 广东新闻 |
+| 48 | gdgg | 广东民生（原广东公共，`REQUIRED_ALIAS` 用其匹配“广东公共”） |
+| 47 | gdty | 广东体育 |
+| 51 | nfws | 大湾区卫视 |
+| 46 | gdgj | 大湾区卫视（海外版） |
+| 53 | gdys | 广东影视 |
+| 16 | gdzy | 广东4K超高清 |
+| 54 | gdse | 广东少儿 |
+| 66 | jjkt | 嘉佳卡通 |
+| 15 | lnxq | 岭南戏曲 |
+| 74 | ydpd | 广东移动 |
+| 100 | lizhi | 广东台经典剧 |
+| 94 | jilupian | 广东台纪录片（官方名“纪录片”） |
+| 99 | health | 广东台健康（官方名“健康”） |
+| 102 | life | GRTN生活 |
+| 42 | nfgw | 南方购物（不收录） |
+
+- 本地解决方案（用户已确认）：`gdtv_proxy.mjs` 常驻服务监听 `127.0.0.1:8765`，按需用无头 Chrome/Edge 打开官方详情页（阻断视频分片下载）捕获最新 `playUrl`，30 秒缓存；`/gdtv/<code或pk>.m3u8` 由服务端拉取并返回最新官方 m3u8 内容（200，不走 302，避免播放器缓存短效地址）；`/health`、`/gdtv/channels.json`、`/gdtv/playlist.m3u` 可查看状态。任务 `IPTV-GDTV-Resolver` 登录自启（`install_gdtv_task.ps1`、`start_gdtv_proxy.vbs`、`run_gdtv_proxy.bat`）。
+- `local_update.py`：`GDTV_CHANNELS` 将 17 路以 `http://127.0.0.1:8765/gdtv/{code}.m3u8` 加入 `CURATED`（广东频道）；`probe()` 对本机代理放宽 HTTP 等待至 90 秒（ffprobe 仍 22 秒）；daily 更新时探测这些 URL，服务不在则保留上一版条目。
+- 已知限制：播放列表里的 GDTV 条目是本机 `127.0.0.1` 地址，其他设备不可用；`广东经济科教` 不在 gdtv 官网 18 路中，仍需其他长期源；`南方购物` 已排除。
+- 外部分析参考：`djiaoshu/XingShiTV docs/live-source-analysis/GDTV_ANALYSIS.md`、`adminouyang/231006 TV_JS/guangdong.js`（WASM 签名器复现思路）。
 
 ## 6. 历史交付文档（未由 local_update.py 自动重写）
 

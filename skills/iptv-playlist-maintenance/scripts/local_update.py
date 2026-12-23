@@ -18,6 +18,8 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
 
 GITV = 'https://shangyan-livod-cdn.cmsrict.com/gitv_live/{c}/{c}.m3u8'
+# 广东台（GDTV/荔枝网）官方直播为短效 token，由本机 gdtv_proxy.mjs 常驻服务提供稳定入口
+GDTV_PROXY = os.environ.get('IPTV_GDTV_PROXY', 'http://127.0.0.1:8765').rstrip('/')
 
 # ---- 已抽帧核对台标/节目内容的稳定线路（2026-12-22 验证） ----
 CURATED = []
@@ -58,6 +60,17 @@ CURATED += [
     ('广东频道', '广州新闻', 'https://tencentplaybusiness.gztv.com/live/xinwen.m3u8'),
     ('广东频道', '广州南国都市', 'https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8'),
 ]
+
+# 广东台（GDTV/荔枝网）17 个频道：通过本机常驻解析服务动态刷新官方短效 token（仅本机可访问）
+GDTV_CHANNELS = [
+    ('广东卫视', 'gdws'), ('广东珠江', 'gdzj'), ('广东新闻', 'xwpd'), ('广东民生', 'gdgg'),
+    ('广东体育', 'gdty'), ('大湾区卫视', 'nfws'), ('大湾区卫视（海外版）', 'gdgj'),
+    ('广东影视', 'gdys'), ('广东4K超高清', 'gdzy'), ('广东少儿', 'gdse'), ('嘉佳卡通', 'jjkt'),
+    ('岭南戏曲', 'lnxq'), ('广东移动', 'ydpd'), ('广东台经典剧', 'lizhi'), ('广东台纪录片', 'jilupian'),
+    ('广东台健康', 'health'), ('GRTN生活', 'life'),
+]
+for name, code in GDTV_CHANNELS:
+    CURATED.append(('广东频道', name, f'{GDTV_PROXY}/gdtv/{code}.m3u8'))
 
 # catvod 直播源（每次运行重新拉取，自动过滤无信号/Logo 占位流；URL 内含时效参数，需持续刷新）
 CATVOD_URL = 'https://live.catvod.com/?tk=b44af77f61b0d44124e437d28a455370'
@@ -134,6 +147,8 @@ def canon_name(name):
                 '8': '电视剧', '9': '纪录', '10': '科教', '11': '戏曲', '12': '社会与法', '13': '新闻',
                 '14': '少儿', '15': '音乐', '16': '奥林匹克', '17': '农业农村'}
         return f'CCTV-{num} {cmap[num]}' if num in cmap else n
+    if re.search(r'大湾区.*海外|大灣區.*海外', n):
+        return '大湾区卫视（海外版）'
     gd = [
         (r'^(广东|廣東)(卫视|衛視)', '广东卫视'), (r'珠江', '广东珠江'),
         (r'^(广东|廣東)(体育|體育)', '广东体育'), (r'^(广东|廣東)(新闻|新聞)', '广东新闻'),
@@ -277,6 +292,8 @@ REQUIRED = (
     + [('广东频道', n) for n in ['广东卫视', '深圳卫视', '广东珠江', '广东体育', '广东新闻', '广东公共', '广东影视',
                                 '广东少儿', '广东经济科教', '大湾区卫视', '广州综合', '广州新闻']]
 )
+# 广东公共频道已更名为广东民生频道，必需清单用旧名时允许用广东民生线路匹配
+REQUIRED_ALIAS = {('广东频道', '广东公共'): ('广东频道', '广东民生')}
 
 
 def _opener(proxy):
@@ -320,7 +337,9 @@ def probe(url, catvod=False):
     if any(b in url for b in BAD_HOST):
         return (False, 0, 0, '', 'blocked-host')
     try:
-        st, final, body = http_get(url, timeout=10, maxb=120000)
+        # 本机 GDTV 解析代理首次可能排队刷新 token，放宽 HTTP 等待时间；ffprobe 仍保持 22s 超时
+        http_timeout = 90 if url.startswith(GDTV_PROXY + '/') else 10
+        st, final, body = http_get(url, timeout=http_timeout, maxb=120000)
         if st != 200:
             return (False, 0, 0, '', f'http {st}')
         head = body[:64].lstrip()
@@ -509,6 +528,10 @@ def main():
     req_rows, missing = [], []
     for g, n in REQUIRED:
         lst = final.get((g, n))
+        if not lst:
+            alias = REQUIRED_ALIAS.get((g, n))
+            if alias:
+                lst = final.get(alias)
         if not lst:  # 允许上游把同一频道归到别的分组（如广东卫视→卫视频道）
             alt = [v for k, v in final.items() if k[1] == n]
             lst = alt[0] if alt else None
@@ -529,7 +552,7 @@ def main():
           f'- 必需清单：**{len(REQUIRED)}** 项，正常 **{ok_n}** 项，缺失 **{len(missing)}** 项',
           '- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-Free-24H-LocalUpdate），更新后自动推送到 GitHub',
           f'- 运行主机：{os.environ.get("COMPUTERNAME", "本机")}',
-          '', '> 本文件由 update_iptv.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。',
+          '', '> 本文件由 local_update.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。',
           '', '## 必需频道检查清单', '',
           '| 分组 | 频道 | 状态 | 线路数 | 分辨率 | 主线路 |', '|---|---|---|---|---|---|']
     for r in req_rows:
