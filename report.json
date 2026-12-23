@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-22 22:55 UTC",
- "updated_at_cn": "2026-12-23 06:55 北京时间",
- "run_url": "https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/runs/51189144130",
+ "updated_at": "2026-12-23 04:44 UTC",
+ "updated_at_cn": "2026-12-23 12:44 北京时间",
+ "run_url": "https://github.com/Kevin2025-sys/IPTV-Free-24H/actions/runs/51247729620",
  "channels": 512,
- "lines": 593,
+ "lines": 595,
  "required_total": 41,
  "required_ok": 33,
  "missing": [
@@ -184,8 +184,8 @@
    "name": "凤凰卫视中文台",
    "ok": true,
    "lines": 2,
-   "url": "http://31.43.191.125:8080/restream/restream/34629",
-   "host": "31.43.191.125:8080",
+   "url": "https://cdn3.indevs.in/stream/live/fhzw/",
+   "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
   },
   {
@@ -258,7 +258,7 @@
    "lines": 2,
    "url": "https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8",
    "host": "rthklive1-lh.akamaihd.net",
-   "resolution": "640x360"
+   "resolution": "沿用上次可用线路"
   },
   {
    "group": "港澳台频道",
@@ -291,7 +291,7 @@
    "group": "广东频道",
    "name": "深圳卫视",
    "ok": true,
-   "lines": 2,
+   "lines": 3,
    "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8",
    "host": "shangyan-livod-cdn.cmsrict.com",
    "resolution": "1920x1080"
@@ -312,7 +312,7 @@
    "lines": 1,
    "url": "http://183.11.239.36:808/hls/2/index.m3u8",
    "host": "183.11.239.36:808",
-   "resolution": "1920x1080"
+   "resolution": "沿用上次可用线路"
   },
   {
    "group": "广东频道",
@@ -366,7 +366,7 @@
    "lines": 1,
    "url": "http://183.11.239.36:808/hls/132/index.m3u8",
    "host": "183.11.239.36:808",
-   "resolution": "1920x1080"
+   "resolution": "沿用上次可用线路"
   },
   {
    "group": "广东频道",

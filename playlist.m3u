@@ -38,7 +38,7 @@ https://iptv.catvod.com/catvods/cctv164k.m3u8?h=50f313f0f724a0e424bc978635b123ba
 #EXTINF:-1 tvg-name="CCTV-17 农业农村" group-title="央视频道",CCTV-17 农业农村
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV-4K 超高清" group-title="央视频道",CCTV-4K 超高清
-https://iptv.catvod.com/catvods/cctv4k.m3u8?h=6c1f05b0708705776906840fe49b6bf1&e=1829467027
+https://iptv.catvod.com/live/cctv4k.m3u8?h=de8304c7637bff7c61056a97590390e5&e=1798535827
 #EXTINF:-1 tvg-name="CCTV-8K 超高清" group-title="央视频道",CCTV-8K 超高清
 http://192.151.150.154/live/cctv8k.m3u8
 #EXTINF:-1 tvg-name="CCTV+ 1 (600p) [Not 24/7]" group-title="央视频道",CCTV+ 1 (600p) [Not 24/7]
@@ -98,7 +98,7 @@ https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w117
 #EXTINF:-1 tvg-name="人间卫视" group-title="港澳台频道",人间卫视
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 #EXTINF:-1 tvg-name="凤凰卫视中文台" group-title="港澳台频道",凤凰卫视中文台
-http://31.43.191.125:8080/restream/restream/34629
+https://cdn3.indevs.in/stream/live/fhzw/
 #EXTINF:-1 tvg-name="凤凰卫视资讯台" group-title="港澳台频道",凤凰卫视资讯台
 http://31.43.191.125:8080/restream/restream/34641
 #EXTINF:-1 tvg-name="央视台球" group-title="港澳台频道",央视台球
@@ -296,7 +296,7 @@ https://jwcdnqx.hebyun.com.cn/live/hdxwzh/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="邯郸科技教育" group-title="地方频道",邯郸科技教育
 https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="雅安新闻综合" group-title="地方频道",雅安新闻综合
-https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8
+https://play.yunxya.com/channellive/xinwen.m3u8
 #EXTINF:-1 tvg-name="CCTV 怀旧剧场" group-title="影视剧场",CCTV 怀旧剧场
 https://iptv.catvod.com/catvods/cctvhjjc.m3u8?h=f640681f1ac86d5b2d82138eb2b29520&e=1829467027
 #EXTINF:-1 tvg-name="CCTV 第一剧场" group-title="影视剧场",CCTV 第一剧场
