@@ -2,7 +2,7 @@
 # 用法：在 PowerShell 中执行本脚本；可用 -At 参数修改每天运行时间，默认 08:00
 param(
     [string]$At = "08:00",
-    [string]$TaskName = "IPTV-Free-24H-LocalUpdate"
+    [string]$TaskName = "IPTV-24h-LocalUpdate"
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path

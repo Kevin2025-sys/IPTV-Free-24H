@@ -1,9 +1,9 @@
 ---
 name: "iptv-playlist-maintenance"
-description: "本机每日更新并推送 IPTV-Free-24H 播放列表：源检测、去占位/失效、分组排序、GitHub 推送与计划任务排错。当用户要求更新/补充/修复 IPTV 直播源、检查 STATUS/report.json 或调整分组排序时使用。"
+description: "本机每日更新并推送 IPTV-24h 播放列表：源检测、去占位/失效、分组排序、GitHub 推送与计划任务排错。当用户要求更新/补充/修复 IPTV 直播源、检查 STATUS/report.json 或调整分组排序时使用。"
 ---
 
-# IPTV-Free-24H 直播源维护 Skill
+# IPTV-24h 直播源维护 Skill
 
 ## 适用场景
 
@@ -13,22 +13,22 @@ description: "本机每日更新并推送 IPTV-Free-24H 播放列表：源检测
 - 检查每日更新是否正常（STATUS.md / report.json / 计划任务 / GitHub 是否更新）
 - 调整频道分组顺序、CCTV 序号排序、必需频道检查清单
 - 处理直播源验证失败、播放器兼容性、GitHub 推送失败等问题
-- 将本地更新结果同步到 GitHub 仓库 `Kevin2025-sys/IPTV-Free-24H`
+- 将本地更新结果同步到 GitHub 仓库 `Kevin2025-sys/IPTV-24h`
 
 ## 关键路径与资产
 
 | 资产 | 路径 / 位置 |
 |---|---|
-| 工作区根目录 | `e:\Users\QDL\Desktop\迈戈系统说明书` |
-| 本地 Git 仓库（脚本主目录） | `e:\Users\QDL\Desktop\迈戈系统说明书\IPTV-Free-24H` |
+| 工作区根目录 | `<workspace>` |
+| 本地 Git 仓库（脚本主目录） | `<workspace>\IPTV-24h` |
 | GitHub 仓库 | `https://github.com/Kevin2025-sys/IPTV-Free-24H`（分支 `main`） |
-| 更新主脚本 | `IPTV-Free-24H\local_update.py` |
-| GDTV 公网解析中继源码 | `IPTV-Free-24H\gdtv_cloud\`（Node.js 20 FunctionWeb：`server.mjs`、`signer.mjs`、`vendor_w.js`、`build.sh`、`run.sh`） |
+| 更新主脚本 | `IPTV-24h\local_update.py` |
+| GDTV 公网解析中继源码 | `IPTV-24h\gdtv_cloud\`（Node.js 20 FunctionWeb：`server.mjs`、`signer.mjs`、`vendor_w.js`、`build.sh`、`run.sh`） |
 | GDTV 公网解析中继地址 | `https://37rgxrlbwv370sk6f1s.traesite.cn`（`/health`、`/gdtv/channels.json`、`/gdtv/<code>.m3u8`） |
-| 计划任务启动脚本 | `IPTV-Free-24H\run_update.bat` |
-| 计划任务注册脚本 | `IPTV-Free-24H\install_daily_task.ps1` |
-| 本机计划任务 | `IPTV-Free-24H-LocalUpdate`（每天 08:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
-| 运行日志 | `IPTV-Free-24H\logs\update.log` |
+| 计划任务启动脚本 | `IPTV-24h\run_update.bat` |
+| 计划任务注册脚本 | `IPTV-24h\install_daily_task.ps1` |
+| 本机计划任务 | `IPTV-24h-LocalUpdate`（每天 08:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
+| 运行日志 | `IPTV-24h\logs\update.log` |
 | 本地订阅文件（脚本自动同步） | 根目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json` |
 | 历史交付文档（非脚本更新） | 根目录 `IPTV直播源检测明细.xlsx`、`IPTV源整理报告.html` |
 | Skill 自带脚本备份 | 本目录 `scripts\`（与仓库主脚本保持一致） |
@@ -50,37 +50,37 @@ description: "本机每日更新并推送 IPTV-Free-24H 播放列表：源检测
 6. **只保留本轮实测通过线路，禁止保留未验证旧线路**：用户明确要求“不得有黑屏、超时等无法播放”；每轮 `local_update.py` 重新探测全部候选（含上一版），最终只输出本轮 `probe()` 通过的线路；本机/内网地址（`127.0.0.1`、`localhost`、`192.168.*`、`10.*`）直接拒绝，已知失效/占位主机（`epg.pw`、`jdshipin`、`freetv.fun`、`163189.xyz`、`files4.ott.pm` 等）强制剔除；无法验证的频道记录到 `missing` 并继续重试补源。
 7. **Git 推送**：使用本机已保存的 Git Credential Manager 凭据（`GCM_INTERACTIVE=never`）；访问 GitHub 时优先走本机代理 `http://127.0.0.1:7897`，失败回退直连。不要把 token 写进脚本、URL 或仓库。
 8. **不要破坏本地交付文件**：`local_update.py` 结束会自动把 `playlist.m3u` / `playlist_all.m3u` / `STATUS.md` / `report.json` 复制到工作区根目录并 commit+push；手工修改时保持两边一致。
-9. **广东台（GDTV）官方流必须走公网解析中继，禁止本机地址**：gdtv.cn 的 m3u8 带约 2 分钟短效 `t_token`，不能把官方直链写进静态播放列表；统一用公网 FunctionWeb 中继 `https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/<code>.m3u8`（源码 `IPTV-Free-24H\gdtv_cloud\`，由 Trae deployment 部署）。服务端使用官方前端 WASM 签名器（`vendor_w.js`，在 Node `vm` 中加 Window/Location/HTMLElement 垫片）→ `getParam` → 官方 WebSocket `wss://tcdn-ws.itouchtv.cn:3800/connect` 发送 `{route:"getwsparam",message:node}` 取 `wsnode` → tvChannel 接口先发 `OPTIONS` 预检取 `acw_tc` Cookie、携带 Cookie 与 `Origin/Referer` 发起 GET 才能拿到有效长 token → 拉取 m3u8 并把相对分片地址补全为绝对 URL（如广东台纪录片）→ 返回 200 m3u8 内容，`Cache-Control: no-store`，缓存 token 60 秒。`local_update.py` 通过 `GDTV_CHANNELS` 写入 CURATED（17 个广东台频道，不含南方购物），`GDTV_PROXY` 默认公网地址（可用环境变量 `IPTV_GDTV_PROXY` 覆盖，但禁止设为 `127.0.0.1`）；`REQUIRED_ALIAS` 允许用“广东民生”匹配旧名“广东公共”。
+9. **广东台（GDTV）官方流必须走公网解析中继，禁止本机地址**：gdtv.cn 的 m3u8 带约 2 分钟短效 `t_token`，不能把官方直链写进静态播放列表；统一用公网 FunctionWeb 中继 `https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/<code>.m3u8`（源码 `IPTV-24h\gdtv_cloud\`，由 Trae deployment 部署）。服务端使用官方前端 WASM 签名器（`vendor_w.js`，在 Node `vm` 中加 Window/Location/HTMLElement 垫片）→ `getParam` → 官方 WebSocket `wss://tcdn-ws.itouchtv.cn:3800/connect` 发送 `{route:"getwsparam",message:node}` 取 `wsnode` → tvChannel 接口先发 `OPTIONS` 预检取 `acw_tc` Cookie、携带 Cookie 与 `Origin/Referer` 发起 GET 才能拿到有效长 token → 拉取 m3u8 并把相对分片地址补全为绝对 URL（如广东台纪录片）→ 返回 200 m3u8 内容，`Cache-Control: no-store`，缓存 token 60 秒。`local_update.py` 通过 `GDTV_CHANNELS` 写入 CURATED（17 个广东台频道，不含南方购物），`GDTV_PROXY` 默认公网地址（可用环境变量 `IPTV_GDTV_PROXY` 覆盖，但禁止设为 `127.0.0.1`）；`REQUIRED_ALIAS` 允许用“广东民生”匹配旧名“广东公共”。
 
 ## 标准操作流程
 
 ### 1. 立即运行一次更新
 
 ```bash
-cd "e:/Users/QDL/Desktop/迈戈系统说明书/IPTV-Free-24H"
+cd "<workspace>/IPTV-24h"
 python local_update.py          # 约 13~15 分钟；或直接运行 run_update.bat
 ```
 
 也可通过计划任务触发（会写日志到 `logs/update.log`）：
 
 ```powershell
-Start-ScheduledTask -TaskName "IPTV-Free-24H-LocalUpdate"
+Start-ScheduledTask -TaskName "IPTV-24h-LocalUpdate"
 ```
 
 脚本结束后会自动 `git commit` 并 `git push origin main`。
 
 ### 2. 查看运行状态（不重跑）
 
-- 本地：`IPTV-Free-24H\report.json`（字段：`updated_at_cn`、`channels`、`lines`、`required_ok`、`required_total`、`missing`、`required[]`）与 `STATUS.md`
-- 日志末尾：`Get-Content IPTV-Free-24H\logs\update.log -Tail 30`
-- 计划任务：`Get-ScheduledTask -TaskName "IPTV-Free-24H-LocalUpdate"`、`Get-ScheduledTaskInfo -TaskName "IPTV-Free-24H-LocalUpdate"`
-- 校验仓库是否干净：`cd IPTV-Free-24H && git status --short && git log --oneline -3`
+- 本地：`IPTV-24h\report.json`（字段：`updated_at_cn`、`channels`、`lines`、`required_ok`、`required_total`、`missing`、`required[]`）与 `STATUS.md`
+- 日志末尾：`Get-Content IPTV-24h\logs\update.log -Tail 30`
+- 计划任务：`Get-ScheduledTask -TaskName "IPTV-24h-LocalUpdate"`、`Get-ScheduledTaskInfo -TaskName "IPTV-24h-LocalUpdate"`
+- 校验仓库是否干净：`cd IPTV-24h && git status --short && git log --oneline -3`
 - 校验远端：通过代理 `curl -x http://127.0.0.1:7897 https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main/STATUS.md`
 
 ### 3. 修改/重新注册每日任务
 
 ```powershell
-cd "e:\Users\QDL\Desktop\迈戈系统说明书\IPTV-Free-24H"
+cd "<workspace>\IPTV-24h"
 powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1          # 默认每天 08:00
 powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 ```

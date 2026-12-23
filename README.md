@@ -1,7 +1,8 @@
-# IPTV-Free-24H
+# IPTV-24h
 
 本机每日自动检测更新的 IPTV 直播源：央视 / 港澳台 / 广东 / 卫视 / 地方 / 英文 / 其他语种。  
-更新方式：**本地电脑运行更新脚本 → 自动提交并推送到 GitHub**（不使用 GitHub Actions）。
+更新方式：**本地电脑运行更新脚本 → 自动提交并推送到 GitHub**（不使用 GitHub Actions）。  
+说明：项目目录与文档名称统一为 `IPTV-24h`；GitHub 仓库名与 Raw 订阅地址保持原样，以确保原订阅链接继续有效。
 
 <!-- STATS -->最近自动更新：2026-12-23 08:23 UTC ｜ 频道 459 个 ｜ 线路 505 条<!-- /STATS -->
 
@@ -27,7 +28,7 @@
 |---|---|
 | `local_update.py` | 更新主程序：拉取上游公开列表 + 内置已核验源 → 逐条实测（ffprobe + 首帧抽帧去占位）→ 生成两个 M3U、STATUS.md、report.json → 复制到本地订阅目录 → `git commit` 并推送到本仓库 |
 | `run_update.bat` | 供 Windows 计划任务调用的启动脚本，日志写入 `logs\update.log` |
-| `install_daily_task.ps1` | 一键注册每天定时任务（任务名 `IPTV-Free-24H-LocalUpdate`，默认每天 08:00，开机后自动补跑） |
+| `install_daily_task.ps1` | 一键注册每天定时任务（任务名 `IPTV-24h-LocalUpdate`，默认每天 08:00，开机后自动补跑） |
 
 ### 首次配置（在本机 PowerShell 中执行一次）
 
@@ -36,9 +37,9 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 ```
 
 - 默认每天 **08:00** 自动运行；如需其他时间：`.\install_daily_task.ps1 -At "09:30"`。
-- 手动立即运行：`.\run_update.bat`（或 `schtasks /Run /TN "IPTV-Free-24H-LocalUpdate"`）。
+- 手动立即运行：`.\run_update.bat`（或 `schtasks /Run /TN "IPTV-24h-LocalUpdate"`）。
 - GDTV 解析已改为公网中继服务，无需本机常驻进程或登录自启任务；状态检查：`https://37rgxrlbwv370sk6f1s.traesite.cn/health`。
-- 运行日志：`IPTV-Free-24H\logs\update.log`；本地订阅文件同步输出到上级目录的 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`。
+- 运行日志：`IPTV-24h\logs\update.log`；本地订阅文件同步输出到上级目录的 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`。
 - 推送依赖本机已保存的 GitHub 凭据（Git Credential Manager）；本机网络访问 GitHub 时脚本会自动尝试代理 `http://127.0.0.1:7897`（可用环境变量 `IPTV_PROXY` 修改），失败时回退直连。
 
 ### 广东台（GDTV）公网解析中继
@@ -51,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 ### 每次更新做什么
 
 1. 读取上一版本地列表作为基线；
-2. 拉取公开上游列表（MyTVB、iptv-org cn/hk/mo/tw、Free-TV）与内置已核验源（CURATED）、catvod 令牌列表、GDTV 公网中继入口；
+2. 拉取公开上游列表（MyTVB、iptv-org cn/hk/mo/tw、Free-TV）与内置已核验源（CURATED）、可选 catvod 列表（令牌仅从本机私有配置 `~/.iptv-24h/config.json` 或环境变量 `IPTV_CATVOD_URL` 读取，不写入仓库）、GDTV 公网中继入口；
 3. 过滤点播/轮播/备份条目与本机/内网地址，名称归一化，用 `ffprobe` 实测可解码、非 VOD，并对 catvod 源做首帧占位画面检测；GDTV 中继线路同时验证 HTTP 与 ffprobe（30 秒超时）；
 4. 只输出本轮实测通过的线路，未通过的旧线路不再保留，避免黑屏、超时或假可用；无法验证的频道记入 `missing` 并继续重试补源；
 5. 生成 `playlist.m3u`、`playlist_all.m3u`、`STATUS.md`、`report.json`，更新 README 统计并推送到 GitHub。
@@ -77,9 +78,9 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 ## 已知限制
 
 - **广东台（GDTV）官方流**：gdtv.cn 的 m3u8 带约 2 分钟短效 `t_token`，静态列表无法直接收录，因此由公网 FunctionWeb 中继 `gdtv_cloud/` 实时换取最新地址并返回 m3u8 内容；播放列表中为公网 `https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/...` 地址，任意终端可访问。若官方签名/接口变化或中继不可用，当日更新实测失败会自动剔除对应线路并在 `STATUS.md`/`report.json` 反映。
-- **无线新闻台、凤凰卫视香港台、澳门 TDM 频道、部分广东地面频道**：公开候选多为不可达中转或地域限制（官方 RTHK 32、TDM、凤凰香港候选在本机网络 403/超时）；catvod 的 LR 中转流受令牌限流返回 catvod Logo 占位画面，已按“不可用视频”清理，状态页会持续标记并自动重试。
+- **无线新闻台、凤凰卫视香港台、澳门 TDM 频道、部分广东地面频道**：公开候选多为不可达中转或地域限制（官方 RTHK 32、TDM、凤凰香港候选在本机网络 403/超时）；catvod 的 LR 中转流受服务方限流时返回 Logo 占位画面，已按“不可用视频”清理，状态页会持续标记并自动重试。
 - **港台电视 31/32**：官方源有地域限制，本机网络直连可能 403，若能验证通过则收录。
-- **catvod 直连源**：仅保留实测可用的直连线路（含 CCTV-16、CCTV-4K/8K、CGTN 系列等）；其中带 `exp=` 的 bklive 链接有时效，每天更新时会尝试重新拉取刷新。
+- **catvod 直连源**：可选来源，仅在配置了本机私有令牌时拉取；仅保留实测可用的直连线路（含 CCTV-16、CCTV-4K/8K、CGTN 系列等）；其中带 `exp=` 的 bklive 链接有时效，每天更新时会尝试重新拉取刷新。私有令牌与配置文件不得提交到仓库。
 - **indevs 的 TVB 源**：分片是 MPEG-TS 但后缀为 `.jpg`，VLC、ExoPlayer/IJK 可播；严格校验扩展名的 FFmpeg 系播放器请改用备用线路。
 - **restream 源**：高频请求会临时 403/5xx，短时打不开请稍后重试或切备用线路。
 - **中继部署维护**：修改 `gdtv_cloud/` 后需按 Skill `iptv-playlist-maintenance` 的 3.1 节重新部署到同一 Trae deployment 站点；`local_update.py` 的 `GDTV_PROXY` 可用 `IPTV_GDTV_PROXY` 覆盖为新的公网地址。

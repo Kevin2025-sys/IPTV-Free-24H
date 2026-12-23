@@ -1,10 +1,9 @@
-# IPTV-Free-24H 运行状态
+# IPTV-24h 运行状态
 
-- 最近检测：2026-12-23 08:23 UTC（2026-12-23 16:23 北京时间）
+- 最近检测：2026-12-23 08:23 UTC
 - 本次结果：频道 **459** 个 ｜ 线路 **505** 条
 - 必需清单：**41** 项，正常 **36** 项，缺失 **5** 项
-- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-Free-24H-LocalUpdate），更新后自动推送到 GitHub
-- 运行主机：DESKTOP-TQ626NC
+- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-24h-LocalUpdate），更新后自动推送到 GitHub
 
 > 本文件由 local_update.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。
 

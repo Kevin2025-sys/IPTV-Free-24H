@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""本机每日定时更新 IPTV 播放列表并推送到 GitHub：
+"""本机每日定时更新 IPTV-24h 播放列表并推送到 GitHub：
 1) 内置已抽帧核验的央视/卫视/港澳台/广东稳定源（CURATED）；
-2) 拉取 MyTVB、iptv-org、Free-TV、xJEYDAin、catvod 等公开列表补充候选；
-3) 用 ffprobe + 首帧抽帧实测每条候选（可解码、非 VOD、非 catvod 占位画面），保留原有可用线路；
+2) 拉取 MyTVB、iptv-org、Free-TV 等公开列表；catvod 列表为可选来源，令牌只从本机私有配置读取，不写入仓库；
+3) 用 ffprobe + 首帧抽帧实测每条候选（可解码、非 VOD、非 catvod 占位画面），只保留实测可用线路；
 4) 生成 playlist.m3u / playlist_all.m3u / STATUS.md / report.json，复制到本地订阅目录并 git 推送。
 """
 import os, re, ssl, sys, json, time, subprocess, urllib.request, urllib.parse, collections, tempfile, shutil
@@ -73,8 +73,19 @@ GDTV_CHANNELS = [
 for name, code in GDTV_CHANNELS:
     CURATED.append(('广东频道', name, f'{GDTV_PROXY}/gdtv/{code}.m3u8'))
 
-# catvod 直播源（每次运行重新拉取，自动过滤无信号/Logo 占位流；URL 内含时效参数，需持续刷新）
-CATVOD_URL = 'https://live.catvod.com/?tk=b44af77f61b0d44124e437d28a455370'
+# catvod 直播源（可选）：令牌仅从本机私有配置或环境变量读取，严禁写入仓库
+def _load_private_config():
+    cfg_path = os.path.join(os.path.expanduser('~'), '.iptv-24h', 'config.json')
+    try:
+        with open(cfg_path, encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+_PRIVATE_CONFIG = _load_private_config()
+CATVOD_URL = (os.environ.get('IPTV_CATVOD_URL') or os.environ.get('CATVOD_URL')
+              or str(_PRIVATE_CONFIG.get('catvod_url') or '')).strip()
 # catvod 自家占位画面的 dHash（www.catvod.com 猫头 Logo），用于识别不可用频道的占位流
 CATVOD_PHASH = 1267058320585654665556810373433048280783877347073581988365823743841602702361
 
@@ -399,14 +410,17 @@ def main():
             print('fetched', url, len(cands), flush=True)
         except Exception as ex:
             print('fetch fail', url, type(ex).__name__, ex, flush=True)
-    # catvod 直播源：每次运行重新拉取并做去占位检测
-    try:
-        st, final_u, body = http_get(CATVOD_URL, timeout=30, maxb=6_000_000)
-        ce = parse_catvod(body.decode('utf-8', 'ignore'))
-        cands += ce
-        print('fetched catvod candidates', len(ce), flush=True)
-    except Exception as ex:
-        print('fetch fail catvod', type(ex).__name__, ex, flush=True)
+    # catvod 直播源（可选）：未配置私有令牌时跳过，不影响其他公开源更新
+    if CATVOD_URL:
+        try:
+            st, final_u, body = http_get(CATVOD_URL, timeout=30, maxb=6_000_000)
+            ce = parse_catvod(body.decode('utf-8', 'ignore'))
+            cands += ce
+            print('fetched catvod candidates', len(ce), flush=True)
+        except Exception as ex:
+            print('fetch fail catvod', type(ex).__name__, flush=True)
+    else:
+        print('catvod skipped: private config not set', flush=True)
 
     # 按 URL 去重，优先采用 CURATED / 已有标签名
     by_url = collections.OrderedDict()
@@ -545,12 +559,11 @@ def main():
     ok_n = sum(1 for r in req_rows if r['ok'])
     ts_utc = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())
     ts_cn = time.strftime('%Y-%m-%d %H:%M 北京时间', time.gmtime(time.time() + 8 * 3600))
-    md = ['# IPTV-Free-24H 运行状态', '',
+    md = ['# IPTV-24h 运行状态', '',
           f'- 最近检测：{ts_utc}（{ts_cn}）',
           f'- 本次结果：频道 **{n_ch}** 个 ｜ 线路 **{n_line}** 条',
           f'- 必需清单：**{len(REQUIRED)}** 项，正常 **{ok_n}** 项，缺失 **{len(missing)}** 项',
-          '- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-Free-24H-LocalUpdate），更新后自动推送到 GitHub',
-          f'- 运行主机：{os.environ.get("COMPUTERNAME", "本机")}',
+          '- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-24h-LocalUpdate），更新后自动推送到 GitHub',
           '', '> 本文件由 local_update.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。',
           '', '## 必需频道检查清单', '',
           '| 分组 | 频道 | 状态 | 线路数 | 分辨率 | 主线路 |', '|---|---|---|---|---|---|']
@@ -565,7 +578,7 @@ def main():
            '- `report.json`：本页面对应的机器可读状态（供其他 TRAE 终端/脚本读取）', '']
     open(os.path.join(ROOT, 'STATUS.md'), 'w', encoding='utf-8').write('\n'.join(md))
     json.dump({'updated_at': ts_utc, 'updated_at_cn': ts_cn, 'run_mode': 'local-daily-schedule',
-               'host': os.environ.get('COMPUTERNAME', ''), 'channels': n_ch, 'lines': n_line,
+               'channels': n_ch, 'lines': n_line,
                'required_total': len(REQUIRED), 'required_ok': ok_n, 'missing': missing, 'required': req_rows},
               open(os.path.join(ROOT, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('required ok', ok_n, '/', len(REQUIRED), 'missing:', missing, flush=True)

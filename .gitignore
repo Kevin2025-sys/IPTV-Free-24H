@@ -1,3 +1,10 @@
 __pycache__/
 logs/
 test_run.log
+# 私有配置与凭据（禁止提交）
+.env
+.env.*
+*.local.json
+secrets*.json
+private*.json
+.iptv-24h/

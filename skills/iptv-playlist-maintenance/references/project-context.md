@@ -1,4 +1,4 @@
-# IPTV-Free-24H 项目上下文与经验（2026-12-23）
+# IPTV-24h 项目上下文与经验（2026-12-23）
 
 ## 1. 项目现状快照
 
@@ -17,7 +17,7 @@
 ## 3. `local_update.py` 逻辑要点
 
 1. 读取仓库内上一版 `playlist_all.m3u` 作为 prev 基线。
-2. 候选来源 `cands`：`CURATED` + prev + `UPSTREAM` + catvod 列表（`CATVOD_URL = https://live.catvod.com/?tk=b44af77f61b0d44124e437d28a455370`）。
+2. 候选来源 `cands`：`CURATED` + prev + `UPSTREAM` + catvod 列表（`CATVOD_URL` 从 `~/.iptv-24h/config.json` 的 `catvod_url` 或环境变量 `IPTV_CATVOD_URL` 读取；未配置则跳过，仓库不保存令牌）。
    - `UPSTREAM`：MyTVB `output/channels.m3u8`、iptv-org `cn/hk/mo/tw.m3u`、Free-TV `playlist.m3u8`。
    - 已移除 `xJEYDAin/iptv-scraper/...xiweiwong-hk...m3u`（会把候选从 ~656 增到 1831，耗时翻倍，噪声大）。
 3. URL 去重（保留首次出现，CURATED/prev 优先）；`ThreadPoolExecutor(max_workers=8)` 验证。
@@ -46,7 +46,7 @@
 ## 5. 已知源陷阱 / 不可用源
 
 - **catvod**：
-  - 列表 `https://live.catvod.com/?tk=b44af77f61b0d44124e437d28a455370` 初始解析：4087 条 / 45 组，多数是点播/轮播/赛事等（一起看、原创IP、轮播、电视剧、电影、动漫、解说、综艺、最新、体育赛事、咪视通、印尼甲、孟加拉杯、澳女篮等，应跳过）。
+  - 列表（私有令牌地址，本地配置读取）初始解析：4087 条 / 45 组，多数是点播/轮播/赛事等（一起看、原创IP、轮播、电视剧、电影、动漫、解说、综艺、最新、体育赛事、咪视通、印尼甲、孟加拉杯、澳女篮等，应跳过）。
   - 直播频道中大量为 catvod Logo 占位或不可达；令牌高频访问后，网关会把所有请求重定向到 `https://www.catvod.com/backup.m3u8`（10 秒占位视频，`#EXT-X-ENDLIST`）。`live.catvod.com` 的 LR 中继（`/lr/...` 加密载荷）无法在限流后验证，已全部排除；只保留 `id=fx:base64(上游URL)` 解码出的直连线路。
   - 实测：fx 直连 219 条候选 → 88 条可用，合并 75 条、新增 25 频道（CCTV-16 奥林匹克、CCTV-16 4K、CCTV-4K/8K 超高清、CGTN 俄/法/西/阿/记录等、CCTV 第一/风云/怀旧剧场、CETV-1 中国教育、国学频道、湖南/北京/湖北/海南/吉林/宁夏/广西/天津/青海/黑龙江/陕西/东南/新疆/四川卫视等）。`bklive` 的 `exp=` 链接约 7 天过期。
   - 另一历史陷阱：`iptv.catvod.com` 旧 70 条“CCTV”全是占位 Logo；`epg.pw` 的 鳳凰香港台是 `files4.ott.pm/.../nosignal_h264` 无信号占位。均已过滤。
@@ -86,7 +86,7 @@
 | 102 | life | GRTN生活 |
 | 42 | nfgw | 南方购物（不收录） |
 
-- 公网解决方案（替代已废弃的本机 `127.0.0.1:8765` 常驻服务）：源码 `IPTV-Free-24H\gdtv_cloud\`，使用 Trae deployment 部署为 FunctionWeb（Node.js 20，公开站点 `gdtv-relay`，站点 ID `37rgxrlbwv370sk6f1s`，地址 `https://37rgxrlbwv370sk6f1s.traesite.cn`，单站点 QPS 100、出流量 10GB/天）。
+- 公网解决方案（替代已废弃的本机 `127.0.0.1:8765` 常驻服务）：源码 `IPTV-24h\gdtv_cloud\`，使用 Trae deployment 部署为 FunctionWeb（Node.js 20，公开站点 `gdtv-relay`，站点 ID `37rgxrlbwv370sk6f1s`，地址 `https://37rgxrlbwv370sk6f1s.traesite.cn`，单站点 QPS 100、出流量 10GB/天）。
   - 服务端 `signer.mjs` 纯 Node 复现官方签名：`vendor_w.js`（原 `vendor_w_1bf3e7ba.js`，即官方 webpack chunk 5 / module 265）+ VM 垫片（Window/Location/HTMLElement 的 `Symbol.hasInstance`、XMLHttpRequest、location/document 等；VM 内不暴露 `process/global`）→ `getParam`（Referer 详情页/Origin gdtv）→ 自定义 TLS WebSocket 连接 `tcdn-ws.itouchtv.cn:3800/connect` 发送 `{route:"getwsparam",message:node}` 收到 `status:201,wsnode` → tvChannel URL 的 node 为 `btoa(wsnode)`（URL 编码）；发送 GET 前必须先发 `OPTIONS` 预检（`Origin: https://www.gdtv.cn`、`Access-Control-Request-Method/Headers`），保存 `set-cookie` 的 `acw_tc` 并在 GET 携带 Cookie。缺少预检/Cookie 或 Referer 不是详情页时，接口仍返回 200 但 token 只有约 160 字符（CDN 403）；正确流程返回约 440+ 字符 token，m3u8 200。
   - 上游 m3u8：多数为绝对地址；广东台纪录片（pk94，`lbplay.grtn.cn/live/jilupian.m3u8`）返回相对分片路径，`fetchPlaylist()` 必须用 `new URL(line, tokenUrl)` 补全为绝对 URL，否则其他终端会请求到中继站点 404。
   - 路由：`/health`、`/gdtv/channels.json`、`/gdtv/playlist.m3u`、`/gdtv/<code或pk>.m3u8`；token 内存缓存 60 秒（`GDTV_TOKEN_TTL_MS`），上游 403 时强制刷新重试一次；`/gdtv/*.m3u8` 返回 200 最新 m3u8 内容、`Cache-Control: no-store`，不 302 跳转（避免播放器缓存短效地址）；m3u8 内分片由官方 CDN 直接给播放器，不经过中继。
@@ -99,22 +99,22 @@
 
 - 根目录 `IPTV直播源检测明细.xlsx`：5 个表 + “24小时必需频道检查清单”（41 项，更新于 2026-12-22/23，本地 28 项正常时生成；如需要可据 `report.json` 重新生成）。
 - 根目录 `IPTV源整理报告.html`：2026-12-22 生成，含 GitHub 链接、分组说明、catvod 分析与兼容性提示。
-- 临时脚本目录 `C:\Users\jiang\AppData\Local\Temp\iptvwork`（可能被清理）：历史抓源/抽取脚本（`gen2.py`、`gen_report.py`、`catvod_*.py` 等）；持久化逻辑以 `IPTV-Free-24H\local_update.py` 为准。
+- 临时脚本目录 `<系统临时目录>\iptvwork`（可能被清理）：历史抓源/抽取脚本（`gen2.py`、`gen_report.py`、`catvod_*.py` 等）；持久化逻辑以 `IPTV-24h\local_update.py` 为准。
 
 ## 7. 常用排错命令
 
 ```bash
 # 查看最新状态
-python -c "import json;d=json.load(open(r'e:/Users/QDL/Desktop/迈戈系统说明书/IPTV-Free-24H/report.json',encoding='utf-8'));print(d['updated_at_cn'],d['channels'],d['lines'],d['required_ok'],'/',d['required_total'],d['missing'])"
+python -c "import json;d=json.load(open(r'<workspace>/IPTV-24h/report.json',encoding='utf-8'));print(d['updated_at_cn'],d['channels'],d['lines'],d['required_ok'],'/',d['required_total'],d['missing'])"
 
 # 查看最近日志与计划任务
-tail -20 "e:/Users/QDL/Desktop/迈戈系统说明书/IPTV-Free-24H/logs/update.log"
-powershell -NoProfile -Command "Get-ScheduledTask -TaskName 'IPTV-Free-24H-LocalUpdate' | Select TaskName,State; (Get-ScheduledTaskInfo -TaskName 'IPTV-Free-24H-LocalUpdate').NextRunTime"
+tail -20 "<workspace>/IPTV-24h/logs/update.log"
+powershell -NoProfile -Command "Get-ScheduledTask -TaskName 'IPTV-24h-LocalUpdate' | Select TaskName,State; (Get-ScheduledTaskInfo -TaskName 'IPTV-24h-LocalUpdate').NextRunTime"
 
 # 校验播放列表结构
-grep -c '^#EXTINF' "e:/Users/QDL/Desktop/迈戈系统说明书/IPTV-Free-24H/playlist.m3u"
+grep -c '^#EXTINF' "<workspace>/IPTV-24h/playlist.m3u"
 python -c "
 import re
-t=open(r'e:/Users/QDL/Desktop/迈戈系统说明书/IPTV-Free-24H/playlist.m3u',encoding='utf-8').read().splitlines()
+t=open(r'<workspace>/IPTV-24h/playlist.m3u',encoding='utf-8').read().splitlines()
 print('bad', sum(1 for i,l in enumerate(t) if l.startswith('#EXTINF') and (i+1>=len(t) or t[i+1].startswith('#'))))"
 ```
