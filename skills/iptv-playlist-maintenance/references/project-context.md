@@ -3,10 +3,10 @@
 ## 1. 项目现状快照
 
 - 频道分组顺序：`央视频道 → 港澳台频道 → 广东频道 → 卫视频道 → 地方频道 → 影视剧场 → 英文台 → 其他语种`
-- 当前基线（本机 2026-12-23 15:07 更新并推送）：**524 个频道 / 576 条线路**；必需清单 **37 / 41 正常**
-- 当前缺失（`report.json.missing`）：`凤凰卫视香港台`、`港台电视32`、`澳门澳视澳门`、`广东经济科教`
-- 已解决的历史缺口：`CCTV-16 奥林匹克`（catvod 直连补源）、`广东新闻`、`广东珠江`、`广东影视`、`广东少儿`、`广东公共`（匹配已更名的广东民生）、`大湾区卫视（海外版）`（均通过 GDTV 本地解析服务接入）；`港台电视32` 仍缺失；`凤凰卫视资讯台`、`TVB Plus`、`TVB星河`、`明珠台`、`翡翠台/4K`、`凤凰卫视中文台` 已收录。
-- 广东频道当前 24 条线路，其中 17 条为 `http://127.0.0.1:8765/gdtv/<code>.m3u8` 本机解析入口（仅本机可播）。
+- 当前基线（本机 2026-12-23 16:26 更新并推送）：**459 个频道 / 505 条线路**；必需清单 **36 / 41 正常**（仅保留本轮实测通过线路后，`catvod` 候选 0、部分旧源/港澳台地域限制源被剔除；凤凰资讯单源复测通过已恢复）
+- 当前缺失（`report.json.missing`）：`凤凰卫视香港台`、`港台电视31`、`港台电视32`、`澳门澳视澳门`、`广东经济科教`
+- 已解决的历史缺口：`CCTV-16 奥林匹克`（catvod 直连补源）、`广东新闻`、`广东珠江`、`广东影视`、`广东少儿`、`广东公共`（匹配已更名的广东民生）、`大湾区卫视（海外版）`（均通过 GDTV 公网解析中继接入）、`凤凰卫视资讯台`（restream `34641` 单源复测通过后恢复）；`凤凰卫视资讯台`、`TVB Plus`、`TVB星河`、`明珠台`、`翡翠台/4K`、`凤凰卫视中文台` 已收录。
+- 广东频道共 17 条 GDTV 线路均为公网中继 `https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/<code>.m3u8`（无 `127.0.0.1`）；全部 17 路已通过 ffprobe 与 ffmpeg 首帧亮度/方差抽帧检测（mean/std 非黑屏）。
 
 ## 2. 41 项必需频道检查清单（`local_update.py` 的 `REQUIRED`）
 
@@ -22,10 +22,11 @@
    - 已移除 `xJEYDAin/iptv-scraper/...xiweiwong-hk...m3u`（会把候选从 ~656 增到 1831，耗时翻倍，噪声大）。
 3. URL 去重（保留首次出现，CURATED/prev 优先）；`ThreadPoolExecutor(max_workers=8)` 验证。
 4. 验证 `probe(url, catvod=False)`：
-   - 先 HTTP GET 播放列表：拒绝 `#EXT-X-ENDLIST` / `#EXT-X-PLAYLIST-TYPE:VOD`；
-   - `ffprobe -v error -extension_picky 0 -user_agent UA -rw_timeout 12000000 -select_streams v:0 -show_entries stream=codec_name,width,height -of json URL`；
+   - 先拒绝非 http(s)、本机/内网 host（`127.0.0.1`、`localhost`、`0.0.0.0`、`::1`、`192.168.*`、`10.*`）和已知失效/占位主机；
+   - 再 HTTP GET 播放列表：拒绝 `#EXT-X-ENDLIST` / `#EXT-X-PLAYLIST-TYPE:VOD`；
+   - `ffprobe -v error -extension_picky 0 -user_agent UA -rw_timeout 12000000 -select_streams v:0 -show_entries stream=codec_name,width,height -of json URL`（公网 GDTV 中继 URL 超时放宽到 30 秒）；
    - **catvod 源**（URL 含 `catvod.com`）：再用 ffmpeg 抽 160x90 首帧，计算 dHash，与 `CATVOD_PHASH = 1267058320585654665556810373433048280783877347073581988365823743841602702361` 比较，汉明距离 ≤ 30 判为 catvod Logo 占位画面（不可用）。catvod 候选失败会重试一次。
-5. `verified` 按 `(group, name)` 归并，每组最多保留 3 条（按分辨率降序，稳定排序让原有首选优先）；上游名称经 `canon_name()`、`catvod_group()` 归一化。prev 中本次 0 验证的频道保留原线路（最多 3 条）。
+5. `verified` 按 `(group, name)` 归并，每组最多保留 3 条（按分辨率降序，稳定排序让原有首选优先）；上游名称经 `canon_name()`、`catvod_group()` 归一化。最终只输出本轮验证通过的线路；未通过的旧线路不再保留（避免黑屏/超时假可用）。
 6. 排序：`GROUP_ORDER = ['央视频道','港澳台频道','广东频道','卫视频道','地方频道','影视剧场','英文频道']`；`EN_GROUPS = {'英文频道','国际·UK','国际·USA','国际·Canada','国际·Australia','国际·Ireland','国际·News','国际·Documentaries (EN)','国际·Music (EN)'}`；`gkey()` 中中文组 `(0, index)`，英语 `(1, ...)`，其他语种/非英语国际 `(2, ...)`；`cctv_rank()` 自定义：4K→(95)、8K→(96)、CCTV+→(97)、CCTV-N→(N, 变体)、CGTN→(200)。
 7. 输出：`playlist.m3u`、`playlist_all.m3u`、`STATUS.md`、`report.json`；更新 `README.md` 中 `<!-- STATS -->...<!-- /STATS -->`；复制到上一级目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json`。
 8. `git_commit_push()`：`git config user.name/email` 本地设置；`git add playlist.m3u playlist_all.m3u README.md STATUS.md report.json`；无变化则跳过；`git commit`；优先 `git -c http.proxy=http://127.0.0.1:7897 push origin main`，失败尝试直连；环境 `GCM_INTERACTIVE=never`；使用 Windows 凭据管理器已存 token（不要读取/硬编码 token）。
@@ -85,9 +86,13 @@
 | 102 | life | GRTN生活 |
 | 42 | nfgw | 南方购物（不收录） |
 
-- 本地解决方案（用户已确认）：`gdtv_proxy.mjs` 常驻服务监听 `127.0.0.1:8765`，按需用无头 Chrome/Edge 打开官方详情页（阻断视频分片下载）捕获最新 `playUrl`，30 秒缓存；`/gdtv/<code或pk>.m3u8` 由服务端拉取并返回最新官方 m3u8 内容（200，不走 302，避免播放器缓存短效地址）；`/health`、`/gdtv/channels.json`、`/gdtv/playlist.m3u` 可查看状态。任务 `IPTV-GDTV-Resolver` 登录自启（`install_gdtv_task.ps1`、`start_gdtv_proxy.vbs`、`run_gdtv_proxy.bat`）。
-- `local_update.py`：`GDTV_CHANNELS` 将 17 路以 `http://127.0.0.1:8765/gdtv/{code}.m3u8` 加入 `CURATED`（广东频道）；`probe()` 对本机代理放宽 HTTP 等待至 90 秒（ffprobe 仍 22 秒）；daily 更新时探测这些 URL，服务不在则保留上一版条目。
-- 已知限制：播放列表里的 GDTV 条目是本机 `127.0.0.1` 地址，其他设备不可用；`广东经济科教` 不在 gdtv 官网 18 路中，仍需其他长期源；`南方购物` 已排除。
+- 公网解决方案（替代已废弃的本机 `127.0.0.1:8765` 常驻服务）：源码 `IPTV-Free-24H\gdtv_cloud\`，使用 Trae deployment 部署为 FunctionWeb（Node.js 20，公开站点 `gdtv-relay`，站点 ID `37rgxrlbwv370sk6f1s`，地址 `https://37rgxrlbwv370sk6f1s.traesite.cn`，单站点 QPS 100、出流量 10GB/天）。
+  - 服务端 `signer.mjs` 纯 Node 复现官方签名：`vendor_w.js`（原 `vendor_w_1bf3e7ba.js`，即官方 webpack chunk 5 / module 265）+ VM 垫片（Window/Location/HTMLElement 的 `Symbol.hasInstance`、XMLHttpRequest、location/document 等；VM 内不暴露 `process/global`）→ `getParam`（Referer 详情页/Origin gdtv）→ 自定义 TLS WebSocket 连接 `tcdn-ws.itouchtv.cn:3800/connect` 发送 `{route:"getwsparam",message:node}` 收到 `status:201,wsnode` → tvChannel URL 的 node 为 `btoa(wsnode)`（URL 编码）；发送 GET 前必须先发 `OPTIONS` 预检（`Origin: https://www.gdtv.cn`、`Access-Control-Request-Method/Headers`），保存 `set-cookie` 的 `acw_tc` 并在 GET 携带 Cookie。缺少预检/Cookie 或 Referer 不是详情页时，接口仍返回 200 但 token 只有约 160 字符（CDN 403）；正确流程返回约 440+ 字符 token，m3u8 200。
+  - 上游 m3u8：多数为绝对地址；广东台纪录片（pk94，`lbplay.grtn.cn/live/jilupian.m3u8`）返回相对分片路径，`fetchPlaylist()` 必须用 `new URL(line, tokenUrl)` 补全为绝对 URL，否则其他终端会请求到中继站点 404。
+  - 路由：`/health`、`/gdtv/channels.json`、`/gdtv/playlist.m3u`、`/gdtv/<code或pk>.m3u8`；token 内存缓存 60 秒（`GDTV_TOKEN_TTL_MS`），上游 403 时强制刷新重试一次；`/gdtv/*.m3u8` 返回 200 最新 m3u8 内容、`Cache-Control: no-store`，不 302 跳转（避免播放器缓存短效地址）；m3u8 内分片由官方 CDN 直接给播放器，不经过中继。
+  - 部署：`gdtv_cloud` 无第三方运行时依赖，`build.sh` 复制 `server.mjs/signer.mjs/vendor_w.js/run.sh` 到 `dist/`，`run.sh` 执行 `node server.mjs`（监听 `0.0.0.0:8000`）。每次修改后在系统临时目录准备独立源目录 + `execution-config.json`（runtime/build 均 `nodejs20`、build `build.sh`、output `dist`、start `run.sh`、port `8000`），用 Trae deployment CLI 创建部署并等待成功；同站点保持单一 active 部署。旧本机 `gdtv_proxy.mjs`、`run_gdtv_proxy.bat`、`start_gdtv_proxy.vbs`、`install_gdtv_task.ps1` 与计划任务 `IPTV-GDTV-Resolver` 已删除。
+- `local_update.py`：`GDTV_PROXY` 默认 `https://37rgxrlbwv370sk6f1s.traesite.cn`（可用 `IPTV_GDTV_PROXY` 覆盖），`GDTV_CHANNELS` 将 17 路以 `{GDTV_PROXY}/gdtv/{code}.m3u8` 加入 `CURATED`（广东频道）；`probe()` 对中继 URL 放宽 HTTP 等待至 90 秒、ffprobe 30 秒，并拒绝 `127.0.0.1/localhost/192.168.*/10.*`；最终只输出本轮验证通过的线路，不再保留未验证旧线路。
+- 已知限制：中继站点为公开访问；`广东经济科教` 不在 gdtv 官网 18 路中，仍需其他长期源；`南方购物` 已排除；`凤凰卫视香港台`、`港台电视32`、`澳门澳视澳门` 本机网络下官方/公开候选 403/超时，继续在每日更新中重试。
 - 外部分析参考：`djiaoshu/XingShiTV docs/live-source-analysis/GDTV_ANALYSIS.md`、`adminouyang/231006 TV_JS/guangdong.js`（WASM 签名器复现思路）。
 
 ## 6. 历史交付文档（未由 local_update.py 自动重写）

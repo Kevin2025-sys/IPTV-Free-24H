@@ -1,0 +1,155 @@
+// 广东台公网解析中继服务（Node.js 20，无第三方依赖）
+// 播放列表入口：GET /gdtv/<频道代码或pk>.m3u8
+// 每次请求在服务端向官方接口签名换取最新 t_token，并返回最新 m3u8 内容；
+// m3u8 内的分片地址由官方 CDN 提供，可由任意终端直接访问。
+import http from 'node:http';
+import { CHANNELS, lookupChannel, fetchPlaylist, warmupSigner } from './signer.mjs';
+
+const PORT = parseInt(process.env.PORT || '8000', 10);
+const HOST = '0.0.0.0';
+const PLAYLIST_INFLIGHT = new Map();
+
+function log(...args) {
+  console.log(new Date().toISOString(), ...args);
+}
+
+function baseUrl(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() || 'https';
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost').split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+function channelsPayload(base) {
+  const out = {};
+  for (const [code, ch] of Object.entries(CHANNELS)) {
+    out[code] = { pk: ch.pk, name: ch.name, url: `${base}/gdtv/${code}.m3u8` };
+  }
+  return out;
+}
+
+function m3uForAll(base) {
+  const lines = ['#EXTM3U'];
+  for (const [code, ch] of Object.entries(CHANNELS)) {
+    lines.push(`#EXTINF:-1 tvg-name="${ch.name}" group-title="广东频道",${ch.name}`);
+    lines.push(`${base}/gdtv/${code}.m3u8`);
+  }
+  return lines.join('\n') + '\n';
+}
+
+async function getPlaylistShared(ch) {
+  const key = ch.code;
+  if (PLAYLIST_INFLIGHT.has(key)) return PLAYLIST_INFLIGHT.get(key);
+  const p = fetchPlaylist(ch.pk);
+  PLAYLIST_INFLIGHT.set(key, p);
+  try {
+    return await p;
+  } finally {
+    PLAYLIST_INFLIGHT.delete(key);
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  const isHead = req.method === 'HEAD';
+  const cors = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': '*',
+  };
+  try {
+    const base = baseUrl(req);
+    const u = new URL(req.url || '/', base);
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, cors);
+      res.end();
+      return;
+    }
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('method not allowed');
+      return;
+    }
+    if (u.pathname === '/health' || u.pathname === '/healthz') {
+      const body = JSON.stringify({
+        ok: true,
+        service: 'gdtv-relay',
+        channels: Object.keys(CHANNELS).length,
+        time: new Date().toISOString(),
+      });
+      res.writeHead(200, { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(isHead ? undefined : body);
+      return;
+    }
+    if (u.pathname === '/gdtv/channels.json') {
+      const body = JSON.stringify(channelsPayload(base), null, 2);
+      res.writeHead(200, { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(isHead ? undefined : body);
+      return;
+    }
+    if (u.pathname === '/gdtv/playlist.m3u' || u.pathname === '/gdtv/playlist.m3u8') {
+      const body = m3uForAll(base);
+      res.writeHead(200, { ...cors, 'Content-Type': 'application/x-mpegURL; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(isHead ? undefined : body);
+      return;
+    }
+    const m = u.pathname.match(/^\/gdtv\/([a-z0-9_]+)\.m3u8$/i);
+    if (m) {
+      const ch = lookupChannel(m[1]);
+      if (!ch) {
+        res.writeHead(404, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(isHead ? undefined : 'unknown gdtv channel: ' + m[1]);
+        return;
+      }
+      try {
+        const txt = await getPlaylistShared(ch);
+        res.writeHead(200, {
+          ...cors,
+          'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
+          'Cache-Control': 'no-store, max-age=0',
+        });
+        res.end(isHead ? undefined : txt);
+      } catch (e) {
+        log('playlist fail', ch.code, e && e.message ? e.message : String(e));
+        res.writeHead(502, { ...cors, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(isHead ? undefined : 'gdtv resolve failed: ' + (e && e.message ? e.message : 'unknown error'));
+      }
+      return;
+    }
+    if (u.pathname === '/' || u.pathname === '/index.html') {
+      const body = JSON.stringify({
+        ok: true,
+        service: 'gdtv-relay',
+        endpoints: {
+          health: '/health',
+          channels: '/gdtv/channels.json',
+          playlist: '/gdtv/playlist.m3u',
+          stream: '/gdtv/<channel>.m3u8',
+        },
+      });
+      res.writeHead(200, { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(isHead ? undefined : body);
+      return;
+    }
+    res.writeHead(404, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(isHead ? undefined : 'not found');
+  } catch (e) {
+    log('request error', e && e.message ? e.message : String(e));
+    try {
+      res.writeHead(500, { ...cors, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('internal error');
+    } catch (e2) {}
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  log(`gdtv-relay listening on http://${HOST}:${PORT}`);
+  setTimeout(() => {
+    warmupSigner().then(() => log('signer ready')).catch((e) => log('signer warmup fail', e && e.message ? e.message : String(e)));
+  }, 0);
+});
+
+function shutdown() {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 1500).unref();
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

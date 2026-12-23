@@ -1,8 +1,8 @@
 # IPTV-Free-24H 运行状态
 
-- 最近检测：2026-12-23 08:20 UTC（2026-12-23 16:20 北京时间）
-- 本次结果：频道 **458** 个 ｜ 线路 **504** 条
-- 必需清单：**41** 项，正常 **35** 项，缺失 **6** 项
+- 最近检测：2026-12-23 08:23 UTC（2026-12-23 16:23 北京时间）
+- 本次结果：频道 **459** 个 ｜ 线路 **505** 条
+- 必需清单：**41** 项，正常 **36** 项，缺失 **5** 项
 - 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-Free-24H-LocalUpdate），更新后自动推送到 GitHub
 - 运行主机：DESKTOP-TQ626NC
 
@@ -31,7 +31,7 @@
 | 央视频道 | CCTV-17 农业农村 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8 |
 | 央视频道 | CCTV-5+ 体育赛事 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8 |
 | 港澳台频道 | 凤凰卫视中文台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/live/fhzw/ |
-| 港澳台频道 | 凤凰卫视资讯台 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
+| 港澳台频道 | 凤凰卫视资讯台 | ✅ 正常 | 1 | 1920x1080 | http://31.43.191.125:8080/restream/restream/34641 |
 | 港澳台频道 | 凤凰卫视香港台 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
 | 港澳台频道 | 翡翠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/fct/ |
 | 港澳台频道 | 明珠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/mzt/ |
@@ -56,7 +56,6 @@
 
 ## 缺失频道
 
-- 凤凰卫视资讯台
 - 凤凰卫视香港台
 - 港台电视31
 - 港台电视32

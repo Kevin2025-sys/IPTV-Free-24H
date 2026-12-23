@@ -1,0 +1,13 @@
+{
+  "name": "gdtv-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "广东台官方直播 m3u8 公网解析中继（随机换 token）",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

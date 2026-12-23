@@ -18,8 +18,9 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
 
 GITV = 'https://shangyan-livod-cdn.cmsrict.com/gitv_live/{c}/{c}.m3u8'
-# 广东台（GDTV/荔枝网）官方直播为短效 token，由本机 gdtv_proxy.mjs 常驻服务提供稳定入口
-GDTV_PROXY = os.environ.get('IPTV_GDTV_PROXY', 'http://127.0.0.1:8765').rstrip('/')
+# 广东台（GDTV/荔枝网）官方直播为短效 token，由公网解析中继服务动态刷新，
+# 多终端可直接访问（源码见 gdtv_cloud/，部署地址 37rgxrlbwv370sk6f1s.traesite.cn）
+GDTV_PROXY = os.environ.get('IPTV_GDTV_PROXY', 'https://37rgxrlbwv370sk6f1s.traesite.cn').rstrip('/')
 
 # ---- 已抽帧核对台标/节目内容的稳定线路（2026-12-22 验证） ----
 CURATED = []
@@ -61,7 +62,7 @@ CURATED += [
     ('广东频道', '广州南国都市', 'https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8'),
 ]
 
-# 广东台（GDTV/荔枝网）17 个频道：通过本机常驻解析服务动态刷新官方短效 token（仅本机可访问）
+# 广东台（GDTV/荔枝网）17 个频道：通过公网解析中继动态刷新官方短效 token（所有终端可访问）
 GDTV_CHANNELS = [
     ('广东卫视', 'gdws'), ('广东珠江', 'gdzj'), ('广东新闻', 'xwpd'), ('广东民生', 'gdgg'),
     ('广东体育', 'gdty'), ('大湾区卫视', 'nfws'), ('大湾区卫视（海外版）', 'gdgj'),
@@ -334,10 +335,13 @@ def probe(url, catvod=False):
     """返回 (ok, width, height, codec, reason)"""
     if not url.startswith(('http://', 'https://')):
         return (False, 0, 0, '', 'scheme')
+    host = (urllib.parse.urlparse(url).hostname or '').lower()
+    if host in ('127.0.0.1', 'localhost', '0.0.0.0', '::1') or host.startswith('192.168.') or host.startswith('10.'):
+        return (False, 0, 0, '', 'local-host')
     if any(b in url for b in BAD_HOST):
         return (False, 0, 0, '', 'blocked-host')
     try:
-        # 本机 GDTV 解析代理首次可能排队刷新 token，放宽 HTTP 等待时间；ffprobe 仍保持 22s 超时
+        # GDTV 公网解析中继首次可能冷启动并换取最新 token，放宽 HTTP 等待时间
         http_timeout = 90 if url.startswith(GDTV_PROXY + '/') else 10
         st, final, body = http_get(url, timeout=http_timeout, maxb=120000)
         if st != 200:
@@ -352,10 +356,11 @@ def probe(url, catvod=False):
     except Exception as e:
         return (False, 0, 0, '', type(e).__name__)
     try:
+        ff_timeout = 30 if url.startswith(GDTV_PROXY + '/') else 22
         r = subprocess.run(['ffprobe', '-v', 'error', '-extension_picky', '0', '-user_agent', UA,
                             '-rw_timeout', '12000000', '-select_streams', 'v:0',
                             '-show_entries', 'stream=codec_name,width,height', '-of', 'json', url],
-                           capture_output=True, timeout=22)
+                           capture_output=True, timeout=ff_timeout)
         d = json.loads(r.stdout.decode('utf-8', 'ignore') or '{}')
         if d.get('streams') and d['streams'][0].get('width'):
             s = d['streams'][0]
@@ -451,17 +456,10 @@ def main():
                                          'codec': r[3], 'ms': 0})
     print('verified channels', len(verified), flush=True)
 
-    # 合并上一版频道：本轮无法验证到新源的频道继续保留原线路
-    prev_by_key = collections.defaultdict(list)
-    for e in prev_entries:
-        prev_by_key[(e['group'], e['name'])].append(e)
+    # 只输出本轮实测通过验证的线路；无法验证/已失效的源不再沿用，避免黑屏或超时。
     final = {}
     for k, lst in verified.items():
         final[k] = sorted(lst, key=lambda x: (-(x['width'] * x['height']), x['name']))[:3]
-    for k, lst in prev_by_key.items():
-        if k not in final:
-            final[k] = [{'group': k[0], 'name': k[1], 'url': e['url'], 'width': 0, 'height': 0, 'codec': '', 'ms': 0}
-                        for e in lst[:3]]
 
     def cctv_rank(n):
         if n.startswith('CCTV-4K'):

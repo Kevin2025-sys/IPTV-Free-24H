@@ -1,14 +1,13 @@
 {
- "updated_at": "2026-12-23 08:20 UTC",
- "updated_at_cn": "2026-12-23 16:20 北京时间",
+ "updated_at": "2026-12-23 08:23 UTC",
+ "updated_at_cn": "2026-12-23 16:23 北京时间",
  "run_mode": "local-daily-schedule",
  "host": "DESKTOP-TQ626NC",
- "channels": 458,
- "lines": 504,
+ "channels": 459,
+ "lines": 505,
  "required_total": 41,
- "required_ok": 35,
+ "required_ok": 36,
  "missing": [
-  "凤凰卫视资讯台",
   "凤凰卫视香港台",
   "港台电视31",
   "港台电视32",
@@ -190,11 +189,11 @@
   {
    "group": "港澳台频道",
    "name": "凤凰卫视资讯台",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://31.43.191.125:8080/restream/restream/34641",
+   "host": "31.43.191.125:8080",
+   "resolution": "1920x1080"
   },
   {
    "group": "港澳台频道",
