@@ -1,12 +1,12 @@
 # IPTV-Free-24H 运行状态
 
-- 最近检测：2026-12-23 05:24 UTC（2026-12-23 13:24 北京时间）
-- 本次结果：频道 **512** 个 ｜ 线路 **564** 条
-- 必需清单：**41** 项，正常 **33** 项，缺失 **8** 项
+- 最近检测：2026-12-23 07:07 UTC（2026-12-23 15:07 北京时间）
+- 本次结果：频道 **524** 个 ｜ 线路 **576** 条
+- 必需清单：**41** 项，正常 **37** 项，缺失 **4** 项
 - 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-Free-24H-LocalUpdate），更新后自动推送到 GitHub
 - 运行主机：DESKTOP-TQ626NC
 
-> 本文件由 update_iptv.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。
+> 本文件由 local_update.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。
 
 ## 必需频道检查清单
 
@@ -30,27 +30,27 @@
 | 央视频道 | CCTV-16 奥林匹克 | ✅ 正常 | 2 | 1920x1080 | https://iptv.catvod.com/catvods/cctv16.m3u8?h=884590f3f8d5cca4551d01e4200bb2fa&e=1829467027 |
 | 央视频道 | CCTV-17 农业农村 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8 |
 | 央视频道 | CCTV-5+ 体育赛事 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8 |
-| 港澳台频道 | 凤凰卫视中文台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/live/fhzw/ |
+| 港澳台频道 | 凤凰卫视中文台 | ✅ 正常 | 2 | 1920x1080 | https://cdn3.indevs.in/stream/live/fhzw/ |
 | 港澳台频道 | 凤凰卫视资讯台 | ✅ 正常 | 1 | 沿用上次可用线路 | http://31.43.191.125:8080/restream/restream/34641 |
 | 港澳台频道 | 凤凰卫视香港台 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
 | 港澳台频道 | 翡翠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/fct/ |
 | 港澳台频道 | 明珠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/mzt/ |
-| 港澳台频道 | 无线新闻台 | ✅ 正常 | 1 | 沿用上次可用线路 | https://live.i-news.tv/hls/stream.m3u8 |
+| 港澳台频道 | 无线新闻台 | ✅ 正常 | 1 | 1280x720 | https://live.i-news.tv/hls/stream.m3u8 |
 | 港澳台频道 | TVB Plus | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/tvbp/ |
 | 港澳台频道 | TVB星河 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/live/tvbxh/ |
 | 港澳台频道 | 港台电视31 | ✅ 正常 | 2 | 沿用上次可用线路 | https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8 |
 | 港澳台频道 | 港台电视32 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
 | 港澳台频道 | 澳门澳视澳门 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
-| 广东频道 | 广东卫视 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8 |
+| 广东频道 | 广东卫视 | ✅ 正常 | 3 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8 |
 | 广东频道 | 深圳卫视 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8 |
-| 广东频道 | 广东珠江 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
-| 广东频道 | 广东体育 | ✅ 正常 | 1 | 沿用上次可用线路 | http://183.11.239.36:808/hls/2/index.m3u8 |
-| 广东频道 | 广东新闻 | ✅ 正常 | 1 | 沿用上次可用线路 | http://38.75.136.137:98/gslb/dsdqpub/gdxw.m3u8?auth=testpub |
-| 广东频道 | 广东公共 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
-| 广东频道 | 广东影视 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
-| 广东频道 | 广东少儿 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
+| 广东频道 | 广东珠江 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/gdzj.m3u8 |
+| 广东频道 | 广东体育 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/gdty.m3u8 |
+| 广东频道 | 广东新闻 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/xwpd.m3u8 |
+| 广东频道 | 广东公共 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/gdgg.m3u8 |
+| 广东频道 | 广东影视 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/gdys.m3u8 |
+| 广东频道 | 广东少儿 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/gdse.m3u8 |
 | 广东频道 | 广东经济科教 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
-| 广东频道 | 大湾区卫视 | ✅ 正常 | 1 | 沿用上次可用线路 | http://183.11.239.36:808/hls/132/index.m3u8 |
+| 广东频道 | 大湾区卫视 | ✅ 正常 | 1 | 1280x720 | http://127.0.0.1:8765/gdtv/nfws.m3u8 |
 | 广东频道 | 广州综合 | ✅ 正常 | 1 | 1280x720 | https://tencentplaybusiness.gztv.com/live/zonghes.m3u8 |
 | 广东频道 | 广州新闻 | ✅ 正常 | 1 | 1280x720 | https://tencentplaybusiness.gztv.com/live/xinwen.m3u8 |
 
@@ -59,10 +59,6 @@
 - 凤凰卫视香港台
 - 港台电视32
 - 澳门澳视澳门
-- 广东珠江
-- 广东公共
-- 广东影视
-- 广东少儿
 - 广东经济科教
 
 ## 播放列表与状态文件

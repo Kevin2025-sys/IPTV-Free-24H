@@ -1,20 +1,16 @@
 {
- "updated_at": "2026-12-23 05:24 UTC",
- "updated_at_cn": "2026-12-23 13:24 北京时间",
+ "updated_at": "2026-12-23 07:07 UTC",
+ "updated_at_cn": "2026-12-23 15:07 北京时间",
  "run_mode": "local-daily-schedule",
  "host": "DESKTOP-TQ626NC",
- "channels": 512,
- "lines": 564,
+ "channels": 524,
+ "lines": 576,
  "required_total": 41,
- "required_ok": 33,
+ "required_ok": 37,
  "missing": [
   "凤凰卫视香港台",
   "港台电视32",
   "澳门澳视澳门",
-  "广东珠江",
-  "广东公共",
-  "广东影视",
-  "广东少儿",
   "广东经济科教"
  ],
  "required": [
@@ -184,7 +180,7 @@
    "group": "港澳台频道",
    "name": "凤凰卫视中文台",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://cdn3.indevs.in/stream/live/fhzw/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -232,7 +228,7 @@
    "lines": 1,
    "url": "https://live.i-news.tv/hls/stream.m3u8",
    "host": "live.i-news.tv",
-   "resolution": "沿用上次可用线路"
+   "resolution": "1280x720"
   },
   {
    "group": "港澳台频道",
@@ -283,7 +279,7 @@
    "group": "广东频道",
    "name": "广东卫视",
    "ok": true,
-   "lines": 2,
+   "lines": 3,
    "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8",
    "host": "shangyan-livod-cdn.cmsrict.com",
    "resolution": "1920x1080"
@@ -300,56 +296,56 @@
   {
    "group": "广东频道",
    "name": "广东珠江",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://127.0.0.1:8765/gdtv/gdzj.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广东体育",
    "ok": true,
    "lines": 1,
-   "url": "http://183.11.239.36:808/hls/2/index.m3u8",
-   "host": "183.11.239.36:808",
-   "resolution": "沿用上次可用线路"
+   "url": "http://127.0.0.1:8765/gdtv/gdty.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广东新闻",
    "ok": true,
    "lines": 1,
-   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdxw.m3u8?auth=testpub",
-   "host": "38.75.136.137:98",
-   "resolution": "沿用上次可用线路"
+   "url": "http://127.0.0.1:8765/gdtv/xwpd.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广东公共",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://127.0.0.1:8765/gdtv/gdgg.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广东影视",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://127.0.0.1:8765/gdtv/gdys.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
    "name": "广东少儿",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "http://127.0.0.1:8765/gdtv/gdse.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
@@ -365,9 +361,9 @@
    "name": "大湾区卫视",
    "ok": true,
    "lines": 1,
-   "url": "http://183.11.239.36:808/hls/132/index.m3u8",
-   "host": "183.11.239.36:808",
-   "resolution": "沿用上次可用线路"
+   "url": "http://127.0.0.1:8765/gdtv/nfws.m3u8",
+   "host": "127.0.0.1:8765",
+   "resolution": "1280x720"
   },
   {
    "group": "广东频道",
