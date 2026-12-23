@@ -57,8 +57,6 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
 https://iptv.catvod.com/live/cctv13.m3u8?h=3b8263035ccff0930c3a32099603f8a7&e=1798535827
 #EXTINF:-1 tvg-name="CCTV-14 少儿" group-title="央视频道",CCTV-14 少儿
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-14 少儿" group-title="央视频道",CCTV-14 少儿
-https://iptv.catvod.com/catvods/cctv14.m3u8?h=85f002128b8bd8117c14c9c896762886&e=1829467027
 #EXTINF:-1 tvg-name="CCTV-15 音乐" group-title="央视频道",CCTV-15 音乐
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV-15 音乐" group-title="央视频道",CCTV-15 音乐
@@ -100,9 +98,9 @@ https://iptv.catvod.com/catvods/cgtnxby.m3u8?h=d9052f24b3a76470cdfb4e6936fa3db7&
 #EXTINF:-1 tvg-name="CGTN记录" group-title="央视频道",CGTN记录
 https://english-livebkali.cgtn.com/live/doccgtn.m3u8
 #EXTINF:-1 tvg-name="CGTN记录" group-title="央视频道",CGTN记录
-https://iptv.catvod.com/catvods/cgtnwyjl.m3u8?h=0b0df33a12fddd942ed20f9c770f98bf&e=1829467027
-#EXTINF:-1 tvg-name="CGTN记录" group-title="央视频道",CGTN记录
 https://0472.org/hls/cgtnd.m3u8
+#EXTINF:-1 tvg-name="CGTN记录" group-title="央视频道",CGTN记录
+https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
 #EXTINF:-1 tvg-name="CGTN阿语" group-title="央视频道",CGTN阿语
 https://0472.org/hls/cgtna.m3u8
 #EXTINF:-1 tvg-name="CGTN阿语" group-title="央视频道",CGTN阿语
@@ -212,9 +210,9 @@ https://iptv.catvod.com/catvods/ynws.m3u8?h=dbffc6766f85e8128395b8ba0c993bec&e=1
 #EXTINF:-1 tvg-name="内蒙古卫视" group-title="卫视频道",内蒙古卫视
 https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视频道",北京卫视
-https://iptv.catvod.com/bklive/live/bjws.m3u8?exp=1798535827&sig=559c180da241edae7dea3476b31a433b0c469cd3d312e81deb7057c5ff9ae4a3
-#EXTINF:-1 tvg-name="北京卫视" group-title="卫视频道",北京卫视
 https://iptv.catvod.com/catvods/bjws.m3u8?h=05807c673e5d566303800af817abe696&e=1829467027
+#EXTINF:-1 tvg-name="北京卫视" group-title="卫视频道",北京卫视
+https://iptv.catvod.com/bklive/live/bjws.m3u8?exp=1798535827&sig=559c180da241edae7dea3476b31a433b0c469cd3d312e81deb7057c5ff9ae4a3
 #EXTINF:-1 tvg-name="吉林卫视" group-title="卫视频道",吉林卫视
 https://iptv.catvod.com/bklive/live/jlws.m3u8?exp=1798535827&sig=17329a5ac7f004a49b29c742c85fb3e012446cc61516d3d8a7c1696f1d12f611
 #EXTINF:-1 tvg-name="四川卫视" group-title="卫视频道",四川卫视
@@ -235,8 +233,6 @@ https://iptv.catvod.com/catvods/sdws.m3u8?h=fc66a14a528b0c115c74573fa1dfd29c&e=1
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8
 #EXTINF:-1 tvg-name="山西卫视" group-title="卫视频道",山西卫视
 https://iptv.catvod.com/bklive/live/shanxiws.m3u8?exp=1798535827&sig=587430c2242b074c6d0aa24b813b335283a35a84b33fc666b5520ff92fc8dafc
-#EXTINF:-1 tvg-name="广西卫视" group-title="卫视频道",广西卫视
-https://iptv.catvod.com/bklive/live/gxws.m3u8?exp=1798535827&sig=300c051d53009d19728252868c0dd4d386542b8bc3bab07bba88d79c6e2884c7
 #EXTINF:-1 tvg-name="广西卫视" group-title="卫视频道",广西卫视
 https://iptv.catvod.com/catvods/gxws.m3u8?h=053c2bcbbf3333c5f0bb658dc6bd2a23&e=1829467027
 #EXTINF:-1 tvg-name="延边卫视" group-title="卫视频道",延边卫视
@@ -270,9 +266,9 @@ https://iptv.catvod.com/catvods/hnws2.m3u8?h=906c80f8a9c006ea44fb5279b98fc3ac&e=
 #EXTINF:-1 tvg-name="湖北卫视" group-title="卫视频道",湖北卫视
 https://iptv.catvod.com/bklive/live/hbws.m3u8?exp=1798535827&sig=58e36f439b444227683b9310ef35651a94fc4064fe3e28f2b945be5c0632e05b
 #EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
-https://iptv.catvod.com/catvods/hnws.m3u8?h=383550a3cc81aed98fba7895268db95e&e=1829467027
-#EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
 https://iptv.catvod.com/bklive/live/hnws.m3u8?exp=1798535827&sig=f7e957c2265479d190e74bca0f31973f0871e161b24199d9aad7e16960d4c501
+#EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
+https://iptv.catvod.com/catvods/hnws.m3u8?h=383550a3cc81aed98fba7895268db95e&e=1829467027
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="卫视频道",甘肃卫视
 https://iptv.catvod.com/bklive/live/gsws.m3u8?exp=1798535827&sig=02152329c67cadf33ca4fdde0bd579f65f73e7d149c9336c225a106c214f2f53
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="卫视频道",甘肃卫视
@@ -402,9 +398,9 @@ https://jwcdnqx.hebyun.com.cn/live/hdxwzh/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="邯郸科技教育" group-title="地方频道",邯郸科技教育
 https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="雅安新闻综合" group-title="地方频道",雅安新闻综合
-https://play.yunxya.com/channellive/xinwen.m3u8
-#EXTINF:-1 tvg-name="雅安新闻综合" group-title="地方频道",雅安新闻综合
 https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8
+#EXTINF:-1 tvg-name="雅安新闻综合" group-title="地方频道",雅安新闻综合
+https://play.yunxya.com/channellive/xinwen.m3u8
 #EXTINF:-1 tvg-name="CCTV 怀旧剧场" group-title="影视剧场",CCTV 怀旧剧场
 https://iptv.catvod.com/catvods/cctvhjjc.m3u8?h=f640681f1ac86d5b2d82138eb2b29520&e=1829467027
 #EXTINF:-1 tvg-name="CCTV 第一剧场" group-title="影视剧场",CCTV 第一剧场
