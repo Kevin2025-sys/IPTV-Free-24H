@@ -1,14 +1,16 @@
 {
- "updated_at": "2026-12-23 07:07 UTC",
- "updated_at_cn": "2026-12-23 15:07 北京时间",
+ "updated_at": "2026-12-23 08:20 UTC",
+ "updated_at_cn": "2026-12-23 16:20 北京时间",
  "run_mode": "local-daily-schedule",
  "host": "DESKTOP-TQ626NC",
- "channels": 524,
- "lines": 576,
+ "channels": 458,
+ "lines": 504,
  "required_total": 41,
- "required_ok": 37,
+ "required_ok": 35,
  "missing": [
+  "凤凰卫视资讯台",
   "凤凰卫视香港台",
+  "港台电视31",
   "港台电视32",
   "澳门澳视澳门",
   "广东经济科教"
@@ -180,7 +182,7 @@
    "group": "港澳台频道",
    "name": "凤凰卫视中文台",
    "ok": true,
-   "lines": 2,
+   "lines": 1,
    "url": "https://cdn3.indevs.in/stream/live/fhzw/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -188,11 +190,11 @@
   {
    "group": "港澳台频道",
    "name": "凤凰卫视资讯台",
-   "ok": true,
-   "lines": 1,
-   "url": "http://31.43.191.125:8080/restream/restream/34641",
-   "host": "31.43.191.125:8080",
-   "resolution": "沿用上次可用线路"
+   "ok": false,
+   "lines": 0,
+   "url": "",
+   "host": "",
+   "resolution": ""
   },
   {
    "group": "港澳台频道",
@@ -251,11 +253,11 @@
   {
    "group": "港澳台频道",
    "name": "港台电视31",
-   "ok": true,
-   "lines": 2,
-   "url": "https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8",
-   "host": "rthklive1-lh.akamaihd.net",
-   "resolution": "沿用上次可用线路"
+   "ok": false,
+   "lines": 0,
+   "url": "",
+   "host": "",
+   "resolution": ""
   },
   {
    "group": "港澳台频道",
@@ -298,8 +300,8 @@
    "name": "广东珠江",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/gdzj.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdzj.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -307,8 +309,8 @@
    "name": "广东体育",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/gdty.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdty.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -316,8 +318,8 @@
    "name": "广东新闻",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/xwpd.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/xwpd.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -325,8 +327,8 @@
    "name": "广东公共",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/gdgg.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdgg.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -334,8 +336,8 @@
    "name": "广东影视",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/gdys.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdys.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -343,8 +345,8 @@
    "name": "广东少儿",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/gdse.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdse.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
@@ -361,8 +363,8 @@
    "name": "大湾区卫视",
    "ok": true,
    "lines": 1,
-   "url": "http://127.0.0.1:8765/gdtv/nfws.m3u8",
-   "host": "127.0.0.1:8765",
+   "url": "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/nfws.m3u8",
+   "host": "37rgxrlbwv370sk6f1s.traesite.cn",
    "resolution": "1280x720"
   },
   {
