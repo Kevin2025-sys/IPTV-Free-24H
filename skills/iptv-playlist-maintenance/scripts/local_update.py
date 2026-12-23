@@ -422,9 +422,10 @@ def main():
         time.sleep(0.02)
         is_cv = 'catvod.com' in u
         r = probe(u, catvod=is_cv)
-        if is_cv and not r[0]:
-            time.sleep(0.4)
-            r = probe(u, catvod=True)
+        # catvod 与 restream 中转容易受瞬时限流/超时影响，失败后短暂等待重试一次
+        if not r[0] and (is_cv or '31.43.191.125' in u or 'restream' in u):
+            time.sleep(0.6 if is_cv else 1.2)
+            r = probe(u, catvod=is_cv)
         return u, r
 
     with ThreadPoolExecutor(max_workers=8) as ex:
