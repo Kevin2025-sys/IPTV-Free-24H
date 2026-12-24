@@ -109,6 +109,8 @@ https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8
 https://cdn3.indevs.in/stream/tvb/tvbp/
 #EXTINF:-1 tvg-name="TVB星河" group-title="港澳台频道",TVB星河
 https://cdn3.indevs.in/stream/live/tvbxh/
+#EXTINF:-1 tvg-name="TVB星河" group-title="港澳台频道",TVB星河
+http://31.43.191.125:8080/restream/restream/34560
 #EXTINF:-1 tvg-name="WXTV (480p)" group-title="港澳台频道",WXTV (480p)
 https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8
 #EXTINF:-1 tvg-name="人间卫视" group-title="港澳台频道",人间卫视
@@ -117,10 +119,14 @@ https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 tvg-name="凤凰卫视中文台" group-title="港澳台频道",凤凰卫视中文台
 https://cdn3.indevs.in/stream/live/fhzw/
+#EXTINF:-1 tvg-name="凤凰卫视中文台" group-title="港澳台频道",凤凰卫视中文台
+http://31.43.191.125:8080/restream/restream/34629
 #EXTINF:-1 tvg-name="凤凰卫视资讯台" group-title="港澳台频道",凤凰卫视资讯台
 http://31.43.191.125:8080/restream/restream/34641
 #EXTINF:-1 tvg-name="明珠台" group-title="港澳台频道",明珠台
 https://cdn3.indevs.in/stream/tvb/mzt/
+#EXTINF:-1 tvg-name="港台电视31" group-title="港澳台频道",港台电视31
+https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8
 #EXTINF:-1 tvg-name="翡翠台" group-title="港澳台频道",翡翠台
 https://cdn3.indevs.in/stream/tvb/fct/
 #EXTINF:-1 tvg-name="翡翠台 4K" group-title="港澳台频道",翡翠台 4K
@@ -191,8 +197,6 @@ https://iptv.catvod.com/catvods/ynws.m3u8?h=dbffc6766f85e8128395b8ba0c993bec&e=1
 https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视频道",北京卫视
 https://iptv.catvod.com/catvods/bjws.m3u8?h=05807c673e5d566303800af817abe696&e=1829467027
-#EXTINF:-1 tvg-name="北京卫视" group-title="卫视频道",北京卫视
-https://iptv.catvod.com/bklive/live/bjws.m3u8?exp=1798535827&sig=559c180da241edae7dea3476b31a433b0c469cd3d312e81deb7057c5ff9ae4a3
 #EXTINF:-1 tvg-name="四川卫视" group-title="卫视频道",四川卫视
 https://iptv.catvod.com/catvods/scws.m3u8?h=12838a6d6f12937ed10de1554f7d5b3c&e=1829467027
 #EXTINF:-1 tvg-name="天津卫视" group-title="卫视频道",天津卫视
@@ -215,8 +219,6 @@ https://iptv.catvod.com/catvods/gxws.m3u8?h=053c2bcbbf3333c5f0bb658dc6bd2a23&e=1
 https://srs.iyb983.cn:443/video/CYS/index.m3u8
 #EXTINF:-1 tvg-name="延边卫视" group-title="卫视频道",延边卫视
 https://srs.iyb983.cn/video/CYS/index.m3u8
-#EXTINF:-1 tvg-name="新疆卫视" group-title="卫视频道",新疆卫视
-https://iptv.catvod.com/bklive/live/xjws.m3u8?exp=1798535827&sig=0228ca7d00f59f8c0d616743bb631cd6425ae43ea1fc7e526af7928ce24c1fde
 #EXTINF:-1 tvg-name="江苏卫视" group-title="卫视频道",江苏卫视
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8
 #EXTINF:-1 tvg-name="江西卫视" group-title="卫视频道",江西卫视
@@ -227,8 +229,6 @@ https://iptv.catvod.com/bklive/live/jxws.m3u8?exp=1798535827&sig=0995e646bc1d3c6
 https://event.pull.hebtv.com/live/live101.m3u8
 #EXTINF:-1 tvg-name="河北卫视" group-title="卫视频道",河北卫视
 https://iptv.catvod.com/bklive/live/hebws.m3u8?exp=1798535827&sig=f4899982b613aa1bad63921a40162dbbcc32c041187547de248fb51fc15efd0b
-#EXTINF:-1 tvg-name="河北卫视" group-title="卫视频道",河北卫视
-https://tv.pull.hebtv.com/jishi/weishipindao.m3u8?t=1854721069&k=ca557faf4d869ca5959ee951a3da2817
 #EXTINF:-1 tvg-name="河南卫视" group-title="卫视频道",河南卫视
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8
 #EXTINF:-1 tvg-name="河南卫视" group-title="卫视频道",河南卫视
@@ -242,9 +242,9 @@ https://iptv.catvod.com/catvods/hnws2.m3u8?h=906c80f8a9c006ea44fb5279b98fc3ac&e=
 #EXTINF:-1 tvg-name="湖北卫视" group-title="卫视频道",湖北卫视
 https://iptv.catvod.com/bklive/live/hbws.m3u8?exp=1798535827&sig=58e36f439b444227683b9310ef35651a94fc4064fe3e28f2b945be5c0632e05b
 #EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
-https://iptv.catvod.com/bklive/live/hnws.m3u8?exp=1798535827&sig=f7e957c2265479d190e74bca0f31973f0871e161b24199d9aad7e16960d4c501
-#EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
 https://iptv.catvod.com/catvods/hnws.m3u8?h=383550a3cc81aed98fba7895268db95e&e=1829467027
+#EXTINF:-1 tvg-name="湖南卫视" group-title="卫视频道",湖南卫视
+https://iptv.catvod.com/bklive/live/hnws.m3u8?exp=1798535827&sig=f7e957c2265479d190e74bca0f31973f0871e161b24199d9aad7e16960d4c501
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="卫视频道",甘肃卫视
 https://iptv.catvod.com/bklive/live/gsws.m3u8?exp=1798535827&sig=02152329c67cadf33ca4fdde0bd579f65f73e7d149c9336c225a106c214f2f53
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="卫视频道",甘肃卫视
@@ -263,8 +263,6 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8
 #EXTINF:-1 tvg-name="陕西卫视" group-title="卫视频道",陕西卫视
 https://iptv.catvod.com/bklive/live/saxws.m3u8?exp=1798535827&sig=61289a2b421baa023908ac5a0eecd1a018dedbc796e4594e28b37c05bd8c8843
-#EXTINF:-1 tvg-name="青海卫视" group-title="卫视频道",青海卫视
-https://iptv.catvod.com/bklive/live/qhws.m3u8?exp=1798535827&sig=d158091f89025343a17a9f1754d674286a32428f2ed5eb2ab71547a2a5711b2d
 #EXTINF:-1 tvg-name="黑龙江卫视" group-title="卫视频道",黑龙江卫视
 https://iptv.catvod.com/bklive/live/hljws.m3u8?exp=1798535827&sig=b7ff759e82e74deba6f1e3a057b5d10271ee57224e8a07e70479088b12d23acc
 #EXTINF:-1 tvg-name="CETV-1 中国教育" group-title="地方频道",CETV-1 中国教育
@@ -327,12 +325,6 @@ https://miku-live-hls-gemwkl-tv.geermurmt.cn/gemwkl-tv/xwzh.m3u8?sign=bd290c67d5
 https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
 #EXTINF:-1 tvg-name="梨园频道" group-title="地方频道",梨园频道
 https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
-#EXTINF:-1 tvg-name="洛阳文旅" group-title="地方频道",洛阳文旅
-https://live.lytv.com.cn/live/LYTV3.m3u8
-#EXTINF:-1 tvg-name="洛阳新闻综合" group-title="地方频道",洛阳新闻综合
-https://live.lytv.com.cn/live/LYTV1.m3u8
-#EXTINF:-1 tvg-name="洛阳科教" group-title="地方频道",洛阳科教
-https://live.lytv.com.cn/live/LYTV2.m3u8
 #EXTINF:-1 tvg-name="海宁新闻综合" group-title="地方频道",海宁新闻综合
 https://p2hs.vzan.com/slowlive/317913155078575177/live.m3u8
 #EXTINF:-1 tvg-name="清河经济综艺" group-title="地方频道",清河经济综艺
@@ -503,8 +495,6 @@ https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8
 https://server.gointernet.gr/live/livestream.m3u8
 #EXTINF:-1 tvg-name="Center TV" group-title="国际·Greece",Center TV
 https://eu1.streams.gr:8081/centertv/index.m3u8
-#EXTINF:-1 tvg-name="Egnatia" group-title="国际·Greece",Egnatia
-https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u
 #EXTINF:-1 tvg-name="Gnomi" group-title="国际·Greece",Gnomi
 https://live.streams.ovh:8081/gnomitv/index.m3u8
 #EXTINF:-1 tvg-name="One Channel" group-title="国际·Greece",One Channel
@@ -527,8 +517,6 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/bpetv.sdp/playlist.m3u8
 https://citytv.hu/playlist.m3u8
 #EXTINF:-1 tvg-name="DTV Ⓖ" group-title="国际·Hungary",DTV Ⓖ
 https://cloudfront44.lexanetwork.com:1344/relay44_1/livestream002.sdp/playlist.m3u8
-#EXTINF:-1 tvg-name="EWTN TV" group-title="国际·Hungary",EWTN TV
-https://hls.iptvservice.eu/hls/ewtn-hd.m3u8
 #EXTINF:-1 tvg-name="FehérvárTV" group-title="国际·Hungary",FehérvárTV
 https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE046.sdp/playlist.m3u8
 #EXTINF:-1 tvg-name="Gyöngyös TV" group-title="国际·Hungary",Gyöngyös TV
@@ -607,8 +595,6 @@ https://1601580044.rsc.cdn77.org/live/_jcn_/amls:CHANNEL_2/playlist.m3u8
 https://5f22d76e220e1.streamlock.net/medjugorjeitaliatv/medjugorjeitaliatv/playlist.m3u8
 #EXTINF:-1 tvg-name="Nuova TV Nazionale" group-title="国际·Italy",Nuova TV Nazionale
 https://stream4.xdevel.com/video0s975955-782/stream/playlist.m3u8
-#EXTINF:-1 tvg-name="Onda Novara Tv" group-title="国际·Italy",Onda Novara Tv
-https://585b674743bbb.streamlock.net/9006/9006/playlist.m3u8
 #EXTINF:-1 tvg-name="Onda Tv Sicilia" group-title="国际·Italy",Onda Tv Sicilia
 https://5926fc9c7c5b2.streamlock.net/9040/9040/playlist.m3u8
 #EXTINF:-1 tvg-name="Orler Tv" group-title="国际·Italy",Orler Tv
@@ -731,8 +717,6 @@ https://www.theclubfactory.com/streaming/index.m3u8
 https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/playlist.m3u8
 #EXTINF:-1 tvg-name="Tele Ischia" group-title="国际·Italy",Tele Ischia
 https://57068da1deb21.streamlock.net/livetv/livetv/playlist.m3u8
-#EXTINF:-1 tvg-name="Tele Laser" group-title="国际·Italy",Tele Laser
-https://585b674743bbb.streamlock.net/9022/9022/playlist.m3u8
 #EXTINF:-1 tvg-name="Tele Mantova" group-title="国际·Italy",Tele Mantova
 https://5ce9406b73c33.streamlock.net/TeleMantova/livestream/playlist.m3u8
 #EXTINF:-1 tvg-name="Tele Mia" group-title="国际·Italy",Tele Mia
@@ -765,8 +749,6 @@ https://stream9.xdevel.com/video1s975436-830/stream/playlist.m3u8
 https://5f22d76e220e1.streamlock.net/tltmolise/tltmolise/playlist.m3u8
 #EXTINF:-1 tvg-name="TSD Tv Arezzo(Tele San Domenico)" group-title="国际·Italy",TSD Tv Arezzo(Tele San Domenico)
 https://stream.mariatvcdn.com/tsd/7c59373bfdb38201b9215ff86f0ce6af.sdp/playlist.m3u8
-#EXTINF:-1 tvg-name="TSN Tele Sondrio News" group-title="国际·Italy",TSN Tele Sondrio News
-https://189790-castr.akamaized.net/633d685a281cd401ae82c2f7/live_bc04bf70449f11ed80952100db9e5fd9/tracks-v1a1/rewind-3600.m3u8
 #EXTINF:-1 tvg-name="TV 2000" group-title="国际·Italy",TV 2000
 https://hls-live-tv2000.akamaized.net/hls/live/2028510/tv2000/master.m3u8
 #EXTINF:-1 tvg-name="Tv Prato" group-title="国际·Italy",Tv Prato
@@ -783,8 +765,6 @@ https://a8a02dd9a49a4fc9810743615c65ab73.msvdn.net/live/S76734991/i6NeNqLYaspb/p
 https://ed04.top-ix.org/avtvlive/videonovara/streaming/playlist.m3u8
 #EXTINF:-1 tvg-name="Videotelecarnia" group-title="国际·Italy",Videotelecarnia
 https://rst2.saiuzwebnetwork.it:8081/vtccarnia/index.m3u8
-#EXTINF:-1 tvg-name="Vintage Radio Tv" group-title="国际·Italy",Vintage Radio Tv
-https://5f22d76e220e1.streamlock.net/vintageradiotv/vintageradiotv/playlist.m3u8
 #EXTINF:-1 tvg-name="Aliman TV" group-title="国际·Lebanon",Aliman TV
 https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8
 #EXTINF:-1 tvg-name="Nour Al Koddas" group-title="国际·Lebanon",Nour Al Koddas
@@ -977,8 +957,6 @@ https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master
 https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8
 #EXTINF:-1 tvg-name="History Hit" group-title="国际·文旅",History Hit
 https://lds-timeline-rakuten.amagi.tv/1080p-cc/index.m3u8
-#EXTINF:-1 tvg-name="InTravel" group-title="国际·文旅",InTravel
-https://amg00861-amg00861c10-rakuten-uk-3152.playouts.now.amagi.tv/1080p/index.m3u8
 #EXTINF:-1 tvg-name="Love Nature 4K" group-title="国际·文旅",Love Nature 4K
 https://pb-ehs1glsha1juy.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ehs1glsha1juy/f2141f37-1f48-475b-ba54-b9efb62346db/0.m3u8
 #EXTINF:-1 tvg-name="RT Documentary" group-title="国际·文旅",RT Documentary

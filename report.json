@@ -1,14 +1,13 @@
 {
- "updated_at": "2026-12-23 08:23 UTC",
- "updated_at_cn": "2026-12-23 16:23 北京时间",
+ "updated_at": "2026-12-24 00:07 UTC",
+ "updated_at_cn": "2026-12-24 08:07 北京时间",
  "run_mode": "local-daily-schedule",
- "channels": 459,
- "lines": 505,
+ "channels": 448,
+ "lines": 494,
  "required_total": 41,
- "required_ok": 36,
+ "required_ok": 37,
  "missing": [
   "凤凰卫视香港台",
-  "港台电视31",
   "港台电视32",
   "澳门澳视澳门",
   "广东经济科教"
@@ -180,7 +179,7 @@
    "group": "港澳台频道",
    "name": "凤凰卫视中文台",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://cdn3.indevs.in/stream/live/fhzw/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -243,7 +242,7 @@
    "group": "港澳台频道",
    "name": "TVB星河",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "url": "https://cdn3.indevs.in/stream/live/tvbxh/",
    "host": "cdn3.indevs.in",
    "resolution": "1920x1080"
@@ -251,11 +250,11 @@
   {
    "group": "港澳台频道",
    "name": "港台电视31",
-   "ok": false,
-   "lines": 0,
-   "url": "",
-   "host": "",
-   "resolution": ""
+   "ok": true,
+   "lines": 1,
+   "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+   "host": "rthktv31-live.akamaized.net",
+   "resolution": "640x360"
   },
   {
    "group": "港澳台频道",
