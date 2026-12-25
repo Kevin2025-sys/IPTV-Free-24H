@@ -43,6 +43,8 @@ SOURCES = [
     ("interface", INTERFACE_URL),
 ]
 BRANCH = "main"
+# 与本机另一台电脑同时更新导致分叉时置位：本轮只更新本地文件，不向远端推送
+PUSH_BLOCKED = False
 INTERFACE_HOST = (urllib.parse.urlparse(INTERFACE_URL).hostname or "").lower()
 
 # 只保留本轮实测通过线路；拒绝回环/本机地址；内网订阅源地址按配置保留并标注
@@ -484,8 +486,10 @@ def git_sync():
     if rr.returncode == 0 and len(rr.stdout.split()) == 2:
         ahead, behind = (int(x) for x in rr.stdout.split())
     if ahead and behind:
-        log("本地与远端已分叉（领先 %d / 落后 %d），为免版本混乱本轮中止，请先人工同步" % (ahead, behind))
-        return False
+        global PUSH_BLOCKED
+        PUSH_BLOCKED = True
+        log("本地与远端已分叉（领先 %d / 落后 %d）：本轮照常更新本地文件，但跳过推送，待人工合并" % (ahead, behind))
+        return True
     if behind:
         rm = git_run(["git", "merge", "--ff-only", "origin/%s" % BRANCH])
         if rm.returncode != 0:
@@ -502,7 +506,7 @@ def git_push(updated_cn):
         log("跳过推送：当前目录尚未初始化 Git 仓库")
         return False
     # 推送前再次同步：另一台电脑可能在本轮运行期间推送了更新
-    if not git_sync():
+    if not git_sync() or PUSH_BLOCKED:
         log("远端已变化或已分叉，本轮不推送，避免覆盖另一台电脑的更新")
         return False
     env = os.environ.copy()

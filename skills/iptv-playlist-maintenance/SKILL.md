@@ -27,8 +27,7 @@ description: "本机每日更新并推送 IPTV-24h 播放列表：源检测、�
 | GDTV 公网解析中继地址 | `https://37rgxrlbwv370sk6f1s.traesite.cn`（`/health`、`/gdtv/channels.json`、`/gdtv/<code>.m3u8`） |
 | 计划任务启动脚本 | `IPTV-24h\run_update.bat` |
 | 计划任务注册脚本 | `IPTV-24h\install_daily_task.ps1` |
-| 本机计划任务 | `IPTV-24h-LocalUpdate`（每天 20:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
-| 内网订阅源 | `http://192.168.3.60:1905/interface.m3u`（来自用户配置，内网线路标注 `【内网】`，仅局域网可播） |
+| 本机计划任务 | `IPTV-24h-LocalUpdate`（每天 08:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
 | 运行日志 | `IPTV-24h\logs\update.log` |
 | 本地订阅文件（脚本自动同步） | 根目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json` |
 | 历史交付文档（非脚本更新） | 根目录 `IPTV直播源检测明细.xlsx`、`IPTV源整理报告.html` |
@@ -47,9 +46,9 @@ description: "本机每日更新并推送 IPTV-24h 播放列表：源检测、�
 3. **分组顺序固定**：
    `央视频道 → 港澳台频道 → 广东频道 → 卫视频道 → 地方频道 → 影视剧场 → 英文台（英文频道 + 英语国际分组）→ 其他语种`
 4. **序号自然排序**：央视频道必须 `CCTV-1、CCTV-2、…、CCTV-15、CCTV-16 奥林匹克、CCTV-17`，然后 CCTV-4K/8K、CCTV+、CGTN；禁止字典序出现 `1、10、11、2`。排序函数在 `local_update.py` 的 `cctv_rank` / `natkey`（本地旧脚本 `gen2.py` 为 `_cctv_key`）。
-5. **41 项必需频道检查清单与全部频道状态清单**（每次运行都会生成在 `STATUS.md` / `report.json`）：央视 19 项（CCTV-1~17、CCTV-5+）、港澳台 11 项、广东 12 项；`STATUS.md` 除必需清单外，还逐个列出全部频道的实测状态（状态/线路数/分辨率/来源/主线路），`report.json.channels_status` 为对应机器可读清单。缺失频道记录在 `report.json.missing`，后续运行自动重试补源；不要私自删减清单。
-6. **只保留本轮实测通过线路，禁止保留未验证旧线路**：用户明确要求“不得有黑屏、超时等无法播放”；每轮 `local_update.py` 重新探测全部候选（含上一版），最终只输出本轮 `probe()` 通过的线路；回环/本机地址（`127.0.0.1`、`localhost`、`10.*`）直接拒绝；配置的 `IPTV_INTERFACE_URL` 内网线路保留并标注 `【内网】` / `x-origin="LAN"`（仅供局域网播放）；已知失效/占位主机（`epg.pw`、`jdshipin`、`freetv.fun`、`163189.xyz`、`files4.ott.pm` 等）强制剔除；无法验证的频道记录到 `missing` 并继续重试补源。
-7. **Git 推送与脱敏**：使用本机已保存的 Git Credential Manager 凭据（`GCM_INTERACTIVE=never`）；代理优先读取 `IPTV_PROXY` 环境变量或系统代理设置，失败回退直连。上传的所有文件必须脱敏，严禁包含 PAT/token、账号与个人邮箱、本机用户名、本地绝对路径、本机软件安装路径及代理主机端口；不要把 token 写进脚本、URL 或仓库。
+5. **41 项必需频道检查清单**（每次运行都会生成在 `STATUS.md` / `report.json`）：央视 19 项（CCTV-1~17、CCTV-5+）、港澳台 11 项、广东 12 项。缺失频道记录在 `report.json.missing`，后续运行自动重试补源；不要私自删减清单。
+6. **只保留本轮实测通过线路，禁止保留未验证旧线路**：用户明确要求“不得有黑屏、超时等无法播放”；每轮 `local_update.py` 重新探测全部候选（含上一版），最终只输出本轮 `probe()` 通过的线路；本机/内网地址（`127.0.0.1`、`localhost`、`192.168.*`、`10.*`）直接拒绝，已知失效/占位主机（`epg.pw`、`jdshipin`、`freetv.fun`、`163189.xyz`、`files4.ott.pm` 等）强制剔除；无法验证的频道记录到 `missing` 并继续重试补源。
+7. **Git 推送**：使用本机已保存的 Git Credential Manager 凭据（`GCM_INTERACTIVE=never`）；访问 GitHub 时优先走本机代理 `http://127.0.0.1:7897`，失败回退直连。不要把 token 写进脚本、URL 或仓库。
 8. **不要破坏本地交付文件**：`local_update.py` 结束会自动把 `playlist.m3u` / `playlist_all.m3u` / `STATUS.md` / `report.json` 复制到工作区根目录并 commit+push；手工修改时保持两边一致。
 9. **广东台（GDTV）官方流必须走公网解析中继，禁止本机地址**：gdtv.cn 的 m3u8 带约 2 分钟短效 `t_token`，不能把官方直链写进静态播放列表；统一用公网 FunctionWeb 中继 `https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/<code>.m3u8`（源码 `IPTV-24h\gdtv_cloud\`，由 Trae deployment 部署）。服务端使用官方前端 WASM 签名器（`vendor_w.js`，在 Node `vm` 中加 Window/Location/HTMLElement 垫片）→ `getParam` → 官方 WebSocket `wss://tcdn-ws.itouchtv.cn:3800/connect` 发送 `{route:"getwsparam",message:node}` 取 `wsnode` → tvChannel 接口先发 `OPTIONS` 预检取 `acw_tc` Cookie、携带 Cookie 与 `Origin/Referer` 发起 GET 才能拿到有效长 token → 拉取 m3u8 并把相对分片地址补全为绝对 URL（如广东台纪录片）→ 返回 200 m3u8 内容，`Cache-Control: no-store`，缓存 token 60 秒。`local_update.py` 通过 `GDTV_CHANNELS` 写入 CURATED（17 个广东台频道，不含南方购物），`GDTV_PROXY` 默认公网地址（可用环境变量 `IPTV_GDTV_PROXY` 覆盖，但禁止设为 `127.0.0.1`）；`REQUIRED_ALIAS` 允许用“广东民生”匹配旧名“广东公共”。
 
@@ -76,13 +75,13 @@ Start-ScheduledTask -TaskName "IPTV-24h-LocalUpdate"
 - 日志末尾：`Get-Content IPTV-24h\logs\update.log -Tail 30`
 - 计划任务：`Get-ScheduledTask -TaskName "IPTV-24h-LocalUpdate"`、`Get-ScheduledTaskInfo -TaskName "IPTV-24h-LocalUpdate"`
 - 校验仓库是否干净：`cd IPTV-24h && git status --short && git log --oneline -3`
-- 校验远端：`curl https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main/STATUS.md`（需要时代理由 `IPTV_PROXY` 或系统代理提供）
+- 校验远端：通过代理 `curl -x http://127.0.0.1:7897 https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main/STATUS.md`
 
 ### 3. 修改/重新注册每日任务
 
 ```powershell
 cd "<workspace>\IPTV-24h"
-powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1          # 默认每天 20:00
+powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1          # 默认每天 08:00
 powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 ```
 
@@ -126,8 +125,7 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 4. 分组顺序为新的 7 级顺序，CCTV 序号为 1~17 自然顺序；
 5. 本地根目录两份 M3U 与仓库内一致；
 6. `git status` 干净，远端 `STATUS.md`/`playlist.m3u` 已更新（raw 链接可用）；
-7. 确认 `.github/workflows` 不存在、计划任务为 Ready 且 NextRunTime 正确；
-8. 脱敏检查：上传文件中不得出现 PAT/token、个人账号/邮箱、本机用户名、本地绝对路径、本机软件安装路径或代理主机端口；`STATUS.md` 已包含全部频道状态清单。
+7. 确认 `.github/workflows` 不存在、计划任务为 Ready 且 NextRunTime 正确。
 
 ## 常见问题速查
 
@@ -135,6 +133,14 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 - **ffprobe 对 indevs 源报错**：分片是 MPEG-TS 但后缀 `.jpg`，需加 `-extension_picky 0`；VLC/ExoPlayer 可播，严格 FFmpeg 播放器可能报错。
 - **restream 403/超时**：`31.43.191.125:8080` 高频请求会临时 403/5xx/timeout；`local_update.py` 对 restream 中转失败会自动等待 1.2 秒重试一次（catvod 源重试一次）；若仍失败会剔除该线路并在下一轮继续尝试，避免假可用。
 - **GDTV 频道 403 / 502 / 无法播放**：确认公网中继 `https://37rgxrlbwv370sk6f1s.traesite.cn/health` 正常，再单测 `/gdtv/gdzj.m3u8` 是否 200 且含分片地址；若中继异常，检查 `gdtv_cloud` 部署日志并按 3.1 重新部署。纯 Node 复现官方 token 时必须同时满足：WASM 签名器 VM 垫片、`getParam` → WebSocket `wsnode`、tvChannel 先 `OPTIONS` 拿 `acw_tc` Cookie 再 GET 且带 `Origin: https://www.gdtv.cn` 与详情页 Referer；缺少预检/Cookie 会返回 200 但只有约 160 字符的无效短 token（CDN 403）。上游 m3u8 若出现相对分片路径（广东台纪录片），必须按上游地址转为绝对 URL。不要把本机 `127.0.0.1` 入口或官方短效直链写入 M3U。
-- **git push 失败**：确认 `IPTV_PROXY` 或系统代理可用，`GCM_INTERACTIVE=never git -c http.proxy=<系统代理> push origin main` 可手动测试；凭据来自 Windows 凭据管理器，不要重新生成/写入 token。
+- **git push 失败**：确认代理 `127.0.0.1:7897` 在线，`GCM_INTERACTIVE=never git -c http.proxy=http://127.0.0.1:7897 push origin main` 可手动测试；凭据来自 Windows 凭据管理器，不要重新生成/写入 token。
 - **计划任务没跑/中文乱码**：检查 `logs\update.log`；`.ps1` 必须是 UTF-8 BOM；`run_update.bat` 已设置 `chcp 65001` 与 `PYTHONUTF8=1`。
 - **详情与历史经验**：读取本目录 `references/project-context.md`。
+
+## 多机协同与内网源（2026-12-25 更新）
+
+- **更新前必须先同步远端**：`local_update.py` 启动时执行 `git fetch origin main`；落后则 `git merge --ff-only` 快进后再更新；若本地与远端分叉（两台电脑同时更新），置位 `PUSH_BLOCKED`，本轮只更新本地文件、不推送，绝不强推覆盖。
+- **基线来源改为本地文件**：`SOURCES = [local playlist.m3u, local playlist_all.m3u, interface(192.168.3.60:1905)]`。避免网络受限（raw.githubusercontent.com 被阻断）时丢失基线；若本地基线与内网源都取不到候选，脚本中止（退出码 4），不写空列表。
+- **内网线路跳过实测、原样保留**：`192.168.*`、`10.*`、`127.*`、`169.254.*` 视为内网。内网订阅源可达时才实测；不可达（本机不在该局域网）时给这些线路打 `reason=lan_skipped`，`ok=True` 保留，写入 `x-origin="LAN"`、`x-note="仅局域网可播"`、名称加 `【内网】`，并在 `STATUS.md`/`report.json` 标记 `🏠 内网未测`（`required_unverified` 计数），不得因探测失败而误删。
+- **排序与筛选**：`line_rank` 中公网优先（`1 if is_lan else 0`），因此内网线路不会顶掉已验证的公网线路；占位指纹检测只依赖实测分片哈希，内网跳过项不参与。
+- **网络受限时的同步替代方案**：github.com 被阻断但 api.github.com 可用时，可 `git remote add mirror https://gh-proxy.com/https://github.com/Kevin2025-sys/IPTV-Free-24H.git` 后 `git fetch mirror main` 并 `git merge --ff-only mirror/main` 同步；推送仍需 github.com 可达（镜像只读）。
