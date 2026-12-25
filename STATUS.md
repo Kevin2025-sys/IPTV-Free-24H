@@ -1,7 +1,7 @@
 # IPTV-24h 运行状态
 
-- 最近检测：2026-12-24 00:07 UTC（2026-12-24 08:07 北京时间）
-- 本次结果：频道 **448** 个 ｜ 线路 **494** 条
+- 最近检测：2026-12-25 00:08 UTC（2026-12-25 08:08 北京时间）
+- 本次结果：频道 **440** 个 ｜ 线路 **483** 条
 - 必需清单：**41** 项，正常 **37** 项，缺失 **4** 项
 - 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-24h-LocalUpdate），更新后自动推送到 GitHub
 
@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | 央视频道 | CCTV-1 综合 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8 |
 | 央视频道 | CCTV-2 财经 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8 |
-| 央视频道 | CCTV-3 综艺 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8 |
+| 央视频道 | CCTV-3 综艺 | ✅ 正常 | 1 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8 |
 | 央视频道 | CCTV-4 中文国际 | ✅ 正常 | 3 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8 |
 | 央视频道 | CCTV-5 体育 | ✅ 正常 | 2 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8 |
 | 央视频道 | CCTV-6 电影 | ✅ 正常 | 1 | 1920x1080 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8 |
@@ -34,9 +34,9 @@
 | 港澳台频道 | 凤凰卫视香港台 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
 | 港澳台频道 | 翡翠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/fct/ |
 | 港澳台频道 | 明珠台 | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/mzt/ |
-| 港澳台频道 | 无线新闻台 | ✅ 正常 | 1 | 1280x720 | https://live.i-news.tv/hls/stream.m3u8 |
+| 港澳台频道 | 无线新闻台 | ✅ 正常 | 1 | 1920x1080 | https://live.i-news.tv/hls/stream.m3u8 |
 | 港澳台频道 | TVB Plus | ✅ 正常 | 1 | 1920x1080 | https://cdn3.indevs.in/stream/tvb/tvbp/ |
-| 港澳台频道 | TVB星河 | ✅ 正常 | 2 | 1920x1080 | https://cdn3.indevs.in/stream/live/tvbxh/ |
+| 港澳台频道 | TVB星河 | ✅ 正常 | 2 | 1920x1080 | http://31.43.191.125:8080/restream/restream/34560 |
 | 港澳台频道 | 港台电视31 | ✅ 正常 | 1 | 640x360 | https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8 |
 | 港澳台频道 | 港台电视32 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
 | 港澳台频道 | 澳门澳视澳门 | ❌ 缺失 | 0 | — | 未找到可用源，等待下次自动补充 |
