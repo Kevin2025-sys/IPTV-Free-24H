@@ -51,11 +51,12 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 
 ### 每次更新做什么
 
-1. 读取上一版本地列表作为基线；
-2. 拉取公开上游列表（MyTVB、iptv-org cn/hk/mo/tw、Free-TV）与内置已核验源（CURATED）、可选 catvod 列表（令牌仅从本机私有配置 `~/.iptv-24h/config.json` 或环境变量 `IPTV_CATVOD_URL` 读取，不写入仓库）、GDTV 公网中继入口；
-3. 过滤点播/轮播/备份条目与本机/内网地址，名称归一化，用 `ffprobe` 实测可解码、非 VOD，并对 catvod 源做首帧占位画面检测；GDTV 中继线路同时验证 HTTP 与 ffprobe（30 秒超时）；
-4. 只输出本轮实测通过的线路，未通过的旧线路不再保留，避免黑屏、超时或假可用；无法验证的频道记入 `missing` 并继续重试补源；
-5. 生成 `playlist.m3u`、`playlist_all.m3u`、`STATUS.md`、`report.json`，更新 README 统计并推送到 GitHub。
+1. **先同步远端**：`git fetch origin main` 后仅允许快进合并；若本机与远端已分叉（另一台电脑同时更新），本轮直接中止，避免播放列表版本混乱；
+2. 以仓库上一版 `playlist.m3u` / `playlist_all.m3u` 为基线，并合并内网订阅源 `http://192.168.3.60:1905/interface.m3u` 的频道与线路；
+3. 公网线路逐条实测：`ffprobe` 校验可解码、非 VOD，并做分片抽样与占位指纹比对（同一分片指纹被 ≥12 个频道共用判为占位画面）；GDTV/莲花卫视公网中继线路同样验证 HTTP 与 ffprobe；
+4. **内网线路特殊处理**：`192.168.x.x` 等地址只在本机处于该局域网时实测；本机不在该局域网（拉取内网订阅源失败）时，内网线路**跳过实测、原样保留**并标注 `x-origin="LAN"` / `【内网】`，由局域网内电脑自行验证，绝不因“探测失败”误删；
+5. 只输出本轮通过验证的公网线路 + 原样保留的内网线路；未通过的旧公网线路不再沿用，避免黑屏、超时或假可用；
+6. 生成 `playlist.m3u`、`playlist_all.m3u`、`STATUS.md`、`report.json`；推送前再次 `git fetch` 校验，远端有新提交则先快进，分叉则放弃本次推送。
 
 ## 频道分组与排列顺序
 

@@ -38,8 +38,8 @@ LOG_DIR.mkdir(exist_ok=True)
 INTERFACE_URL = os.environ.get("IPTV_INTERFACE_URL", "http://192.168.3.60:1905/interface.m3u")
 REPO_RAW = "https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main"
 SOURCES = [
-    ("repo", f"{REPO_RAW}/playlist.m3u"),
-    ("repo_all", f"{REPO_RAW}/playlist_all.m3u"),
+    ("local", str(ROOT / "playlist.m3u")),
+    ("local_all", str(ROOT / "playlist_all.m3u")),
     ("interface", INTERFACE_URL),
 ]
 BRANCH = "main"
@@ -450,9 +450,60 @@ def write_m3u(path, items, mark_lan=True):
             f.write(it["url"] + "\n")
 
 
+def git_env():
+    env = os.environ.copy()
+    env["GCM_INTERACTIVE"] = "never"
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
+        env.pop(k, None)
+    return env
+
+
+def git_run(args):
+    return subprocess.run(args, cwd=str(ROOT), env=git_env(), capture_output=True,
+                          text=True, timeout=240)
+
+
+def git_sync():
+    """更新前先同步远端（仅允许快进），避免多台电脑并行更新导致播放列表版本混乱。"""
+    if not (ROOT / ".git").exists():
+        return True
+    fetched = False
+    for proxy in ([GIT_PROXY, ""] if GIT_PROXY else [""]):
+        cmd = ["git"] + (["-c", "http.proxy=" + proxy] if proxy else [])
+        cmd += ["fetch", "origin", BRANCH]
+        r = git_run(cmd)
+        if r.returncode == 0:
+            fetched = True
+            break
+    if not fetched:
+        log("git fetch 失败：本轮继续更新，但推送前会再次校验，绝不覆盖远端更新")
+        return True
+    rr = git_run(["git", "rev-list", "--left-right", "--count", "HEAD...origin/%s" % BRANCH])
+    ahead = behind = 0
+    if rr.returncode == 0 and len(rr.stdout.split()) == 2:
+        ahead, behind = (int(x) for x in rr.stdout.split())
+    if ahead and behind:
+        log("本地与远端已分叉（领先 %d / 落后 %d），为免版本混乱本轮中止，请先人工同步" % (ahead, behind))
+        return False
+    if behind:
+        rm = git_run(["git", "merge", "--ff-only", "origin/%s" % BRANCH])
+        if rm.returncode != 0:
+            log("同步远端失败，本轮中止：" + rm.stderr.strip()[:200])
+            return False
+        log("已先同步远端最新提交 %d 个，再开始本轮更新" % behind)
+    else:
+        log("远端无新提交，基于当前版本更新")
+    return True
+
+
 def git_push(updated_cn):
     if not (ROOT / ".git").exists():
         log("跳过推送：当前目录尚未初始化 Git 仓库")
+        return False
+    # 推送前再次同步：另一台电脑可能在本轮运行期间推送了更新
+    if not git_sync():
+        log("远端已变化或已分叉，本轮不推送，避免覆盖另一台电脑的更新")
         return False
     env = os.environ.copy()
     env["GCM_INTERACTIVE"] = "never"
@@ -465,7 +516,7 @@ def git_push(updated_cn):
     def run(args):
         return subprocess.run(args, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=240)
 
-    r = run(["git", "add", "-A"])
+    r = git_run(["git", "add", "-A"])
     if r.returncode != 0:
         log("git add 失败: " + r.stderr.strip()[:300])
         return False
@@ -496,23 +547,41 @@ def main():
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     updated_cn = now.strftime("%Y-%m-%d %H:%M 北京时间")
     log("开始更新播放列表")
+    if os.environ.get("IPTV_NO_PUSH") != "1" and not git_sync():
+        return 3
     if not FFPROBE:
         log("警告：未找到 ffprobe，无法实测视频流")
 
     candidates = []
     fetch_stats = {}
+    lan_reachable = False
     for tag, url in SOURCES:
         try:
-            _, _, data, _ = http_get(url, timeout=20, max_bytes=4 * 1024 * 1024,
-                                     prefer_proxy=("githubusercontent.com" in url))
-            text = data.decode("utf-8-sig", "replace")
+            if str(url).startswith("http"):
+                _, _, data, _ = http_get(url, timeout=20, max_bytes=4 * 1024 * 1024,
+                                         prefer_proxy=("githubusercontent.com" in url))
+                text = data.decode("utf-8-sig", "replace")
+            else:
+                # 本地上一版播放列表作为基线（已在更新前与远端同步），避免网络受限时丢基线
+                text = Path(url).read_text(encoding="utf-8-sig", errors="replace")
             parsed = parse_m3u(text, tag)
             candidates.extend(parsed)
             fetch_stats[tag] = len(parsed)
+            if tag == "interface":
+                lan_reachable = True
             log("拉取 %s: %d 条" % (tag, len(parsed)))
         except Exception as e:
             fetch_stats[tag] = 0
             log("拉取 %s 失败: %s" % (tag, e))
+    log("内网订阅源（%s）本轮%s，内网线路将%s" % (
+        INTERFACE_HOST, "可达" if lan_reachable else "不可达",
+        "正常实测" if lan_reachable else "跳过实测并原样保留（由局域网内设备自行验证）"))
+    if not candidates:
+        log("未获取到任何候选（本地基线与内网源均不可用），本轮中止，原播放列表保持不变")
+        return 4
+    if fetch_stats.get("local", 0) == 0:
+        log("本地基线 playlist.m3u 读取为空，本轮中止，避免输出空列表")
+        return 4
 
     by_url = {}
     for it in candidates:
@@ -522,10 +591,19 @@ def main():
             it["group"] = map_group(it["group"], it["name"])
             it["canon"] = canon_name(it["name"])
             by_url[it["url"]] = it
-    to_probe = list(by_url.values())
-    log("待实测候选 %d 条" % len(to_probe))
+    lan_skipped = 0
+    to_probe = []
+    for it in by_url.values():
+        if is_lan(it["url"]) and not lan_reachable:
+            # 本机不在该局域网：不探测、不剔除，原样保留并标注内网，交由局域网内设备验证
+            it["probe"] = {"ok": True, "reason": "lan_skipped", "codec": "", "width": 0,
+                           "height": 0, "elapsed": 0.0, "seg_hash": "", "final_url": it["url"]}
+            lan_skipped += 1
+        else:
+            to_probe.append(it)
+    log("待实测候选 %d 条，内网线路 %d 条跳过实测" % (len(to_probe), lan_skipped))
 
-    ok_items = []
+    ok_items = [it for it in by_url.values() if it.get("probe", {}).get("reason") == "lan_skipped"]
     fail_reasons = collections.Counter()
     with concurrent.futures.ThreadPoolExecutor(max_workers=28) as ex:
         futs = {ex.submit(probe_url, it["url"]): it for it in to_probe}
@@ -591,12 +669,18 @@ def main():
 
     req_rows = []
     missing = []
+    req_unverified = 0
     for grp, name in REQUIRED:
         hit = find_required(name)
         if hit:
             p = hit["probe"]
-            req_rows.append((grp, name, "正常", "%dx%d" % (p["width"], p["height"]),
-                             "内网" if is_lan(hit["url"]) else "公网", hit["url"]))
+            if p.get("reason") == "lan_skipped":
+                req_unverified += 1
+                req_rows.append((grp, name, "内网未测", "—", "内网",
+                                 hit["url"]))
+            else:
+                req_rows.append((grp, name, "正常", "%dx%d" % (p["width"], p["height"]),
+                                 "内网" if is_lan(hit["url"]) else "公网", hit["url"]))
         else:
             missing.append(name)
             req_rows.append((grp, name, "缺失", "—", "—", "未找到可用源"))
@@ -605,10 +689,11 @@ def main():
     all_status = []
     for it in selected:
         p = it["probe"]
+        untested = p.get("reason") == "lan_skipped"
         all_status.append({
             "group": it["group"], "name": it["name"], "ok": True,
             "lines": line_count[it["canon"]],
-            "resolution": "%dx%d" % (p["width"], p["height"]),
+            "resolution": "内网未测" if untested else "%dx%d" % (p["width"], p["height"]),
             "origin": "内网" if is_lan(it["url"]) else "公网",
             "url": it["url"],
         })
@@ -635,11 +720,17 @@ def main():
         "lan_channels": lan_count,
         "groups": dict(group_counts),
         "fail_reasons": dict(fail_reasons.most_common(12)),
+        "lan_skipped": lan_skipped,
+        "lan_reachable": lan_reachable,
         "required_total": len(REQUIRED),
-        "required_ok": len(REQUIRED) - len(missing),
+        "required_ok": len(REQUIRED) - len(missing) - req_unverified,
+        "required_unverified": req_unverified,
         "missing": missing,
         "required": [
-            {"group": g, "name": n, "ok": (n not in missing),
+            {"group": g, "name": n,
+             "ok": (n not in missing) and not any(
+                 r[1] == n and r[2] == "内网未测" for r in req_rows),
+             "unverified": any(r[1] == n and r[2] == "内网未测" for r in req_rows),
              "url": (find_required(n) or {}).get("url", "")}
             for g, n in REQUIRED
         ],
@@ -653,9 +744,13 @@ def main():
         "- 最近检测：%s" % updated_cn,
         "- 本次结果：频道 **%d** 个 ｜ 线路 **%d** 条（公网 %d，内网标注 %d）" % (
             len(selected), len(all_lines), pub_count, lan_count),
-        "- 必需清单：**%d** 项，正常 **%d** 项，缺失 **%d** 项" % (
-            len(REQUIRED), len(REQUIRED) - len(missing), len(missing)),
+        "- 必需清单：**%d** 项，正常 **%d** 项%s，缺失 **%d** 项" % (
+            len(REQUIRED), len(REQUIRED) - len(missing) - req_unverified,
+            ("，内网未测 **%d** 项" % req_unverified) if req_unverified else "", len(missing)),
         "- 运行方式：本机每日定时更新脚本 local_update.py，仅输出本轮实测通过的线路，更新后自动推送 GitHub",
+        "- 内网线路：本轮共 **%d** 条%s。" % (
+            lan_skipped, "，本机不在该局域网，已跳过实测并原样保留（公网线路正常实测校验）" if lan_skipped else
+            "，已随公网线路一并实测"),
         "- 说明：标注 `【内网】` / `x-origin=\"LAN\"` 的线路指向订阅源所在局域网地址，仅局域网内可播放；公网线路可在任意网络播放。",
         "", "> 本文件由 local_update.py 自动生成，检查清单逐个列出全部频道的实测状态。",
         "", "## 分组统计", "", "| 分组 | 频道数 |", "|---|---:|",
@@ -667,13 +762,15 @@ def main():
                "| 分组 | 频道 | 状态 | 分辨率 | 来源 | 主线路 |", "|---|---|---|---|---|---|"]
     for grp, name, st, res_, src, url in req_rows:
         status.append("| %s | %s | %s | %s | %s | %s |" % (
-            grp, name, "✅ 正常" if st == "正常" else "❌ 缺失", res_, src, url[:120]))
+            grp, name, {"正常": "✅ 正常", "内网未测": "🏠 内网未测"}.get(st, "❌ 缺失"),
+            res_, src, url[:120]))
     status += ["", "## 全部频道状态清单（共 %d 项）" % len(all_status), "",
                "| 序号 | 分组 | 频道 | 状态 | 线路数 | 分辨率 | 来源 | 主线路 |",
                "|---:|---|---|---|---:|---|---|---|"]
     for i, s in enumerate(all_status, 1):
+        st_txt = "🏠 内网未测" if s["resolution"] == "内网未测" else ("✅ 正常" if s["ok"] else "❌ 缺失")
         status.append("| %d | %s | %s | %s | %d | %s | %s | %s |" % (
-            i, s["group"], s["name"], "✅ 正常" if s["ok"] else "❌ 缺失",
+            i, s["group"], s["name"], st_txt,
             s["lines"], s["resolution"], s["origin"], s["url"][:120] or "未找到可用源，等待下次自动补充"))
     status += ["", "## 缺失频道", ""]
     status += (["- " + m for m in missing] if missing else ["- 无，必需频道全部有可播放线路。"])
@@ -683,9 +780,10 @@ def main():
                "- `report.json`：本页面对应的机器可读状态（含全部频道状态）", ""]
     (ROOT / "STATUS.md").write_text("\n".join(status) + "\n", encoding="utf-8")
 
-    log("完成：频道 %d，线路 %d，公网 %d / 内网 %d，必需 %d/%d，耗时 %.1fs" % (
-        len(selected), len(all_lines), pub_count, lan_count,
-        len(REQUIRED) - len(missing), len(REQUIRED), report["elapsed_sec"]))
+    log("完成：频道 %d，线路 %d，公网 %d / 内网 %d（跳过实测 %d），必需 %d/%d（内网未测 %d），耗时 %.1fs" % (
+        len(selected), len(all_lines), pub_count, lan_count, lan_skipped,
+        len(REQUIRED) - len(missing) - req_unverified, len(REQUIRED), req_unverified,
+        report["elapsed_sec"]))
 
     if os.environ.get("IPTV_NO_PUSH") != "1":
         git_push(updated_cn)
