@@ -127,6 +127,8 @@ https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8
 https://cdn3.indevs.in/stream/tvb/fct/
 #EXTINF:-1 tvg-name="翡翠台 4K" group-title="港澳台频道",翡翠台 4K
 https://cdn3.indevs.in/stream/tvb/fct4k/
+#EXTINF:-1 tvg-name="澳门莲花卫视" group-title="港澳台频道",澳门莲花卫视
+https://37rgxrlbwv370sk6f1s.traesite.cn/lotus/live.m3u8
 #EXTINF:-1 tvg-name="GRTN生活" group-title="广东频道",GRTN生活
 https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/life.m3u8
 #EXTINF:-1 tvg-name="嘉佳卡通" group-title="广东频道",嘉佳卡通

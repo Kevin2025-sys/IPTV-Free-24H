@@ -4,6 +4,7 @@
 // m3u8 内的分片地址由官方 CDN 提供，可由任意终端直接访问。
 import http from 'node:http';
 import { CHANNELS, lookupChannel, fetchPlaylist, warmupSigner } from './signer.mjs';
+import { fetchLotusPlaylist } from './lotus.mjs';
 
 const PORT = parseInt(process.env.PORT || '8000', 10);
 const HOST = '0.0.0.0';
@@ -89,6 +90,22 @@ const server = http.createServer(async (req, res) => {
       const body = m3uForAll(base);
       res.writeHead(200, { ...cors, 'Content-Type': 'application/x-mpegURL; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(isHead ? undefined : body);
+      return;
+    }
+    if (u.pathname === '/lotus/live.m3u8') {
+      try {
+        const txt = await fetchLotusPlaylist();
+        res.writeHead(200, {
+          ...cors,
+          'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
+          'Cache-Control': 'no-store, max-age=0',
+        });
+        res.end(isHead ? undefined : txt);
+      } catch (e) {
+        log('lotus fail', e && e.message ? e.message : String(e));
+        res.writeHead(502, { ...cors, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(isHead ? undefined : 'lotus resolve failed: ' + (e && e.message ? e.message : 'unknown error'));
+      }
       return;
     }
     const m = u.pathname.match(/^\/gdtv\/([a-z0-9_]+)\.m3u8$/i);

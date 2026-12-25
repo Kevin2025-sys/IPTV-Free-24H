@@ -54,6 +54,8 @@ CURATED += [
     ('港澳台频道', 'TVB星河', 'https://cdn3.indevs.in/stream/live/tvbxh/'),
     ('港澳台频道', 'TVB星河', 'http://31.43.191.125:8080/restream/restream/34560'),
     ('港澳台频道', '凤凰卫视中文台', 'http://31.43.191.125:8080/restream/restream/34629'),
+    # 澳门莲花卫视：官方 hls（公网解析中继动态取官网签名地址，1080p）
+    ('港澳台频道', '澳门莲花卫视', f'{GDTV_PROXY}/lotus/live.m3u8'),
     # 广东地区（2026-12-22 抽帧确认）
     ('广东频道', '广东卫视', GITV.format(c='G_GUANGDONG-HQ')),
     ('广东频道', '深圳卫视', GITV.format(c='G_SHENZHEN-HQ')),

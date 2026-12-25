@@ -3,7 +3,7 @@ set -eu
 
 rm -rf dist
 mkdir -p dist
-cp server.mjs signer.mjs vendor_w.js dist/
+cp server.mjs signer.mjs lotus.mjs log.mjs vendor_w.js dist/
 cp run.sh dist/run.sh
 chmod 755 dist/run.sh
 
