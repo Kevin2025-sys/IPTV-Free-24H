@@ -1,634 +1,696 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""本机每日定时更新 IPTV-24h 播放列表并推送到 GitHub：
-1) 内置已抽帧核验的央视/卫视/港澳台/广东稳定源（CURATED）；
-2) 拉取 MyTVB、iptv-org、Free-TV 等公开列表；catvod 列表为可选来源，令牌只从本机私有配置读取，不写入仓库；
-3) 用 ffprobe + 首帧抽帧实测每条候选（可解码、非 VOD、非 catvod 占位画面），只保留实测可用线路；
-4) 生成 playlist.m3u / playlist_all.m3u / STATUS.md / report.json，复制到本地订阅目录并 git 推送。
 """
-import os, re, ssl, sys, json, time, subprocess, urllib.request, urllib.parse, collections, tempfile, shutil
-from concurrent.futures import ThreadPoolExecutor, as_completed
+IPTV 播放列表每日更新脚本（本地实测 -> 合并 -> 推送 GitHub）
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-DELIVER_DIR = os.path.dirname(ROOT)
-PROXY_URL = os.environ.get('IPTV_PROXY', 'http://127.0.0.1:7897')
-PROXY_HOSTS = ('githubusercontent.com', 'github.com', 'github.io')
-UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
-      'Chrome/124.0.0.0 Safari/537.36')
-CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+1) 拉取仓库既有 playlist.m3u / playlist_all.m3u 与自定义 interface.m3u 订阅源
+2) 逐条实测（HLS 清单 + 首分片下载 + ffprobe 视频流解码），剔除 VOD、占位、失效源
+3) 合并去重、按固定分组顺序与 CCTV 自然序号排序，内网线路标注【内网】
+4) 输出 playlist.m3u（精选）、playlist_all.m3u（全部线路）、STATUS.md、report.json
+5) 自动 git commit + push 到当前仓库的 origin main
 
-GITV = 'https://shangyan-livod-cdn.cmsrict.com/gitv_live/{c}/{c}.m3u8'
-# 广东台（GDTV/荔枝网）官方直播为短效 token，由公网解析中继服务动态刷新，
-# 多终端可直接访问（源码见 gdtv_cloud/，部署地址 37rgxrlbwv370sk6f1s.traesite.cn）
-GDTV_PROXY = os.environ.get('IPTV_GDTV_PROXY', 'https://37rgxrlbwv370sk6f1s.traesite.cn').rstrip('/')
+运行：python local_update.py
+网络代理：优先 IPTV_PROXY 环境变量；未设置时自动读取系统代理配置；不硬编码任何主机地址或凭据。
+"""
 
-# ---- 已抽帧核对台标/节目内容的稳定线路（2026-12-22 验证） ----
-CURATED = []
-for name, code in [
-    ('CCTV-1 综合', 'G_CCTV-1-HQ'), ('CCTV-2 财经', 'G_CCTV-2-HQ'), ('CCTV-3 综艺', 'G_CCTV-3-HQ'),
-    ('CCTV-4 中文国际', 'G_CCTV-4-HQ'), ('CCTV-5 体育', 'G_CCTV-5-HQ'), ('CCTV-5+ 体育赛事', 'G_CCTV-5PLUS'),
-    ('CCTV-6 电影', 'G_CCTV-6-HQ'), ('CCTV-7 国防军事', 'G_CCTV-7-HQ'), ('CCTV-8 电视剧', 'G_CCTV-8-HQ'),
-    ('CCTV-9 纪录', 'G_CCTV-9-HQ'), ('CCTV-10 科教', 'G_CCTV-10-HQ'), ('CCTV-11 戏曲', 'G_CCTV-11-HQ'),
-    ('CCTV-12 社会与法', 'G_CCTV-12-HQ'), ('CCTV-13 新闻', 'G_CCTV-13-HQ'), ('CCTV-14 少儿', 'G_CCTV-14-HQ'),
-    ('CCTV-15 音乐', 'G_CCTV-15-HQ'), ('CCTV-17 农业农村', 'G_CCTV-17-HQ')]:
-    CURATED.append(('央视频道', name, GITV.format(c=code)))
+import collections
+import concurrent.futures
+import datetime
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
 
-for name, code in [
-    ('山西卫视', 'G_SHANXI-HQ'), ('辽宁卫视', 'G_LIAONING-HQ'), ('东方卫视', 'G_DONGFANG-HQ'),
-    ('江苏卫视', 'G_JIANGSU-HQ'), ('浙江卫视', 'G_ZHEJIANG-HQ'), ('安徽卫视', 'G_ANHUI-HQ'),
-    ('江西卫视', 'G_JIANGXI-HQ'), ('山东卫视', 'G_SHANDONG-HQ'), ('河南卫视', 'G_HENAN-HQ'),
-    ('重庆卫视', 'G_CHONGQING-HQ'), ('贵州卫视', 'G_GUIZHOU-HQ'), ('云南卫视', 'G_YUNNAN-HQ')]:
-    CURATED.append(('卫视频道', name, GITV.format(c=code)))
+ROOT = Path(__file__).resolve().parent
+LOG_DIR = ROOT / "logs"
+LOG_DIR.mkdir(exist_ok=True)
 
-CURATED += [
-    ('卫视频道', '东方卫视4K', 'https://bp-resource-dfl.bestv.cn/148/3/video.m3u8'),
-    ('卫视频道', '西藏卫视（藏语）', 'https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8'),
-    ('卫视频道', '甘肃卫视', 'https://live.gstv.com.cn/live/oxfhvoy.m3u8'),
-    ('卫视频道', '三沙卫视', 'https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8'),
-    ('港澳台频道', '凤凰卫视中文台', 'https://cdn3.indevs.in/stream/live/fhzw/'),
-    ('港澳台频道', '凤凰卫视资讯台', 'http://31.43.191.125:8080/restream/restream/34641'),
-    ('港澳台频道', '翡翠台', 'https://cdn3.indevs.in/stream/tvb/fct/'),
-    ('港澳台频道', '翡翠台 4K', 'https://cdn3.indevs.in/stream/tvb/fct4k/'),
-    ('港澳台频道', '明珠台', 'https://cdn3.indevs.in/stream/tvb/mzt/'),
-    ('港澳台频道', 'TVB Plus', 'https://cdn3.indevs.in/stream/tvb/tvbp/'),
-    ('港澳台频道', 'TVB星河', 'https://cdn3.indevs.in/stream/live/tvbxh/'),
-    ('港澳台频道', 'TVB星河', 'http://31.43.191.125:8080/restream/restream/34560'),
-    ('港澳台频道', '凤凰卫视中文台', 'http://31.43.191.125:8080/restream/restream/34629'),
-    # 澳门莲花卫视：官方 hls（公网解析中继动态取官网签名地址，1080p）
-    ('港澳台频道', '澳门莲花卫视', f'{GDTV_PROXY}/lotus/live.m3u8'),
-    # 广东地区（2026-12-22 抽帧确认）
-    ('广东频道', '广东卫视', GITV.format(c='G_GUANGDONG-HQ')),
-    ('广东频道', '深圳卫视', GITV.format(c='G_SHENZHEN-HQ')),
-    ('广东频道', '广州综合', 'https://tencentplaybusiness.gztv.com/live/zonghes.m3u8'),
-    ('广东频道', '广州新闻', 'https://tencentplaybusiness.gztv.com/live/xinwen.m3u8'),
-    ('广东频道', '广州南国都市', 'https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8'),
+INTERFACE_URL = os.environ.get("IPTV_INTERFACE_URL", "http://192.168.3.60:1905/interface.m3u")
+REPO_RAW = "https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main"
+SOURCES = [
+    ("repo", f"{REPO_RAW}/playlist.m3u"),
+    ("repo_all", f"{REPO_RAW}/playlist_all.m3u"),
+    ("interface", INTERFACE_URL),
+]
+BRANCH = "main"
+INTERFACE_HOST = (urllib.parse.urlparse(INTERFACE_URL).hostname or "").lower()
+
+# 只保留本轮实测通过线路；拒绝回环/本机地址；内网订阅源地址按配置保留并标注
+BAD_HOSTS = {"epg.pw", "jdshipin", "freetv.fun", "163189.xyz", "files4.ott.pm"}
+BAD_URL_PARTS = ("backup.m3u8", "announcement.mp4", "/assets/")
+VIDEO_CODECS = {"h264", "hevc", "mpeg2video", "mpeg4", "vp8", "vp9", "av1", "h263", "wmv1", "wmv2", "wmv3"}
+
+GROUP_ORDER = [
+    "央视频道", "港澳台频道", "广东频道", "卫视频道", "地方频道", "影视剧场",
+    "英文台", "其他语种", "体育频道", "新闻资讯", "少儿动画", "纪实景观",
+    "体育回看", "其他频道",
 ]
 
-# 广东台（GDTV/荔枝网）17 个频道：通过公网解析中继动态刷新官方短效 token（所有终端可访问）
-GDTV_CHANNELS = [
-    ('广东卫视', 'gdws'), ('广东珠江', 'gdzj'), ('广东新闻', 'xwpd'), ('广东民生', 'gdgg'),
-    ('广东体育', 'gdty'), ('大湾区卫视', 'nfws'), ('大湾区卫视（海外版）', 'gdgj'),
-    ('广东影视', 'gdys'), ('广东4K超高清', 'gdzy'), ('广东少儿', 'gdse'), ('嘉佳卡通', 'jjkt'),
-    ('岭南戏曲', 'lnxq'), ('广东移动', 'ydpd'), ('广东台经典剧', 'lizhi'), ('广东台纪录片', 'jilupian'),
-    ('广东台健康', 'health'), ('GRTN生活', 'life'),
+# 41 项必需频道检查清单（沿用既有维护规范，不得删减）
+REQUIRED = [
+    ("央视频道", "CCTV-1 综合"), ("央视频道", "CCTV-2 财经"), ("央视频道", "CCTV-3 综艺"),
+    ("央视频道", "CCTV-4 中文国际"), ("央视频道", "CCTV-5 体育"), ("央视频道", "CCTV-6 电影"),
+    ("央视频道", "CCTV-7 国防军事"), ("央视频道", "CCTV-8 电视剧"), ("央视频道", "CCTV-9 纪录"),
+    ("央视频道", "CCTV-10 科教"), ("央视频道", "CCTV-11 戏曲"), ("央视频道", "CCTV-12 社会与法"),
+    ("央视频道", "CCTV-13 新闻"), ("央视频道", "CCTV-14 少儿"), ("央视频道", "CCTV-15 音乐"),
+    ("央视频道", "CCTV-16 奥林匹克"), ("央视频道", "CCTV-17 农业农村"), ("央视频道", "CCTV-5+ 体育赛事"),
+    ("港澳台频道", "凤凰卫视中文台"), ("港澳台频道", "凤凰卫视资讯台"), ("港澳台频道", "凤凰卫视香港台"),
+    ("港澳台频道", "翡翠台"), ("港澳台频道", "明珠台"), ("港澳台频道", "无线新闻台"),
+    ("港澳台频道", "TVB Plus"), ("港澳台频道", "TVB星河"), ("港澳台频道", "港台电视31"),
+    ("港澳台频道", "港台电视32"), ("港澳台频道", "澳门澳视澳门"),
+    ("广东频道", "广东卫视"), ("广东频道", "深圳卫视"), ("广东频道", "广东珠江"),
+    ("广东频道", "广东体育"), ("广东频道", "广东新闻"), ("广东频道", "广东公共"),
+    ("广东频道", "广东影视"), ("广东频道", "广东少儿"), ("广东频道", "广东经济科教"),
+    ("广东频道", "大湾区卫视"), ("广东频道", "广州综合"), ("广东频道", "广州新闻"),
 ]
-for name, code in GDTV_CHANNELS:
-    CURATED.append(('广东频道', name, f'{GDTV_PROXY}/gdtv/{code}.m3u8'))
+REQUIRED_ALIAS = {
+    "广东公共": ["广东民生"],
+    "澳门澳视澳门": ["澳视澳门"],
+    "凤凰卫视香港台": ["凤凰香港"],
+}
 
-# catvod 直播源（可选）：令牌仅从本机私有配置或环境变量读取，严禁写入仓库
-def _load_private_config():
-    cfg_path = os.path.join(os.path.expanduser('~'), '.iptv-24h', 'config.json')
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+PROVINCES = (
+    "北京", "上海", "天津", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "内蒙古",
+    "广西", "西藏", "宁夏", "新疆", "香港", "澳门", "台湾",
+)
+
+
+def detect_proxy():
+    """从环境变量或系统代理设置读取代理，不硬编码任何地址。"""
+    p = os.environ.get("IPTV_PROXY") or os.environ.get("GIT_PROXY") or ""
+    if p:
+        return p
     try:
-        with open(cfg_path, encoding='utf-8') as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
+        import winreg
+        key = winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Internet Settings",
+        )
+        server, _ = winreg.QueryValueEx(key, "ProxyServer")
+        winreg.CloseKey(key)
+        if server:
+            server = server.split(";")[0].strip()
+            if not server.startswith(("http://", "https://")):
+                server = "http://" + server
+            return server
     except Exception:
-        return {}
-
-_PRIVATE_CONFIG = _load_private_config()
-CATVOD_URL = (os.environ.get('IPTV_CATVOD_URL') or os.environ.get('CATVOD_URL')
-              or str(_PRIVATE_CONFIG.get('catvod_url') or '')).strip()
-# catvod 自家占位画面的 dHash（www.catvod.com 猫头 Logo），用于识别不可用频道的占位流
-CATVOD_PHASH = 1267058320585654665556810373433048280783877347073581988365823743841602702361
-
-UPSTREAM = [
-    'https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8',
-    'https://iptv-org.github.io/iptv/countries/cn.m3u',
-    'https://iptv-org.github.io/iptv/countries/hk.m3u',
-    'https://iptv-org.github.io/iptv/countries/mo.m3u',
-    'https://iptv-org.github.io/iptv/countries/tw.m3u',
-    'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
-]
-TARGET = re.compile(r'CCTV|央视|CGTN|凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线新闻|無綫新聞|TVB|RTHK|港台|'
-                    r'澳门|澳門|澳视|澳視|澳廣視|TDM|Macau|广东|廣東|珠江|广州|廣州|深圳|大湾区|大灣區|南方卫视|南方衛視', re.I)
-BAD_HOST = ('jdshipin', 'freetv.fun', 'ifeng.com', '163189.xyz', '223.110.',
-            'hkdtmb', 'chinamobile', 'l68.fun', '101.35.240.114', '221.7.175.154',
-            'epg.pw', 'files4.ott.pm')
+        pass
+    return ""
 
 
-def canon_name(name):
-    """把上游名单里的同频道不同写法归并，避免重复频道。"""
-    n = (name or '').strip()
-    m = re.search(r'(RTHK\s*TV\s*3[1-5]|RHK\s*3[1-5]|港台電視3[1-5]|港台电视3[1-5])', n, re.I)
-    if m:
-        d = re.search(r'3[1-5]', m.group(1)).group(0)
-        return f'港台电视{d}'
-    if re.search(r'鳳凰資訊|凤凰资讯|鳳凰资讯', n):
-        return '凤凰卫视资讯台'
-    if re.search(r'鳳凰香港|凤凰香港', n):
-        return '凤凰卫视香港台'
-    if re.search(r'鳳凰中文|凤凰中文', n):
-        return '凤凰卫视中文台'
-    if re.search(r'^凤凰卫视$|^鳳凰衛視$', n):
-        return '凤凰卫视中文台'
-    if re.search(r'iNews|互動新聞|互动新闻', n, re.I):
-        return '无线新闻台'
-    if re.search(r'TVBS[\s\-]*Asia|TVBS亞洲|TVBS亚洲', n, re.I):
-        return 'TVBS 亚洲'
-    if re.search(r'^珍珠台$', n):
-        return '明珠台'
-    if re.search(r'8K', n, re.I) and re.search(r'CCTV', n, re.I):
-        return 'CCTV-8K 超高清'
-    if re.search(r'^CCTV[\s\-_]*16\s*[\(（]?\s*4K', n, re.I):
-        return 'CCTV-16 4K'
-    if re.search(r'^CCTV[\s\-_]*4K', n, re.I):
-        return 'CCTV-4K 超高清'
-    m = re.match(r'^CGTN', n, re.I)
-    if m:
-        rest = re.sub(r'^CGTN[\s\-_]*', '', n).strip()
-        rest = re.sub(r'[\(（]?(外語|外语)?紀錄|纪录$', '纪录', rest)
-        cmap = {'': '英语', '英语': '英语', '纪录': '记录', '记录': '记录', '西班牙语': '西语', '西语': '西语',
-                '阿拉伯语': '阿语', '阿语': '阿语', '法语': '法语', '俄语': '俄语'}
-        return 'CGTN' + cmap.get(rest, rest)
-    if re.match(r'^CCTV[\s\-_]*第一剧场', n):
-        return 'CCTV 第一剧场'
-    if re.match(r'^CCTV[\s\-_]*风云剧场', n):
-        return 'CCTV 风云剧场'
-    if re.match(r'^CCTV[\s\-_]*怀旧剧场', n):
-        return 'CCTV 怀旧剧场'
-    if n in ('CETV1', 'CETV-1', '中国教育', '中国教育1', '中国教育电视台1'):
-        return 'CETV-1 中国教育'
-    if n in ('国学', '国学频道'):
-        return '国学频道'
-    if n in ('西藏卫视',):
-        return '西藏卫视（中文）'
-    m = re.match(r'^CCTV[\s\-_]*(\d+)(\+)?', n, re.I)
-    if m:
-        num, plus = m.group(1), m.group(2)
-        if plus and num == '5':
-            return 'CCTV-5+ 体育赛事'
-        cmap = {'1': '综合', '2': '财经', '3': '综艺', '4': '中文国际', '5': '体育', '6': '电影', '7': '国防军事',
-                '8': '电视剧', '9': '纪录', '10': '科教', '11': '戏曲', '12': '社会与法', '13': '新闻',
-                '14': '少儿', '15': '音乐', '16': '奥林匹克', '17': '农业农村'}
-        return f'CCTV-{num} {cmap[num]}' if num in cmap else n
-    if re.search(r'大湾区.*海外|大灣區.*海外', n):
-        return '大湾区卫视（海外版）'
-    gd = [
-        (r'^(广东|廣東)(卫视|衛視)', '广东卫视'), (r'珠江', '广东珠江'),
-        (r'^(广东|廣東)(体育|體育)', '广东体育'), (r'^(广东|廣東)(新闻|新聞)', '广东新闻'),
-        (r'^(广东|廣東)公共', '广东公共'), (r'^(广东|廣東)民生', '广东民生'),
-        (r'^(广东|廣東)(影视|影視)', '广东影视'), (r'^(广东|廣東)(少儿|少兒)', '广东少儿'),
-        (r'^(广东|廣東)(经视|經視|经济科教)', '广东经济科教'),
-        (r'大湾区|大灣區|南方卫视|南方衛視|TVS2', '大湾区卫视'),
-        (r'^深圳(卫视|衛視)', '深圳卫视'),
-        (r'^广州\s*综合|^廣州綜合', '广州综合'), (r'^广州\s*新闻|^廣州新聞', '广州新闻'),
-        (r'^广州影视|^廣州影視', '广州影视'), (r'^广州竞赛|^廣州競賽', '广州竞赛'),
+GIT_PROXY = detect_proxy()
+
+
+def log(msg):
+    line = "[%s] %s" % (datetime.datetime.now().strftime("%H:%M:%S"), msg)
+    print(line, flush=True)
+    try:
+        with open(LOG_DIR / "update.log", "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+def is_lan(url):
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host.startswith(("192.168.", "10.", "127.", "169.254.")) or host == "localhost"
+
+
+def is_allowed_lan(url):
+    """仅允许配置的订阅源主机；禁止回环/本机地址。"""
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host in ("127.0.0.1", "localhost", "0.0.0.0", "::1") or host.startswith(("10.", "169.254.")):
+        return False
+    return host == INTERFACE_HOST
+
+
+def is_bad_url(url):
+    low = url.lower()
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host in BAD_HOSTS:
+        return True
+    return any(p in low for p in BAD_URL_PARTS)
+
+
+def http_get(url, timeout=9, max_bytes=262144, prefer_proxy=False, allow_proxy=True):
+    """返回 (status, headers, data, final_url)。内网直连；公网直连失败可回退代理。"""
+    lan = is_lan(url)
+    if lan or not allow_proxy:
+        modes = [None]
+    elif prefer_proxy and GIT_PROXY:
+        modes = [GIT_PROXY, None]
+    else:
+        modes = [None, GIT_PROXY] if GIT_PROXY else [None]
+
+    last_err = None
+    last_status = None
+    for proxy in modes:
+        handlers = [urllib.request.ProxyHandler(
+            {"http": proxy, "https": proxy}) if proxy else urllib.request.ProxyHandler({}),
+            urllib.request.HTTPSHandler(context=SSL_CTX)]
+        opener = urllib.request.build_opener(*handlers)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with opener.open(req, timeout=timeout) as resp:
+                data = resp.read(max_bytes)
+                status, headers, final_url = resp.status, dict(resp.headers), resp.geturl()
+                if status == 200 or not modes[1:] or proxy == modes[-1]:
+                    return status, headers, data, final_url
+                last_status, last_err = status, None
+        except Exception as e:
+            last_err = e
+    if last_status is not None:
+        return last_status, {}, b"", url
+    raise last_err if last_err else RuntimeError("empty response")
+
+
+def find_ffprobe():
+    """查找可用 ffprobe：环境变量 -> PATH -> 常见软件安装目录（不硬编码用户目录）。"""
+    env = os.environ.get("IPTV_FFPROBE")
+    if env and Path(env).is_file():
+        return env
+    which = shutil.which("ffprobe")
+    if which:
+        return which
+    patterns = [
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "*", "resources", "app", "bin", "ffprobe.exe"),
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "*", "*", "app", "bin", "ffprobe.exe"),
+        os.path.join(os.environ.get("APPDATA", ""), "*", "ModularData", "ai-agent", "vm", "tools", "app", "ffmpeg", "ffprobe.exe"),
+        os.path.join(os.path.expanduser("~"), ".marscode", "*", "modules", "ai-agent", "ffprobe.exe"),
+        "/usr/bin/ffprobe", "/usr/local/bin/ffprobe",
     ]
-    for pat, std in gd:
-        if re.search(pat, n):
-            return std
-    return n
-
-
-# 分组排列顺序：央视 → 港澳台 → 广东 → 卫视（中文）→ 地方/影视 → 英文台 → 其他语种
-GROUP_ORDER = ['央视频道', '港澳台频道', '广东频道', '卫视频道', '地方频道', '影视剧场', '英文频道']
-EN_GROUPS = {'英文频道', '国际·UK', '国际·USA', '国际·Canada', '国际·Australia', '国际·Ireland',
-             '国际·News', '国际·Documentaries (EN)', '国际·Music (EN)'}
-
-
-def natkey(s):
-    return [int(t) if t.isdigit() else (t or '').lower() for t in re.split(r'(\d+)', s or '')]
-
-
-CATVOD_SKIP_GROUPS = {'一起看', '原创IP', '轮播', '电视剧', '电影', '动漫', '解说', '综艺', '最新',
-                      '📢 温馨提示', '体育赛事', '咪视通', '印尼甲', '孟加拉杯', '澳女篮'}
-
-
-def catvod_group(raw_group, name):
-    """把 catvod 直播源的分组映射到本项目分组；返回 None 表示不收录。"""
-    g = raw_group or ''
-    n = name or ''
-    if n.startswith('CCTV ') and n.endswith('剧场'):
-        return '影视剧场'
-    if n in ('CETV-1 中国教育', '国学频道', '中国气象'):
-        return '地方频道'
-    if re.match(r'^(CCTV|CGTN)', n) or n.startswith(('中国教育', '中国气象')):
-        return '央视频道'
-    if re.search(r'凤凰|翡翠|明珠|无线|TVB|港台|澳门|ViuTV', n) or g in ('香港', '台湾'):
-        return '港澳台频道'
-    if re.search(r'广东|深圳|广州|珠江|大湾区', n) and (re.search(r'卫视|广东|深圳|广州|珠江|大湾区', n)):
-        return '广东频道'
-    if n.endswith('卫视'):
-        return '卫视频道'
-    if g in ('央视频道', '央视频', '央视', '央视APP', '央视APP2', '央视TV', '央视网', '央视频WEB'):
-        if re.search(r'剧场|影院|电影|轮播|纪录', n):
-            return None
-        return '卫视频道'
-    if g in ('卫视频道', '卫视'):
-        return '卫视频道'
-    if g in ('地方频道', '中国', '其它频道'):
-        if re.search(r'轮播|影视|影厅|电影|CHC|剧场|巡礼|放映|经典|新片|赛事', n):
-            return None
-        return '地方频道'
-    if g == '新闻频道':
-        return '港澳台频道' if re.search(r'[\u4e00-\u9fff]', n) and not re.search(r'CCTV|CGTN', n) else '英文频道'
-    if g in ('英国',):
-        return '英文频道'
-    if g in ('纪录频道', '电影频道', '儿童频道', '体育频道'):
-        return '港澳台频道' if re.search(r'[\u4e00-\u9fff]', n) else '英文频道'
-    if g in ('Singapore',):
-        if re.search(r'Channel\s*5|CNA|NewsAsia|Channel\s*NewsAsia', n, re.I):
-            return '英文频道'
-        return '其他语种·新加坡'
-    if g in ('新加坡', '马来西亚', '菲律宾', '印度尼西亚', '印度', '泰国', '韩国', '日本', '越南'):
-        cmap = {'新加坡': '新加坡', '马来西亚': '马来西亚', '菲律宾': '菲律宾', '印度尼西亚': '印尼',
-                '印度': '印度', '泰国': '泰国', '韩国': '韩国', '日本': '日本', '越南': '越南'}
-        return f'其他语种·{cmap[g]}'
+    for pat in patterns:
+        for p in glob.glob(pat):
+            if os.path.isfile(p):
+                return p
     return None
 
 
-def parse_catvod(text):
-    """从 catvod 大列表里筛选直播电视频道（排除点播/轮播/占位与备份线路），每个频道最多保留 2 条候选。"""
-    out = []
-    seen_key = collections.Counter()
-    seen_url = set()
-    for e in parse_m3u(text, 'catvod'):
-        g = e.get('group', '')
-        raw = e.get('name', '')
-        if g in CATVOD_SKIP_GROUPS or not e.get('url'):
-            continue
-        if re.search(r'back\s*up|備\s*[:：]|备用|测试|轮播|影厅|点播', raw, re.I):
-            continue
-        name = canon_name(raw)
-        tg = catvod_group(g, name)
-        if not tg:
-            continue
-        k = (tg, name)
-        if seen_key[k] >= 2 or e['url'] in seen_url:
-            continue
-        seen_key[k] += 1
-        seen_url.add(e['url'])
-        out.append({'group': tg, 'name': name, 'url': e['url'], 'src': 'catvod', 'raw_group': g})
-    return out
+FFPROBE = find_ffprobe()
 
 
-def dhash_img(im):
-    im = im.convert('L').resize((17, 16))
-    px = list(im.getdata())
-    bits = 0
-    for r in range(16):
-        for c in range(16):
-            bits = (bits << 1) | (1 if px[r * 17 + c] > px[r * 17 + c + 1] else 0)
-    return bits
-
-
-def catvod_is_placeholder(url):
-    """抽取 catvod 流首帧，判断是否为 catvod 自家 Logo 占位画面（不可用）。"""
-    fd, tp = tempfile.mkstemp(suffix='.jpg')
-    os.close(fd)
+def ffprobe_video(data):
+    """用本地 ffprobe 检查下载到的分片是否含可解码视频流，返回 (codec, w, h) 或 None。"""
+    if not FFPROBE or len(data) < 256:
+        return None
+    suffix = ".mp4" if data[:4] == b"\x00\x00\x00 " or data[4:8] == b"ftyp" else ".ts"
+    fd, tmp = tempfile.mkstemp(prefix="iptv_probe_", suffix=suffix)
     try:
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-user_agent', UA,
-                        '-headers', 'Referer: https://live.catvod.com/\r\n', '-rw_timeout', '10000000',
-                        '-i', url, '-frames:v', '1', '-vf', 'scale=160:90', '-q:v', '6', tp],
-                       capture_output=True, timeout=18)
-        if not os.path.exists(tp) or os.path.getsize(tp) < 500:
-            return True
-        from PIL import Image
-        dist = bin(dhash_img(Image.open(tp)) ^ CATVOD_PHASH).count('1')
-        return dist <= 30
-    except Exception:
-        return True
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        try:
+            out = subprocess.run(
+                [FFPROBE, "-v", "error", "-show_entries", "stream=codec_name,width,height",
+                 "-of", "csv=p=0", tmp],
+                capture_output=True, text=True, timeout=8,
+            ).stdout
+        except Exception:
+            return None
+        for line in out.splitlines():
+            parts = [x.strip() for x in line.split(",")]
+            if len(parts) >= 3 and parts[0] in VIDEO_CODECS:
+                try:
+                    w, h = int(float(parts[1])), int(float(parts[2]))
+                    if w >= 160 and h >= 90:
+                        return (parts[0], w, h)
+                except ValueError:
+                    continue
+        return None
     finally:
         try:
-            os.remove(tp)
-        except Exception:
+            os.unlink(tmp)
+        except OSError:
             pass
 
-# 24 小时必需频道检查清单：每次运行都会确认下列频道是否有可播放线路；
-# 缺失时会自动从上游公开列表补充搜索候选并实测，仍不可用的在 STATUS.md 中标记。
-REQUIRED = (
-    [('央视频道', f'CCTV-{i} {s}') for i, s in [
-        (1, '综合'), (2, '财经'), (3, '综艺'), (4, '中文国际'), (5, '体育'), (6, '电影'), (7, '国防军事'),
-        (8, '电视剧'), (9, '纪录'), (10, '科教'), (11, '戏曲'), (12, '社会与法'), (13, '新闻'), (14, '少儿'),
-        (15, '音乐'), (16, '奥林匹克'), (17, '农业农村')]] + [('央视频道', 'CCTV-5+ 体育赛事')]
-    + [('港澳台频道', n) for n in ['凤凰卫视中文台', '凤凰卫视资讯台', '凤凰卫视香港台', '翡翠台', '明珠台',
-                                 '无线新闻台', 'TVB Plus', 'TVB星河', '港台电视31', '港台电视32', '澳门澳视澳门']]
-    + [('广东频道', n) for n in ['广东卫视', '深圳卫视', '广东珠江', '广东体育', '广东新闻', '广东公共', '广东影视',
-                                '广东少儿', '广东经济科教', '大湾区卫视', '广州综合', '广州新闻']]
-)
-# 广东公共频道已更名为广东民生频道，必需清单用旧名时允许用广东民生线路匹配
-REQUIRED_ALIAS = {('广东频道', '广东公共'): ('广东频道', '广东民生')}
 
-
-def _opener(proxy):
-    if proxy:
-        h = urllib.request.ProxyHandler({'http': proxy, 'https': proxy})
-    else:
-        h = urllib.request.ProxyHandler({})
-    return urllib.request.build_opener(h, urllib.request.HTTPSHandler(context=CTX))
-
-
-def http_get(url, timeout=10, maxb=300000):
-    host = urllib.parse.urlparse(url).netloc
-    tries = ([PROXY_URL, None] if any(x in host for x in PROXY_HOSTS) else [None, PROXY_URL])
-    last = None
-    for p in tries:
-        try:
-            r = _opener(p).open(urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'}), timeout=timeout)
-            return r.status, r.geturl(), r.read(maxb)
-        except Exception as e:
-            last = e
-    raise last
-
-
-def parse_m3u(text, src):
-    out, cur = [], None
-    for ln in text.splitlines():
-        s = ln.strip()
-        if s.startswith('#EXTINF'):
-            name = s.rsplit(',', 1)[-1].strip() if ',' in s else ''
-            g = re.search(r'group-title="([^"]*)"', s)
-            cur = {'name': name, 'group': g.group(1) if g else '', 'src': src}
-        elif s and not s.startswith('#') and cur is not None:
-            cur['url'] = s; out.append(cur); cur = None
-    return out
-
-
-def probe(url, catvod=False):
-    """返回 (ok, width, height, codec, reason)"""
-    if not url.startswith(('http://', 'https://')):
-        return (False, 0, 0, '', 'scheme')
-    host = (urllib.parse.urlparse(url).hostname or '').lower()
-    if host in ('127.0.0.1', 'localhost', '0.0.0.0', '::1') or host.startswith('192.168.') or host.startswith('10.'):
-        return (False, 0, 0, '', 'local-host')
-    if any(b in url for b in BAD_HOST):
-        return (False, 0, 0, '', 'blocked-host')
+def probe_url(url, depth=0):
+    """实测单条线路，返回诊断字典。"""
+    t0 = time.time()
+    res = {"ok": False, "reason": "", "codec": "", "width": 0, "height": 0,
+           "elapsed": 0.0, "seg_hash": "", "final_url": ""}
+    if is_bad_url(url):
+        res["reason"] = "bad_host_or_asset"
+        return res
+    if is_lan(url) and not is_allowed_lan(url):
+        res["reason"] = "local_host"
+        return res
     try:
-        # GDTV 公网解析中继首次可能冷启动并换取最新 token，放宽 HTTP 等待时间
-        http_timeout = 90 if url.startswith(GDTV_PROXY + '/') else 10
-        st, final, body = http_get(url, timeout=http_timeout, maxb=120000)
-        if st != 200:
-            return (False, 0, 0, '', f'http {st}')
-        head = body[:64].lstrip()
-        if head.startswith(b'#EXTM3U') or b'#EXTINF' in body[:4096]:
-            txt = body.decode('utf-8', 'ignore')
-            if '#EXT-X-ENDLIST' in txt or '#EXT-X-PLAYLIST-TYPE:VOD' in txt:
-                return (False, 0, 0, '', 'VOD')
-            if 'nosignal' in txt.lower() or 'nosignal' in final.lower():
-                return (False, 0, 0, '', 'nosignal-placeholder')
+        status, headers, data, final_url = http_get(
+            url, timeout=9, max_bytes=262144,
+            prefer_proxy=("githubusercontent.com" in url),
+        )
+        res["final_url"] = final_url
+        if status != 200 or not data:
+            res["reason"] = "http_%s" % status
+            return res
+        if is_bad_url(final_url) or (is_lan(final_url) and not is_allowed_lan(final_url)):
+            res["reason"] = "redirect_to_bad"
+            return res
+
+        head = data[:2048].lstrip()
+        if head.startswith(b"#EXTM3U") or "mpegurl" in headers.get("Content-Type", "").lower():
+            text = data.decode("utf-8", "replace")
+            up = text.upper()
+            if "#EXT-X-ENDLIST" in up or "PLAYLIST-TYPE:VOD" in up:
+                res["reason"] = "VOD"
+                return res
+            lines = [l.strip() for l in text.splitlines() if l.strip()]
+            uris = [l for l in lines if not l.startswith("#")]
+            if "#EXT-X-STREAM-INF" in up:
+                if depth >= 2 or not uris:
+                    res["reason"] = "master_no_variant"
+                    return res
+                return probe_url(urllib.parse.urljoin(final_url, uris[0]), depth + 1)
+            if not uris:
+                res["reason"] = "empty_playlist"
+                return res
+            init_data = b""
+            m = re.search(r'#EXT-X-MAP:URI="([^"]+)"', text, re.I)
+            if m:
+                try:
+                    is_, _, idata, _ = http_get(
+                        urllib.parse.urljoin(final_url, m.group(1)), timeout=9,
+                        max_bytes=131072, prefer_proxy=("githubusercontent.com" in final_url))
+                    if is_ == 200:
+                        init_data = idata
+                except Exception:
+                    pass
+            for seg in uris[:2]:
+                seg_url = urllib.parse.urljoin(final_url, seg)
+                try:
+                    ss, _, sdata, _ = http_get(seg_url, timeout=9, max_bytes=262144,
+                                               prefer_proxy=("githubusercontent.com" in final_url))
+                    if ss != 200 or len(sdata) < 256:
+                        continue
+                    info = ffprobe_video(init_data + sdata if init_data else sdata)
+                    if info:
+                        res.update(ok=True, codec=info[0], width=info[1], height=info[2],
+                                   seg_hash=hashlib.sha1(sdata[:32768]).hexdigest()[:16],
+                                   reason="ok")
+                        return res
+                except Exception:
+                    continue
+            res["reason"] = "segment_decode_failed"
+            return res
+
+        info = ffprobe_video(data)
+        if info:
+            res.update(ok=True, codec=info[0], width=info[1], height=info[2],
+                       seg_hash=hashlib.sha1(data[:32768]).hexdigest()[:16], reason="ok")
+        else:
+            res["reason"] = "not_decodable_video"
+        return res
     except Exception as e:
-        return (False, 0, 0, '', type(e).__name__)
-    try:
-        ff_timeout = 30 if url.startswith(GDTV_PROXY + '/') else 22
-        r = subprocess.run(['ffprobe', '-v', 'error', '-extension_picky', '0', '-user_agent', UA,
-                            '-rw_timeout', '12000000', '-select_streams', 'v:0',
-                            '-show_entries', 'stream=codec_name,width,height', '-of', 'json', url],
-                           capture_output=True, timeout=ff_timeout)
-        d = json.loads(r.stdout.decode('utf-8', 'ignore') or '{}')
-        if d.get('streams') and d['streams'][0].get('width'):
-            s = d['streams'][0]
-            if (catvod or 'catvod.com' in url) and catvod_is_placeholder(url):
-                return (False, 0, 0, '', 'catvod-placeholder')
-            return (True, int(s['width']), int(s['height']), s.get('codec_name', ''), 'ok')
-        return (False, 0, 0, '', 'no video')
-    except subprocess.TimeoutExpired:
-        return (False, 0, 0, '', 'timeout')
-    except Exception as e:
-        return (False, 0, 0, '', type(e).__name__)
+        res["reason"] = "%s:%s" % (type(e).__name__, str(e)[:60])
+        return res
+    finally:
+        res["elapsed"] = round(time.time() - t0, 2)
+
+
+ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+
+
+def parse_m3u(text, source_tag):
+    items = []
+    info = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF"):
+            attrs = dict(ATTR_RE.findall(line))
+            comma = line.rfind(",")
+            display = line[comma + 1:].strip() if comma >= 0 else attrs.get("tvg-name", "")
+            info = {
+                "name": display or attrs.get("tvg-name", ""),
+                "tvg_name": attrs.get("tvg-name", display),
+                "tvg_id": attrs.get("tvg-id", ""),
+                "tvg_logo": attrs.get("tvg-logo", ""),
+                "group": attrs.get("group-title", "其他频道"),
+                "source": source_tag,
+            }
+        elif not line.startswith("#"):
+            if info.get("name"):
+                items.append(dict(info, url=line))
+            info = {}
+    return items
+
+
+def canon_name(s):
+    s = re.sub(r"【(内网|LAN|公网)】", "", s or "")
+    s = re.sub(r"[\s\u3000·\-_—]+", "", s)
+    return s.upper()
+
+
+def map_group(group, name):
+    g = group or ""
+    n = name or ""
+    if "英文" in g or "英语" in g or "ENGLISH" in n.upper() or re.search(
+            r"国际·(USA|UK|Canada|Australia|News|Documentaries \(EN\)|Music \(EN\))", g, re.I):
+        return "英文台"
+    if "国际·" in g or (g.startswith("国际") and "英文" not in g and "英语" not in g):
+        return "其他语种"
+    if "央视" in g or "CCTV" in n.upper() or "CGTN" in n.upper():
+        return "央视频道"
+    if any(k in g for k in ("港澳台", "香港", "澳门", "台湾")) or any(
+            k in n for k in ("凤凰卫视", "翡翠台", "明珠台", "TVB", "港台电视", "澳视", "澳门")):
+        return "港澳台频道"
+    if g == "广东" or any(n.startswith(k) for k in ("广东", "广州", "深圳", "大湾区", "南方")):
+        return "广东频道"
+    if "卫视" in g:
+        return "卫视频道"
+    if re.search(r"体育[-·](今天|昨天|明天)", g):
+        return "体育回看"
+    if "体育" in g:
+        return "体育频道"
+    if any(k in g for k in ("影视", "电影", "电视剧", "剧场")):
+        return "影视剧场"
+    if any(k in g for k in ("少儿", "动漫", "动画")):
+        return "少儿动画"
+    if any(k in g for k in ("纪实", "景观", "纪录", "iPanda")):
+        return "纪实景观"
+    if any(k in g for k in ("新闻", "财经", "资讯")):
+        return "新闻资讯"
+    if any(p in g for p in PROVINCES) or g == "地方频道":
+        return "地方频道"
+    return "其他频道"
+
+
+def cctv_rank(name):
+    """CCTV-1..17 自然顺序在前，4K/8K/CCTV+/剧场类排在 17 之后。"""
+    m = re.search(r"CCTV[-\s]?(\d+)", name, re.I)
+    if m:
+        special = 1 if (re.search(r"4K|8K|超高清|怀旧|剧场|风云", name, re.I)
+                        or re.search(r"CCTV\s*\+", name, re.I)) else 0
+        return (0, special, int(m.group(1)), name)
+    return (1, 1, 999, name)
+
+
+def natkey(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s or "")]
+
+
+def group_key(g):
+    return (GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER), g)
+
+
+def line_rank(item):
+    """同一频道多条线路时的优先级：公网优先，实测快、分辨率高优先。"""
+    p = item["probe"]
+    return (
+        1 if is_lan(item["url"]) else 0,
+        -(p.get("width", 0) * p.get("height", 0)),
+        p.get("elapsed", 99),
+        item["url"],
+    )
+
+
+def extinf_line(item, mark_lan=True):
+    attrs = []
+    if item.get("tvg_id"):
+        attrs.append('tvg-id="%s"' % item["tvg_id"])
+    if item.get("tvg_name"):
+        attrs.append('tvg-name="%s"' % item["tvg_name"])
+    if item.get("tvg_logo"):
+        attrs.append('tvg-logo="%s"' % item["tvg_logo"])
+    attrs.append('group-title="%s"' % item["group"])
+    lan = is_lan(item["url"])
+    if lan:
+        attrs.append('x-origin="LAN"')
+        if mark_lan:
+            attrs.append('x-note="仅局域网可播"')
+    name = item["name"]
+    if lan and mark_lan and "【内网】" not in name:
+        name = "【内网】" + name
+    return "#EXTINF:-1 " + " ".join(attrs) + "," + name
+
+
+def write_m3u(path, items, mark_lan=True):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("#EXTM3U\n")
+        for it in items:
+            f.write(extinf_line(it, mark_lan=mark_lan) + "\n")
+            f.write(it["url"] + "\n")
+
+
+def git_push(updated_cn):
+    if not (ROOT / ".git").exists():
+        log("跳过推送：当前目录尚未初始化 Git 仓库")
+        return False
+    env = os.environ.copy()
+    env["GCM_INTERACTIVE"] = "never"
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    env.pop("HTTP_PROXY", None)
+    env.pop("HTTPS_PROXY", None)
+    env.pop("http_proxy", None)
+    env.pop("https_proxy", None)
+
+    def run(args):
+        return subprocess.run(args, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=240)
+
+    r = run(["git", "add", "-A"])
+    if r.returncode != 0:
+        log("git add 失败: " + r.stderr.strip()[:300])
+        return False
+    r = run(["git", "diff", "--cached", "--quiet"])
+    if r.returncode == 0:
+        log("无内容变化，跳过提交")
+        return True
+    msg = "chore: 每日更新播放列表 %s" % updated_cn
+    r = run(["git", "commit", "-m", msg])
+    if r.returncode != 0:
+        log("git commit 失败: " + r.stderr.strip()[:300])
+        return False
+    for proxy in ([GIT_PROXY, ""] if GIT_PROXY else [""]):
+        cmd = ["git"]
+        if proxy:
+            cmd += ["-c", "http.proxy=" + proxy]
+        cmd += ["push", "origin", BRANCH]
+        r = run(cmd)
+        if r.returncode == 0:
+            log("已推送到 GitHub: " + msg)
+            return True
+        log("git push 失败(%s): %s" % (proxy or "直连", r.stderr.strip()[:250]))
+    return False
 
 
 def main():
-    prev_entries = []
-    prev_path = os.path.join(ROOT, 'playlist_all.m3u')
-    if os.path.exists(prev_path):
-        prev_entries = parse_m3u(open(prev_path, encoding='utf-8', errors='ignore').read(), 'prev')
-        # 归一化旧列表中的同频道写法，并剔除已知占位/失效主机（防止保底逻辑把坏源带回来）
-        for e in prev_entries:
-            e['name'] = canon_name(e['name'])
-        prev_entries = [e for e in prev_entries if e.get('url') and not any(b in e['url'] for b in BAD_HOST)]
+    t_start = time.time()
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    updated_cn = now.strftime("%Y-%m-%d %H:%M 北京时间")
+    log("开始更新播放列表")
+    if not FFPROBE:
+        log("警告：未找到 ffprobe，无法实测视频流")
 
-    cands = []
-    for g, n, u in CURATED:
-        cands.append({'group': g, 'name': n, 'url': u, 'src': 'curated'})
-    for e in prev_entries:
-        cands.append({'group': e['group'], 'name': e['name'], 'url': e['url'], 'src': 'prev'})
-    for url in UPSTREAM:
+    candidates = []
+    fetch_stats = {}
+    for tag, url in SOURCES:
         try:
-            st, final, body = http_get(url, timeout=20, maxb=3_000_000)
-            for e in parse_m3u(body.decode('utf-8', 'ignore'), 'upstream'):
-                if e.get('url') and TARGET.search(e['name']):
-                    e['name'] = canon_name(e['name'])
-                    cands.append(e)
-            print('fetched', url, len(cands), flush=True)
-        except Exception as ex:
-            print('fetch fail', url, type(ex).__name__, ex, flush=True)
-    # catvod 直播源（可选）：未配置私有令牌时跳过，不影响其他公开源更新
-    if CATVOD_URL:
-        try:
-            st, final_u, body = http_get(CATVOD_URL, timeout=30, maxb=6_000_000)
-            ce = parse_catvod(body.decode('utf-8', 'ignore'))
-            cands += ce
-            print('fetched catvod candidates', len(ce), flush=True)
-        except Exception as ex:
-            print('fetch fail catvod', type(ex).__name__, flush=True)
-    else:
-        print('catvod skipped: private config not set', flush=True)
-
-    # 按 URL 去重，优先采用 CURATED / 已有标签名
-    by_url = collections.OrderedDict()
-    for c in cands:
-        if c['url'] not in by_url:
-            by_url[c['url']] = c
-    urls = list(by_url)
-    print('verify', len(urls), 'unique candidate urls', flush=True)
-
-    results = {}
-
-    def work(u):
-        time.sleep(0.02)
-        is_cv = 'catvod.com' in u
-        r = probe(u, catvod=is_cv)
-        # catvod 与 restream 中转容易受瞬时限流/超时影响，失败后短暂等待重试一次
-        if not r[0] and (is_cv or '31.43.191.125' in u or 'restream' in u):
-            time.sleep(0.6 if is_cv else 1.2)
-            r = probe(u, catvod=is_cv)
-        return u, r
-
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(work, u) for u in urls]
-        for i, f in enumerate(as_completed(futs), 1):
-            u, r = f.result(); results[u] = r
-            if i % 25 == 0:
-                print(f'  {i}/{len(urls)} ok={sum(1 for x in results.values() if x[0])}', flush=True)
-
-    verified = collections.defaultdict(list)  # (group,name) -> [entry]
-    for u, r in results.items():
-        if not r[0]:
-            continue
-        c = by_url[u]
-        g = c['group'] or '其他频道'
-        if c.get('src') == 'catvod':
-            g = c.get('group') or g
-        elif c.get('src') == 'upstream':
-            nm = c['name']
-            if nm.startswith(('CCTV', 'CGTN')):
-                g = '央视频道'
-            elif re.search(r'广东|广州|深圳|珠江|大湾区', nm):
-                g = '广东频道'
-            elif nm.endswith('卫视'):
-                g = '卫视频道'
-            else:
-                g = '港澳台频道'
-        verified[(g, c['name'])].append({'group': g, 'name': c['name'], 'url': u, 'width': r[1], 'height': r[2],
-                                         'codec': r[3], 'ms': 0})
-    print('verified channels', len(verified), flush=True)
-
-    # 只输出本轮实测通过验证的线路；无法验证/已失效的源不再沿用，避免黑屏或超时。
-    final = {}
-    for k, lst in verified.items():
-        final[k] = sorted(lst, key=lambda x: (-(x['width'] * x['height']), x['name']))[:3]
-
-    def cctv_rank(n):
-        if n.startswith('CCTV-4K'):
-            return (95, 0, natkey(n))
-        if n.startswith('CCTV-8K'):
-            return (96, 0, natkey(n))
-        if n.startswith('CCTV+'):
-            return (97, 0, natkey(n))
-        m = re.match(r'^CCTV-(\d+)(\+)?', n)
-        if m:
-            num = int(m.group(1))
-            var = 1 if m.group(2) else 0
-            if ' 4K' in n or n.endswith('4K'):
-                var = 2
-            return (num, var, natkey(n))
-        if n.startswith('CGTN'):
-            return (200, 0, natkey(n))
-        return (300, 0, natkey(n))
-
-    def gkey(k):
-        g, n = k[0], k[1]
-        if g in GROUP_ORDER:
-            return (0, GROUP_ORDER.index(g), cctv_rank(n) if g == '央视频道' else natkey(n))
-        if g in EN_GROUPS or (g.startswith('英文')):
-            return (1, 0 if g == '英文频道' else 1, g, natkey(n))
-        if g.startswith('其他语种'):
-            return (2, 1, g, natkey(n))
-        if g.startswith('国际·'):
-            return (2, 0, g, natkey(n))
-        return (3, 0, g, natkey(n))
-
-    keys = sorted(final, key=gkey)
-
-    def esc(x):
-        return (x or '').replace('"', "'").strip()
-
-    sel, alll = ['#EXTM3U'], ['#EXTM3U']
-    for k in keys:
-        lines = final[k][:3]
-        for idx, e in enumerate(lines):
-            item = [f'#EXTINF:-1 tvg-name="{esc(e["name"])}" group-title="{esc(e["group"])}",{e["name"]}', e['url']]
-            alll += item
-            if idx == 0:
-                sel += item
-    open(os.path.join(ROOT, 'playlist.m3u'), 'w', encoding='utf-8').write('\n'.join(sel) + '\n')
-    open(os.path.join(ROOT, 'playlist_all.m3u'), 'w', encoding='utf-8').write('\n'.join(alll) + '\n')
-    n_ch = len(keys)
-    n_line = sum(len(final[k][:3]) for k in keys)
-    print('written', n_ch, 'channels', n_line, 'lines', flush=True)
-
-    readme_path = os.path.join(ROOT, 'README.md')
-    if os.path.exists(readme_path):
-        rd = open(readme_path, encoding='utf-8').read()
-        stats = (f'最近自动更新：{time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())} ｜ '
-                 f'频道 {n_ch} 个 ｜ 线路 {n_line} 条')
-        rd = re.sub(r'<!-- STATS -->.*?<!-- /STATS -->', f'<!-- STATS -->{stats}<!-- /STATS -->', rd, flags=re.S)
-        open(readme_path, 'w', encoding='utf-8').write(rd)
-
-    # ---- 24 小时必需频道检查清单与运行状态（供其他 TRAE 终端读取） ----
-    run_url = ''
-    if os.environ.get('GITHUB_RUN_ID'):
-        run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
-                   f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
-    req_rows, missing = [], []
-    for g, n in REQUIRED:
-        lst = final.get((g, n))
-        if not lst:
-            alias = REQUIRED_ALIAS.get((g, n))
-            if alias:
-                lst = final.get(alias)
-        if not lst:  # 允许上游把同一频道归到别的分组（如广东卫视→卫视频道）
-            alt = [v for k, v in final.items() if k[1] == n]
-            lst = alt[0] if alt else None
-        if lst:
-            best = lst[0]
-            req_rows.append({'group': g, 'name': n, 'ok': True, 'lines': len(lst), 'url': best['url'],
-                             'host': urllib.parse.urlparse(best['url']).netloc,
-                             'resolution': (f"{best['width']}x{best['height']}" if best['width'] else '沿用上次可用线路')})
-        else:
-            req_rows.append({'group': g, 'name': n, 'ok': False, 'lines': 0, 'url': '', 'host': '', 'resolution': ''})
-            missing.append(n)
-    ok_n = sum(1 for r in req_rows if r['ok'])
-    ts_utc = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())
-    ts_cn = time.strftime('%Y-%m-%d %H:%M 北京时间', time.gmtime(time.time() + 8 * 3600))
-    md = ['# IPTV-24h 运行状态', '',
-          f'- 最近检测：{ts_utc}（{ts_cn}）',
-          f'- 本次结果：频道 **{n_ch}** 个 ｜ 线路 **{n_line}** 条',
-          f'- 必需清单：**{len(REQUIRED)}** 项，正常 **{ok_n}** 项，缺失 **{len(missing)}** 项',
-          '- 运行方式：本机每日自动更新脚本 local_update.py（Windows 计划任务 IPTV-24h-LocalUpdate），更新后自动推送到 GitHub',
-          '', '> 本文件由 local_update.py 自动生成。缺失频道会在下一次运行时继续从上游公开列表补充搜索并实测。',
-          '', '## 必需频道检查清单', '',
-          '| 分组 | 频道 | 状态 | 线路数 | 分辨率 | 主线路 |', '|---|---|---|---|---|---|']
-    for r in req_rows:
-        md.append(f"| {r['group']} | {r['name']} | {'✅ 正常' if r['ok'] else '❌ 缺失'} | {r['lines']} | "
-                  f"{r['resolution'] or '—'} | {r['url'] or '未找到可用源，等待下次自动补充'} |")
-    md += ['', '## 缺失频道', '']
-    md += ([f'- {n}' for n in missing] if missing else ['- 无，必需频道全部有可播放线路。'])
-    md += ['', '## 播放列表与状态文件', '',
-           '- `playlist.m3u`：精选（每频道一条最优线路）',
-           '- `playlist_all.m3u`：含备用线路',
-           '- `report.json`：本页面对应的机器可读状态（供其他 TRAE 终端/脚本读取）', '']
-    open(os.path.join(ROOT, 'STATUS.md'), 'w', encoding='utf-8').write('\n'.join(md))
-    json.dump({'updated_at': ts_utc, 'updated_at_cn': ts_cn, 'run_mode': 'local-daily-schedule',
-               'channels': n_ch, 'lines': n_line,
-               'required_total': len(REQUIRED), 'required_ok': ok_n, 'missing': missing, 'required': req_rows},
-              open(os.path.join(ROOT, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('required ok', ok_n, '/', len(REQUIRED), 'missing:', missing, flush=True)
-
-    # 同步一份到本地订阅目录（工作区根目录），并在有更新时提交推送到 GitHub
-    try:
-        for src, dst in [('playlist.m3u', 'IPTV可用播放列表_精选.m3u'), ('playlist_all.m3u', 'IPTV可用播放列表_全部线路.m3u')]:
-            shutil.copy2(os.path.join(ROOT, src), os.path.join(DELIVER_DIR, dst))
-        for src in ('STATUS.md', 'report.json'):
-            shutil.copy2(os.path.join(ROOT, src), os.path.join(DELIVER_DIR, src))
-        print('copied playlists to', DELIVER_DIR, flush=True)
-    except Exception as ex:
-        print('copy to deliver dir fail', ex, flush=True)
-    git_commit_push(ts_cn)
-
-
-def git_commit_push(ts_cn):
-    env = os.environ.copy()
-    env['GCM_INTERACTIVE'] = 'never'
-
-    def run(args, timeout=180):
-        try:
-            return subprocess.run(['git'] + args, cwd=ROOT, capture_output=True, text=True,
-                                  encoding='utf-8', errors='ignore', env=env, timeout=timeout)
+            _, _, data, _ = http_get(url, timeout=20, max_bytes=4 * 1024 * 1024,
+                                     prefer_proxy=("githubusercontent.com" in url))
+            text = data.decode("utf-8-sig", "replace")
+            parsed = parse_m3u(text, tag)
+            candidates.extend(parsed)
+            fetch_stats[tag] = len(parsed)
+            log("拉取 %s: %d 条" % (tag, len(parsed)))
         except Exception as e:
-            class R: pass
-            r = R(); r.returncode = -1; r.stdout = ''; r.stderr = str(e); return r
+            fetch_stats[tag] = 0
+            log("拉取 %s 失败: %s" % (tag, e))
 
-    run(['config', 'user.name', 'Kevin2025-sys'])
-    run(['config', 'user.email', '199543508+Kevin2025-sys@users.noreply.github.com'])
-    run(['add', 'playlist.m3u', 'playlist_all.m3u', 'README.md', 'STATUS.md', 'report.json'])
-    if run(['diff', '--cached', '--quiet']).returncode == 0:
-        print('git: 没有需要提交的更新', flush=True)
-        return
-    c = run(['commit', '-m', f'chore: 本机每日更新播放列表 {ts_cn}'])
-    if c.returncode != 0:
-        print('git commit fail:', c.stderr[-300:], flush=True)
-        return
-    tries = (['-c', f'http.proxy={PROXY_URL}', 'push', 'origin', 'main'],
-             ['push', 'origin', 'main']) if PROXY_URL else (['push', 'origin', 'main'],)
-    for args in tries:
-        r = run(args, timeout=240)
-        if r.returncode == 0:
-            print('git: 已推送到 GitHub', flush=True)
-            return
-        print('git push retry:', r.stderr[-300:], flush=True)
-    print('git: 推送失败，请检查网络代理或 GitHub 凭据（GCM）', flush=True)
+    by_url = {}
+    for it in candidates:
+        if is_bad_url(it["url"]):
+            continue
+        if it["url"] not in by_url:
+            it["group"] = map_group(it["group"], it["name"])
+            it["canon"] = canon_name(it["name"])
+            by_url[it["url"]] = it
+    to_probe = list(by_url.values())
+    log("待实测候选 %d 条" % len(to_probe))
+
+    ok_items = []
+    fail_reasons = collections.Counter()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=28) as ex:
+        futs = {ex.submit(probe_url, it["url"]): it for it in to_probe}
+        done = 0
+        for fut in concurrent.futures.as_completed(futs):
+            it = futs[fut]
+            try:
+                p = fut.result()
+            except Exception as e:
+                p = {"ok": False, "reason": type(e).__name__}
+            if not p.get("ok") and p.get("reason", "").split(":")[0] in (
+                    "TimeoutError", "HTTPError", "URLError", "segment_decode_failed"):
+                time.sleep(0.25)
+                p = probe_url(it["url"])
+            it["probe"] = p
+            if p.get("ok"):
+                ok_items.append(it)
+            else:
+                fail_reasons[p.get("reason", "unknown").split(":")[0]] += 1
+            done += 1
+            if done % 200 == 0:
+                log("实测进度 %d/%d，通过 %d" % (done, len(to_probe), len(ok_items)))
+
+    hash_names = collections.defaultdict(set)
+    for it in ok_items:
+        h = it["probe"].get("seg_hash")
+        if h:
+            hash_names[h].add(it["canon"])
+    placeholder_hashes = {h for h, names in hash_names.items() if len(names) >= 12}
+    if placeholder_hashes:
+        before = len(ok_items)
+        ok_items = [it for it in ok_items if it["probe"].get("seg_hash") not in placeholder_hashes]
+        log("剔除占位指纹 %d 个，减少 %d 条" % (len(placeholder_hashes), before - len(ok_items)))
+
+    best = {}
+    for it in ok_items:
+        key = it["canon"]
+        if key not in best or line_rank(it) < line_rank(best[key]):
+            best[key] = it
+
+    def sort_key(it):
+        return (
+            group_key(it["group"]),
+            cctv_rank(it["name"]) if it["group"] == "央视频道" else (1, 1, 999, it["name"]),
+            natkey(it["name"]),
+        )
+
+    selected = sorted(best.values(), key=sort_key)
+    all_lines = sorted(ok_items, key=lambda it: sort_key(it) + (line_rank(it),))
+    line_count = collections.Counter(it["canon"] for it in all_lines)
+
+    write_m3u(ROOT / "playlist.m3u", selected)
+    write_m3u(ROOT / "playlist_all.m3u", all_lines)
+
+    sel_by_canon = {it["canon"]: it for it in selected}
+
+    def find_required(n):
+        for alias in [n] + REQUIRED_ALIAS.get(n, []):
+            hit = sel_by_canon.get(canon_name(alias))
+            if hit:
+                return hit
+        return None
+
+    req_rows = []
+    missing = []
+    for grp, name in REQUIRED:
+        hit = find_required(name)
+        if hit:
+            p = hit["probe"]
+            req_rows.append((grp, name, "正常", "%dx%d" % (p["width"], p["height"]),
+                             "内网" if is_lan(hit["url"]) else "公网", hit["url"]))
+        else:
+            missing.append(name)
+            req_rows.append((grp, name, "缺失", "—", "—", "未找到可用源"))
+
+    # 全部频道状态清单（含缺失的必需频道）
+    all_status = []
+    for it in selected:
+        p = it["probe"]
+        all_status.append({
+            "group": it["group"], "name": it["name"], "ok": True,
+            "lines": line_count[it["canon"]],
+            "resolution": "%dx%d" % (p["width"], p["height"]),
+            "origin": "内网" if is_lan(it["url"]) else "公网",
+            "url": it["url"],
+        })
+    for grp, name in REQUIRED:
+        if name in missing:
+            all_status.append({
+                "group": grp, "name": name, "ok": False, "lines": 0,
+                "resolution": "—", "origin": "—", "url": "",
+            })
+
+    lan_count = sum(1 for it in selected if is_lan(it["url"]))
+    pub_count = len(selected) - lan_count
+    group_counts = collections.Counter(it["group"] for it in selected)
+    report = {
+        "updated_at": now.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_at_cn": updated_cn,
+        "run_mode": "local-daily-schedule",
+        "sources": SOURCES,
+        "fetched": fetch_stats,
+        "probed": len(to_probe),
+        "channels": len(selected),
+        "lines": len(all_lines),
+        "public_channels": pub_count,
+        "lan_channels": lan_count,
+        "groups": dict(group_counts),
+        "fail_reasons": dict(fail_reasons.most_common(12)),
+        "required_total": len(REQUIRED),
+        "required_ok": len(REQUIRED) - len(missing),
+        "missing": missing,
+        "required": [
+            {"group": g, "name": n, "ok": (n not in missing),
+             "url": (find_required(n) or {}).get("url", "")}
+            for g, n in REQUIRED
+        ],
+        "channels_status": all_status,
+        "elapsed_sec": round(time.time() - t_start, 1),
+    }
+    (ROOT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    status = [
+        "# IPTV-24h 运行状态", "",
+        "- 最近检测：%s" % updated_cn,
+        "- 本次结果：频道 **%d** 个 ｜ 线路 **%d** 条（公网 %d，内网标注 %d）" % (
+            len(selected), len(all_lines), pub_count, lan_count),
+        "- 必需清单：**%d** 项，正常 **%d** 项，缺失 **%d** 项" % (
+            len(REQUIRED), len(REQUIRED) - len(missing), len(missing)),
+        "- 运行方式：本机每日定时更新脚本 local_update.py，仅输出本轮实测通过的线路，更新后自动推送 GitHub",
+        "- 说明：标注 `【内网】` / `x-origin=\"LAN\"` 的线路指向订阅源所在局域网地址，仅局域网内可播放；公网线路可在任意网络播放。",
+        "", "> 本文件由 local_update.py 自动生成，检查清单逐个列出全部频道的实测状态。",
+        "", "## 分组统计", "", "| 分组 | 频道数 |", "|---|---:|",
+    ]
+    for g in GROUP_ORDER:
+        if group_counts.get(g):
+            status.append("| %s | %d |" % (g, group_counts[g]))
+    status += ["", "## 必需频道检查清单", "",
+               "| 分组 | 频道 | 状态 | 分辨率 | 来源 | 主线路 |", "|---|---|---|---|---|---|"]
+    for grp, name, st, res_, src, url in req_rows:
+        status.append("| %s | %s | %s | %s | %s | %s |" % (
+            grp, name, "✅ 正常" if st == "正常" else "❌ 缺失", res_, src, url[:120]))
+    status += ["", "## 全部频道状态清单（共 %d 项）" % len(all_status), "",
+               "| 序号 | 分组 | 频道 | 状态 | 线路数 | 分辨率 | 来源 | 主线路 |",
+               "|---:|---|---|---|---:|---|---|---|"]
+    for i, s in enumerate(all_status, 1):
+        status.append("| %d | %s | %s | %s | %d | %s | %s | %s |" % (
+            i, s["group"], s["name"], "✅ 正常" if s["ok"] else "❌ 缺失",
+            s["lines"], s["resolution"], s["origin"], s["url"][:120] or "未找到可用源，等待下次自动补充"))
+    status += ["", "## 缺失频道", ""]
+    status += (["- " + m for m in missing] if missing else ["- 无，必需频道全部有可播放线路。"])
+    status += ["", "## 播放列表与状态文件", "",
+               "- `playlist.m3u`：精选（每频道一条最优线路）",
+               "- `playlist_all.m3u`：含备用线路",
+               "- `report.json`：本页面对应的机器可读状态（含全部频道状态）", ""]
+    (ROOT / "STATUS.md").write_text("\n".join(status) + "\n", encoding="utf-8")
+
+    log("完成：频道 %d，线路 %d，公网 %d / 内网 %d，必需 %d/%d，耗时 %.1fs" % (
+        len(selected), len(all_lines), pub_count, lan_count,
+        len(REQUIRED) - len(missing), len(REQUIRED), report["elapsed_sec"]))
+
+    if os.environ.get("IPTV_NO_PUSH") != "1":
+        git_push(updated_cn)
+    return 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.exit(main())

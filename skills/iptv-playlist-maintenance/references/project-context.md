@@ -29,8 +29,8 @@
 5. `verified` 按 `(group, name)` 归并，每组最多保留 3 条（按分辨率降序，稳定排序让原有首选优先）；上游名称经 `canon_name()`、`catvod_group()` 归一化。最终只输出本轮验证通过的线路；未通过的旧线路不再保留（避免黑屏/超时假可用）。
 6. 排序：`GROUP_ORDER = ['央视频道','港澳台频道','广东频道','卫视频道','地方频道','影视剧场','英文频道']`；`EN_GROUPS = {'英文频道','国际·UK','国际·USA','国际·Canada','国际·Australia','国际·Ireland','国际·News','国际·Documentaries (EN)','国际·Music (EN)'}`；`gkey()` 中中文组 `(0, index)`，英语 `(1, ...)`，其他语种/非英语国际 `(2, ...)`；`cctv_rank()` 自定义：4K→(95)、8K→(96)、CCTV+→(97)、CCTV-N→(N, 变体)、CGTN→(200)。
 7. 输出：`playlist.m3u`、`playlist_all.m3u`、`STATUS.md`、`report.json`；更新 `README.md` 中 `<!-- STATS -->...<!-- /STATS -->`；复制到上一级目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json`。
-8. `git_commit_push()`：`git config user.name/email` 本地设置；`git add playlist.m3u playlist_all.m3u README.md STATUS.md report.json`；无变化则跳过；`git commit`；优先 `git -c http.proxy=http://127.0.0.1:7897 push origin main`，失败尝试直连；环境 `GCM_INTERACTIVE=never`；使用 Windows 凭据管理器已存 token（不要读取/硬编码 token）。
-9. 代理：`http_get()` 对 `githubusercontent.com/github.com/github.io` 先走 `http://127.0.0.1:7897`（可用环境变量 `IPTV_PROXY` 覆盖），再回退直连。
+8. `git_commit_push()`：`git add -A`；无变化则跳过；`git commit`；通过 `IPTV_PROXY` 或系统代理推送，失败回退直连；环境 `GCM_INTERACTIVE=never`；使用 Windows 凭据管理器已存凭据（不要读取/硬编码 token）。
+9. 代理：优先读取环境变量 `IPTV_PROXY`，未设置时自动读取系统代理设置，失败回退直连；不在仓库中写入任何代理主机或端口。
 
 ## 4. 内置已核验源（`CURATED` 摘要）
 

@@ -1,19 +1,25 @@
-﻿# 注册每天定时运行的本机更新任务（Windows 任务计划程序）
-# 用法：在 PowerShell 中执行本脚本；可用 -At 参数修改每天运行时间，默认 08:00
 param(
-    [string]$At = "08:00",
+    [string]$At = "20:00",
     [string]$TaskName = "IPTV-24h-LocalUpdate"
 )
+
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
 $bat = Join-Path $repo "run_update.bat"
-if (-not (Test-Path $bat)) { throw "未找到 $bat" }
+if (-not (Test-Path -LiteralPath $bat)) { throw "Missing $bat" }
 
 $action = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c `"$bat`"" -WorkingDirectory $repo
 $trigger = New-ScheduledTaskTrigger -Daily -At $At
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2) -MultipleInstances IgnoreNew
-$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2) -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" `
+    -LogonType Interactive -RunLevel Limited
 
-Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -User $user -Description "每天自动检测并更新 IPTV 播放列表（本地运行 local_update.py），随后推送到 GitHub" -Force | Out-Null
-Write-Output "已注册每日任务：$TaskName，每天 $At 运行（错过时间会在开机后补跑）"
-Get-ScheduledTask -TaskName $TaskName | Select-Object TaskName, State | Format-Table -AutoSize
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger `
+    -Settings $settings -Principal $principal -Force | Out-Null
+$t = Get-ScheduledTask -TaskName $TaskName
+$i = Get-ScheduledTaskInfo -TaskName $TaskName
+Write-Output ("TaskName : " + $t.TaskName)
+Write-Output ("State    : " + $t.State)
+Write-Output ("At       : " + $At)
+Write-Output ("NextRun  : " + $i.NextRunTime)

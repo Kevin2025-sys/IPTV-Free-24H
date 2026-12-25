@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 - 手动立即运行：`.\run_update.bat`（或 `schtasks /Run /TN "IPTV-24h-LocalUpdate"`）。
 - GDTV 解析已改为公网中继服务，无需本机常驻进程或登录自启任务；状态检查：`https://37rgxrlbwv370sk6f1s.traesite.cn/health`。
 - 运行日志：`IPTV-24h\logs\update.log`；本地订阅文件同步输出到上级目录的 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`。
-- 推送依赖本机已保存的 GitHub 凭据（Git Credential Manager）；本机网络访问 GitHub 时脚本会自动尝试代理 `http://127.0.0.1:7897`（可用环境变量 `IPTV_PROXY` 修改），失败时回退直连。
+- 推送依赖本机已保存的 GitHub 凭据（Git Credential Manager）；访问 GitHub 时代理优先读取环境变量 `IPTV_PROXY`，未设置则自动读取系统代理配置，失败时回退直连。
 
 ### 广东台（GDTV）公网解析中继
 

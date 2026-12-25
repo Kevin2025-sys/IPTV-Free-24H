@@ -1,5 +1,8 @@
 __pycache__/
+*.pyc
 logs/
+_src/
+.workbuddy/
 test_run.log
 # 私有配置与凭据（禁止提交）
 .env
