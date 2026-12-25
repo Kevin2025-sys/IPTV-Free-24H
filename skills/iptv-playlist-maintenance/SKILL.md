@@ -93,6 +93,8 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
 - 单频道验证：`ffprobe -v error -extension_picky 0 -user_agent "Mozilla/5.0" -rw_timeout 30000000 -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdzj.m3u8"`。
 - 17 路批量验证：循环 `GDTV_CHANNELS` 请求公网 `/gdtv/<code>.m3u8` 检查 HTTP 200、`#EXTM3U`、分片可访问。
 - 说明：中继由 Trae deployment 部署为 FunctionWeb（Node.js 20，站点 `gdtv-relay`/站点 ID `37rgxrlbwv370sk6f1s`，公开访问，单站点 QPS 100、出流量 10GB/天）；m3u8 内的分片地址指向官方 CDN，由播放器直接拉取，不经过中转；服务只在每次 m3u8 刷新时代理小文本，支持任意终端访问；不再需要本机常驻服务/计划任务/浏览器。
+- 澳门莲花卫视（2026-12-25 新增）：官网首页 `iframe#onlive` → `cloud.quklive.com` 直播间页 → `play-*.quklive.com/live/<room>.m3u8?token=&auth_key=`；中继 `/lotus/live.m3u8` 每次解析官网并把相对分片补全为绝对地址，返回 200 清单（1080p，普通播放器 UA 可直连分片，中继只走清单流量）。源码 `gdtv_cloud/lotus.mjs`。
+- 引用项目 `akiralereal/iptv`（2026-12-25 实测结论）：其静态 `IPTV.m3u`/`IPTV-overseas.m3u` 只含国际台，未覆盖本清单缺口；凤凰秀凤凰香港（`api.fengshows.cn` 游客 `live_qa=hd` 可拿到签名 FLV，但 `dispatch.fengshows.cn:8484` 在本网被重置）、澳广视澳视澳门（`www.tdm.com.mo/api/v1/common/get-domain` 与 live3/live5 在本网全部超时，仅代理可用）、香港卫视（`hkstv.tv` 官方 HLS 可达但仅接受 VLC/浏览器 UA，ExoPlayer/okhttp 一律 403，直链无法满足多终端）均未收录；GDTV 频道表与该仓库一致，无额外广东台。
 - 重新部署：修改 `gdtv_cloud\signer.mjs` 或 `server.mjs` 后，把 `gdtv_cloud\` 中 `package.json`、`package-lock.json`、`server.mjs`、`signer.mjs`、`vendor_w.js`、`build.sh`、`run.sh` 复制到系统临时目录的独立源目录（保留脚本可执行权限），写 `execution-config.json`（`schema_version:1`，build/runtime 均为 `nodejs20`，build script `build.sh`、output_dir `dist`、start_script `run.sh`、port `8000`），用 Trae deployment CLI 在站点 `37rgxrlbwv370sk6f1s` 上创建 FunctionWeb 部署并等待终态成功；同站点只保留一个 active 部署。
 
 ### 4. 新增或替换直播源
