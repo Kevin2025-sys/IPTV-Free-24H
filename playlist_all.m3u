@@ -1,14 +1,14 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="CCTV-1 综合" group-title="央视频道",CCTV-1 综合
-https://iptv.catvod.com/live/cctv1.m3u8?h=3c384edd105ac17260a28f9b819979f9&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-1 综合" group-title="央视频道",CCTV-1 综合
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-1 综合" group-title="央视频道",CCTV-1 综合
+https://iptv.catvod.com/live/cctv1.m3u8?h=3c384edd105ac17260a28f9b819979f9&e=1798535827
 #EXTINF:-1 tvg-id="CCTV1综合" tvg-name="CCTV1综合" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV1%E7%BB%BC%E5%90%88.png?v=32485d091d" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV1综合
 http://192.168.3.60:1905/relay/ysp-cctv1.m3u8
 #EXTINF:-1 tvg-name="CCTV-2 财经" group-title="央视频道",CCTV-2 财经
-https://iptv.catvod.com/live/cctv2.m3u8?h=2e7dd80cf9e195d06d4f2a47a86891c8&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-2 财经" group-title="央视频道",CCTV-2 财经
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-2 财经" group-title="央视频道",CCTV-2 财经
+https://iptv.catvod.com/live/cctv2.m3u8?h=2e7dd80cf9e195d06d4f2a47a86891c8&e=1798535827
 #EXTINF:-1 tvg-id="CCTV2财经" tvg-name="CCTV2财经" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV2%E8%B4%A2%E7%BB%8F.png?v=8c8b17ea91" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV2财经
 http://192.168.3.60:1905/relay/ysp-cctv2.m3u8
 #EXTINF:-1 tvg-name="CCTV-3 综艺" group-title="央视频道",CCTV-3 综艺
@@ -16,9 +16,9 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
 #EXTINF:-1 tvg-id="CCTV3综艺" tvg-name="CCTV3综艺" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV3%E7%BB%BC%E8%89%BA.png?v=fba6818909" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV3综艺
 http://192.168.3.60:1905/relay/ysp-cctv3.m3u8
 #EXTINF:-1 tvg-name="CCTV-4 中文国际" group-title="央视频道",CCTV-4 中文国际
-https://iptv.catvod.com/live/cctv4.m3u8?h=d01bcdaf21c10591f4a5fc4dffb1925a&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-4 中文国际" group-title="央视频道",CCTV-4 中文国际
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-4 中文国际" group-title="央视频道",CCTV-4 中文国际
+https://iptv.catvod.com/live/cctv4.m3u8?h=d01bcdaf21c10591f4a5fc4dffb1925a&e=1798535827
 #EXTINF:-1 tvg-name="CCTV-4 中文国际" group-title="央视频道",CCTV-4 中文国际
 https://dash2.antik.sk/live/test_cctv_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="CCTV4中文国际" tvg-name="CCTV4中文国际" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV4%E4%B8%AD%E6%96%87%E5%9B%BD%E9%99%85.png?v=c4eac3d6a7" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV4中文国际
@@ -40,9 +40,9 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
 #EXTINF:-1 tvg-id="CCTV6电影" tvg-name="CCTV6电影" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV6%E7%94%B5%E5%BD%B1.png?v=ae4d67aaeb" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV6电影
 http://192.168.3.60:1905/relay/ysp-cctv6.m3u8
 #EXTINF:-1 tvg-name="CCTV-7 国防军事" group-title="央视频道",CCTV-7 国防军事
-https://iptv.catvod.com/live/cctv7.m3u8?h=c0adb54db21426bbe838d898717fa802&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-7 国防军事" group-title="央视频道",CCTV-7 国防军事
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-7 国防军事" group-title="央视频道",CCTV-7 国防军事
+https://iptv.catvod.com/live/cctv7.m3u8?h=c0adb54db21426bbe838d898717fa802&e=1798535827
 #EXTINF:-1 tvg-id="CCTV7国防军事" tvg-name="CCTV7国防军事" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV7%E5%9B%BD%E9%98%B2%E5%86%9B%E4%BA%8B.png?v=577e754a49" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV7国防军事
 http://192.168.3.60:1905/relay/ysp-cctv7.m3u8
 #EXTINF:-1 tvg-name="CCTV-8 电视剧" group-title="央视频道",CCTV-8 电视剧
@@ -50,9 +50,9 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
 #EXTINF:-1 tvg-id="CCTV8电视剧" tvg-name="CCTV8电视剧" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV8%E7%94%B5%E8%A7%86%E5%89%A7.png?v=4d109bb569" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV8电视剧
 http://192.168.3.60:1905/relay/ysp-cctv8.m3u8
 #EXTINF:-1 tvg-name="CCTV-9 纪录" group-title="央视频道",CCTV-9 纪录
-https://iptv.catvod.com/live/cctv9.m3u8?h=c2e1d79d24147cf26d2e09bb7a176171&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-9 纪录" group-title="央视频道",CCTV-9 纪录
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-9 纪录" group-title="央视频道",CCTV-9 纪录
+https://iptv.catvod.com/live/cctv9.m3u8?h=c2e1d79d24147cf26d2e09bb7a176171&e=1798535827
 #EXTINF:-1 tvg-id="CCTV9纪录" tvg-name="CCTV9纪录" tvg-logo="http://192.168.3.60:1905/logo-pack/CCTV9%E7%BA%AA%E5%BD%95.png?v=b81956f393" group-title="央视频道" x-origin="LAN" x-note="仅局域网可播",【内网】CCTV9纪录
 http://192.168.3.60:1905/relay/ysp-cctv9.m3u8
 #EXTINF:-1 tvg-name="CCTV-10 科教" group-title="央视频道",CCTV-10 科教
@@ -76,9 +76,9 @@ https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV-16 奥林匹克" group-title="央视频道",CCTV-16 奥林匹克
 https://iptv.catvod.com/bklive/live/cctv16.m3u8?exp=1798535827&sig=c1ff1705a1457443b9fcb741fd70b93cea432cf7856545f28afe4410f9017c94
 #EXTINF:-1 tvg-name="CCTV-17 农业农村" group-title="央视频道",CCTV-17 农业农村
-https://iptv.catvod.com/live/cctv17.m3u8?h=90f36521051b40741aa7dd60b160e0a2&e=1798535827
-#EXTINF:-1 tvg-name="CCTV-17 农业农村" group-title="央视频道",CCTV-17 农业农村
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-17 农业农村" group-title="央视频道",CCTV-17 农业农村
+https://iptv.catvod.com/live/cctv17.m3u8?h=90f36521051b40741aa7dd60b160e0a2&e=1798535827
 #EXTINF:-1 tvg-name="CCTV-4K 超高清" group-title="央视频道",CCTV-4K 超高清
 https://iptv.catvod.com/live/cctv4k.m3u8?h=de8304c7637bff7c61056a97590390e5&e=1798535827
 #EXTINF:-1 tvg-name="CCTV+ 2" group-title="央视频道",CCTV+ 2
@@ -241,8 +241,6 @@ http://192.168.3.60:1905/proxy/hkstv-live.m3u8
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 tvg-name="人间卫视" group-title="港澳台频道",人间卫视
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
-#EXTINF:-1 tvg-name="凤凰卫视中文台" group-title="港澳台频道",凤凰卫视中文台
-http://31.43.191.125:8080/restream/restream/34629
 #EXTINF:-1 tvg-name="凤凰卫视资讯台" group-title="港澳台频道",凤凰卫视资讯台
 http://31.43.191.125:8080/restream/restream/34641
 #EXTINF:-1 tvg-name="明珠台" group-title="港澳台频道",明珠台
@@ -283,10 +281,6 @@ https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdgg.m3u8
 https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdzj.m3u8
 #EXTINF:-1 tvg-name="广东移动" group-title="广东频道",广东移动
 https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/ydpd.m3u8
-#EXTINF:-1 tvg-name="广州南国都市" group-title="广东频道",广州南国都市
-https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8
-#EXTINF:-1 tvg-name="广州新闻" group-title="广东频道",广州新闻
-https://tencentplaybusiness.gztv.com/live/xinwen.m3u8
 #EXTINF:-1 tvg-name="广州综合" group-title="广东频道",广州综合
 https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488
 #EXTINF:-1 tvg-name="广州综合" group-title="广东频道",广州综合
@@ -320,13 +314,11 @@ https://srs.iyb983.cn/video/CYS/index.m3u8
 #EXTINF:-1 tvg-name="江苏卫视" group-title="卫视频道",江苏卫视
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8
 #EXTINF:-1 tvg-name="江西卫视" group-title="卫视频道",江西卫视
-https://iptv.catvod.com/bklive/live/jxws.m3u8?exp=1798535827&sig=0995e646bc1d3c62ab6a1092dda51b2593509abbba3a9a833f5016bf8c3c47ad
-#EXTINF:-1 tvg-name="江西卫视" group-title="卫视频道",江西卫视
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGXI-HQ/G_JIANGXI-HQ.m3u8
+#EXTINF:-1 tvg-name="江西卫视" group-title="卫视频道",江西卫视
+https://iptv.catvod.com/bklive/live/jxws.m3u8?exp=1798535827&sig=0995e646bc1d3c62ab6a1092dda51b2593509abbba3a9a833f5016bf8c3c47ad
 #EXTINF:-1 tvg-name="河北卫视" group-title="卫视频道",河北卫视
 https://event.pull.hebtv.com/live/live101.m3u8
-#EXTINF:-1 tvg-name="河北卫视" group-title="卫视频道",河北卫视
-https://iptv.catvod.com/bklive/live/hebws.m3u8?exp=1798535827&sig=f4899982b613aa1bad63921a40162dbbcc32c041187547de248fb51fc15efd0b
 #EXTINF:-1 tvg-name="河南卫视" group-title="卫视频道",河南卫视
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8
 #EXTINF:-1 tvg-name="浙江卫视" group-title="卫视频道",浙江卫视
@@ -909,8 +901,6 @@ http://192.168.3.60:1905/proxy/heilongjiang-dushi_hd.m3u8
 http://192.168.3.60:1905/iqilu-qlpd
 #EXTINF:-1 tvg-name="云霄综合" group-title="地方频道",云霄综合
 https://live.zzyxxw.com:2443/live/xwzh.m3u8
-#EXTINF:-1 tvg-name="任丘综合" group-title="地方频道",任丘综合
-https://jwcdnqx.hebyun.com.cn/live/rqtv1/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="兰州文旅" group-title="地方频道",兰州文旅
 https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
 #EXTINF:-1 tvg-name="兰州新闻综合" group-title="地方频道",兰州新闻综合
@@ -958,9 +948,9 @@ https://yztv-wshls.yzbtv.cn/live/8bb.m3u8
 #EXTINF:-1 tvg-id="扬州民生" tvg-name="扬州民生" tvg-logo="http://192.168.3.60:1905/logo-pack/%E6%89%AC%E5%B7%9E%E6%B0%91%E7%94%9F.png?v=2534703a50" group-title="地方频道",扬州民生
 https://yztv-wshls.yzbtv.cn/live/8bd.m3u8
 #EXTINF:-1 tvg-name="昌黎综合" group-title="地方频道",昌黎综合
-https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8
-#EXTINF:-1 tvg-name="昌黎综合" group-title="地方频道",昌黎综合
 https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8?zhebd
+#EXTINF:-1 tvg-name="昌黎综合" group-title="地方频道",昌黎综合
+https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-id="晋江电视台" tvg-name="晋江电视台" tvg-logo="http://192.168.3.60:1905/logo-cache/197cff0b6dbfccadfe1d.jpg?v=1798172678232&from=source" group-title="地方频道",晋江电视台
 https://live.ijjnews.com/jjtv/sd/live.m3u8
 #EXTINF:-1 tvg-name="松原新闻综合" group-title="地方频道",松原新闻综合
@@ -970,13 +960,11 @@ https://miku-live-hls-gemwkl-tv.geermurmt.cn/gemwkl-tv/xwzh.m3u8?sign=bd290c67d5
 #EXTINF:-1 tvg-id="梅州客家生活" tvg-name="梅州客家生活" tvg-logo="http://192.168.3.60:1905/logo-pack/%E6%A2%85%E5%B7%9E%E5%AE%A2%E5%AE%B6%E7%94%9F%E6%B4%BB.png?v=2ed13751fb" group-title="地方频道",梅州客家生活
 https://livepull.hellohakka.cn/live/ch_kejiashenghuo.m3u8
 #EXTINF:-1 tvg-name="梨园频道" group-title="地方频道",梨园频道
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
-#EXTINF:-1 tvg-name="梨园频道" group-title="地方频道",梨园频道
 https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
+#EXTINF:-1 tvg-name="梨园频道" group-title="地方频道",梨园频道
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
 #EXTINF:-1 tvg-id="江都频道" tvg-name="江都频道" tvg-logo="http://192.168.3.60:1905/logo-pack/%E6%B1%9F%E9%83%BD%E9%A2%91%E9%81%93.png?v=2e099e4612" group-title="地方频道",江都频道
 https://yztv-wshls.yzbtv.cn/live/8c1.m3u8
-#EXTINF:-1 tvg-id="洛阳新闻综合" tvg-name="洛阳新闻综合" group-title="地方频道",洛阳新闻综合
-https://live.lytv.com.cn/live/LYTV1.m3u8
 #EXTINF:-1 tvg-name="海宁新闻综合" group-title="地方频道",海宁新闻综合
 https://p2hs.vzan.com/slowlive/317913155078575177/live.m3u8
 #EXTINF:-1 tvg-name="清河经济综艺" group-title="地方频道",清河经济综艺
@@ -1767,8 +1755,6 @@ https://dvb.tennet.ro/mobile_tv/telestar.m3u8
 https://vstream-cdn.ch/hls/teleticino_720p/index.m3u8
 #EXTINF:-1 tvg-name="Televisión Canaria Ⓨ" group-title="其他频道",Televisión Canaria Ⓨ
 https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8
-#EXTINF:-1 tvg-name="Telewizja Jaslo (720p)" group-title="其他频道",Telewizja Jaslo (720p)
-https://cdn01.aztv.pl/live_tvjaslo/live_tvjaslo.stream/playlist.m3u8
 #EXTINF:-1 tvg-name="Telewizja Regionalna Zary Ⓢ" group-title="其他频道",Telewizja Regionalna Zary Ⓢ
 https://tvregfull.mailfull.pl/tvregfull/memfs/e64b3e05-649c-4939-9ff6-584e79285ccd_output_0.m3u8
 #EXTINF:-1 tvg-id="The First" tvg-name="The First" tvg-logo="http://192.168.3.60:1905/logo-cache/9ed921d3e9f172102707.png?v=1798172678232&from=source" group-title="其他频道",The First
