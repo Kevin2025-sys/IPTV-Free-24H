@@ -38,19 +38,26 @@ LOG_DIR.mkdir(exist_ok=True)
 
 INTERFACE_URL = os.environ.get("IPTV_INTERFACE_URL", "http://192.168.3.60:1905/interface.m3u")
 REPO_RAW = "https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main"
+SEEDS = ROOT / "seeds" / "extra.m3u"
 SOURCES = [
     ("local", str(ROOT / "playlist.m3u")),
     ("local_all", str(ROOT / "playlist_all.m3u")),
+    ("seeds", str(SEEDS)),
     ("interface", INTERFACE_URL),
 ]
+# 基线来源（参与频道名归并与失败重试）；其余为每轮候选
+BASELINE_TAGS = ("local", "local_all", "seeds", "interface")
 # 每轮追加的公开上游候选源：只补充候选，全部照常实测，失败不影响本轮
+# 第三项为该源每轮最多取多少条（0 表示不限制），用于控制实测耗时
 UPSTREAM = [
-    ("up_cn", "https://iptv-org.github.io/iptv/countries/cn.m3u"),
-    ("up_hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
-    ("up_mo", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
-    ("up_tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
-    ("up_mytvb", "https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8"),
-    ("up_freetv", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
+    ("up_cn", "https://iptv-org.github.io/iptv/countries/cn.m3u", 0),
+    ("up_hk", "https://iptv-org.github.io/iptv/countries/hk.m3u", 0),
+    ("up_mo", "https://iptv-org.github.io/iptv/countries/mo.m3u", 0),
+    ("up_tw", "https://iptv-org.github.io/iptv/countries/tw.m3u", 0),
+    ("up_mytvb", "https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8", 0),
+    ("up_freetv", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8", 0),
+    ("up_vbskycn", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u", 0),
+    ("up_suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", 400),
 ]
 # 上游用英文频道名时映射到本列表的中文频道名，保证同一频道不会重复出现
 UPSTREAM_ALIAS = {
@@ -78,6 +85,8 @@ INTERFACE_HOST = (urllib.parse.urlparse(INTERFACE_URL).hostname or "").lower()
 
 # 只保留本轮实测通过线路；拒绝回环/本机地址；内网订阅源地址按配置保留并标注
 BAD_HOSTS = {"epg.pw", "jdshipin", "freetv.fun", "163189.xyz", "files4.ott.pm"}
+# 163189.xyz 多数路径是占位画面，但 rthk31/32 经抽帧核验为真实港台频道，单独放行
+BAD_URL_ALLOW = ("cdn5.163189.xyz/live/rthk31/", "cdn5.163189.xyz/live/rthk32/")
 BAD_URL_PARTS = ("backup.m3u8", "announcement.mp4", "/assets/")
 VIDEO_CODECS = {"h264", "hevc", "mpeg2video", "mpeg4", "vp8", "vp9", "av1", "h263", "wmv1", "wmv2", "wmv3"}
 
@@ -174,6 +183,8 @@ def is_allowed_lan(url):
 
 def is_bad_url(url):
     low = url.lower()
+    if any(p in low for p in BAD_URL_ALLOW):
+        return any(p in low for p in BAD_URL_PARTS)
     host = (urllib.parse.urlparse(url).hostname or "").lower()
     if host in BAD_HOSTS:
         return True
@@ -603,10 +614,10 @@ def main():
     candidates = []
     fetch_stats = {}
     lan_reachable = False
-    for tag, url in SOURCES + UPSTREAM:
+    for tag, url, cap in [(t, u, 0) for t, u in SOURCES] + UPSTREAM:
         try:
             if str(url).startswith("http"):
-                _, _, data, _ = http_get(url, timeout=20, max_bytes=8 * 1024 * 1024,
+                _, _, data, _ = http_get(url, timeout=30, max_bytes=8 * 1024 * 1024,
                                          prefer_proxy=("githubusercontent.com" in url))
                 text = data.decode("utf-8-sig", "replace")
             else:
@@ -620,6 +631,8 @@ def main():
                 for it in parsed:
                     it["name"] = (re.sub(r"\s*[\(（]\d{3,4}[pPiI][\)）]\s*$", "", it["name"]).strip()
                                   or it["name"])
+            if cap:
+                parsed = parsed[:cap]
             candidates.extend(parsed)
             fetch_stats[tag] = len(parsed)
             if tag == "interface":
@@ -641,14 +654,14 @@ def main():
     # 上游频道名写法与基线不一致（如 CCTV-1 / CCTV-1 综合）：按唯一前缀归并，避免重复频道
     base_names = {}
     for it in candidates:
-        if it["source"] in ("local", "local_all", "interface"):
+        if it["source"] in BASELINE_TAGS:
             base_names.setdefault(canon_name(it["name"]), it["name"])
     upstream_total = 0
     upstream_merged = 0
     upstream_dropped = 0
     kept = []
     for it in candidates:
-        if it["source"] in ("local", "local_all", "interface"):
+        if it["source"] in BASELINE_TAGS:
             kept.append(it)
             continue
         upstream_total += 1
@@ -681,13 +694,20 @@ def main():
         upstream_total, upstream_merged, upstream_dropped, upstream_total - upstream_merged - upstream_dropped))
 
     by_url = {}
+    skipped_non_ascii = 0
     for it in candidates:
         if is_bad_url(it["url"]):
+            continue
+        # urllib 无法处理含非 ASCII 字符的地址，直接跳过，避免整轮反复抛 UnicodeEncodeError
+        if not str(it["url"]).isascii():
+            skipped_non_ascii += 1
             continue
         if it["url"] not in by_url:
             it["group"] = map_group(it["group"], it["name"])
             it.setdefault("canon", canon_name(it["name"]))
             by_url[it["url"]] = it
+    if skipped_non_ascii:
+        log("跳过非 ASCII 地址 %d 条" % skipped_non_ascii)
     lan_skipped = 0
     to_probe = []
     for it in by_url.values():
@@ -716,7 +736,7 @@ def main():
                 it = pending.popleft()
             p = probe_url(it["url"])
             # 基线线路失败后再给一次机会；上游候选只测一次，避免无效链接拖慢整轮
-            if (not p.get("ok") and it["source"] in ("local", "local_all", "interface")
+            if (not p.get("ok") and it["source"] in BASELINE_TAGS
                     and p.get("reason", "").split(":")[0] in (
                         "TimeoutError", "HTTPError", "URLError", "segment_decode_failed")):
                 time.sleep(0.25)
@@ -833,7 +853,7 @@ def main():
         "updated_at": now.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "updated_at_cn": updated_cn,
         "run_mode": "local-daily-schedule",
-        "sources": SOURCES + UPSTREAM,
+        "sources": SOURCES + [(t, u) for t, u, _ in UPSTREAM],
         "fetched": fetch_stats,
         "probed": len(to_probe),
         "channels": len(selected),
