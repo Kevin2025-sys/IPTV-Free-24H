@@ -27,7 +27,7 @@ description: "本机每日更新并推送 IPTV-24h 播放列表：源检测、�
 | GDTV 公网解析中继地址 | `https://37rgxrlbwv370sk6f1s.traesite.cn`（`/health`、`/gdtv/channels.json`、`/gdtv/<code>.m3u8`） |
 | 计划任务启动脚本 | `IPTV-24h\run_update.bat` |
 | 计划任务注册脚本 | `IPTV-24h\install_daily_task.ps1` |
-| 本机计划任务 | `IPTV-24h-LocalUpdate`（每天 08:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
+| 本机计划任务 | `IPTV-24h-LocalUpdate`（每天凌晨 03:00，错过后开机补跑）；原本地 GDTV 任务 `IPTV-GDTV-Resolver` 已删除 | 
 | 运行日志 | `IPTV-24h\logs\update.log` |
 | 本地订阅文件（脚本自动同步） | 根目录 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`、`STATUS.md`、`report.json` |
 | 历史交付文档（非脚本更新） | 根目录 `IPTV直播源检测明细.xlsx`、`IPTV源整理报告.html` |
@@ -81,8 +81,8 @@ Start-ScheduledTask -TaskName "IPTV-24h-LocalUpdate"
 
 ```powershell
 cd "<workspace>\IPTV-24h"
-powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1          # 默认每天 08:00
-powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "09:30"
+powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1          # 默认每天凌晨 03:00
+powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1 -At "02:30"
 ```
 
 注意：`.ps1` 若含中文必须保存为 **UTF-8 with BOM**，否则 Windows PowerShell 5.1 会报解析错误。

@@ -1,5 +1,5 @@
 param(
-    [string]$At = "20:00",
+    [string]$At = "03:00",
     [string]$TaskName = "IPTV-24h-LocalUpdate"
 )
 

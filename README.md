@@ -28,7 +28,7 @@
 |---|---|
 | `local_update.py` | 更新主程序：拉取上游公开列表 + 内置已核验源 → 逐条实测（ffprobe + 首帧抽帧去占位）→ 生成两个 M3U、STATUS.md、report.json → 复制到本地订阅目录 → `git commit` 并推送到本仓库 |
 | `run_update.bat` | 供 Windows 计划任务调用的启动脚本，日志写入 `logs\update.log` |
-| `install_daily_task.ps1` | 一键注册每天定时任务（任务名 `IPTV-24h-LocalUpdate`，默认每天 08:00，开机后自动补跑） |
+| `install_daily_task.ps1` | 一键注册每天定时任务（任务名 `IPTV-24h-LocalUpdate`，默认每天凌晨 03:00，开机后自动补跑） |
 
 ### 首次配置（在本机 PowerShell 中执行一次）
 
@@ -36,7 +36,7 @@
 powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 ```
 
-- 默认每天 **08:00** 自动运行；如需其他时间：`.\install_daily_task.ps1 -At "09:30"`。
+- 默认每天 **凌晨 03:00** 自动运行；如需其他时间：`.\install_daily_task.ps1 -At "02:30"`。
 - 手动立即运行：`.\run_update.bat`（或 `schtasks /Run /TN "IPTV-24h-LocalUpdate"`）。
 - GDTV 解析已改为公网中继服务，无需本机常驻进程或登录自启任务；状态检查：`https://37rgxrlbwv370sk6f1s.traesite.cn/health`。
 - 运行日志：`IPTV-24h\logs\update.log`；本地订阅文件同步输出到上级目录的 `IPTV可用播放列表_精选.m3u`、`IPTV可用播放列表_全部线路.m3u`。
