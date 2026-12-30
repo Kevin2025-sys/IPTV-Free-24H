@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-30 08:15 UTC",
- "updated_at_cn": "2026-12-30 16:15 北京时间",
+ "updated_at": "2026-12-30 09:38 UTC",
+ "updated_at_cn": "2026-12-30 17:38 北京时间",
  "run_mode": "local-daily-schedule",
  "sources": [
   [
@@ -53,42 +53,41 @@
   ]
  ],
  "fetched": {
-  "local": 885,
-  "local_all": 973,
+  "local": 886,
+  "local_all": 975,
   "seeds": 39,
   "interface": 0,
   "up_cn": 165,
   "up_hk": 25,
   "up_mo": 6,
   "up_tw": 36,
-  "up_mytvb": 71,
-  "up_freetv": 37,
+  "up_mytvb": 0,
+  "up_freetv": 0,
   "up_vbskycn": 305,
   "up_suxuang": 400
  },
- "probed": 1332,
- "channels": 886,
- "lines": 975,
- "public_channels": 472,
+ "probed": 1271,
+ "channels": 883,
+ "lines": 973,
+ "public_channels": 469,
  "lan_channels": 414,
  "groups": {
   "央视频道": 85,
-  "港澳台频道": 20,
+  "港澳台频道": 19,
   "广东频道": 16,
-  "卫视频道": 21,
-  "地方频道": 303,
+  "卫视频道": 23,
+  "地方频道": 302,
   "影视剧场": 6,
-  "英文台": 21,
+  "英文台": 19,
   "体育频道": 17,
   "少儿动画": 14,
   "纪实景观": 66,
-  "其他频道": 317
+  "其他频道": 316
  },
  "fail_reasons": {
-  "URLError": 818,
+  "URLError": 760,
   "not_decodable_video": 19,
   "segment_decode_failed": 4,
-  "VOD": 1,
   "http_200": 1
  },
  "lan_skipped": 486,
@@ -382,7 +381,7 @@
    "name": "广州综合",
    "ok": true,
    "unverified": false,
-   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487"
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
   },
   {
    "group": "广东频道",
@@ -1277,15 +1276,6 @@
   },
   {
    "group": "港澳台频道",
-   "name": "人间卫视",
-   "ok": true,
-   "lines": 3,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8"
-  },
-  {
-   "group": "港澳台频道",
    "name": "明珠台",
    "ok": true,
    "lines": 1,
@@ -1297,7 +1287,7 @@
    "group": "港澳台频道",
    "name": "港台电视31",
    "ok": true,
-   "lines": 1,
+   "lines": 2,
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://cdn5.163189.xyz/live/rthk31/stream.m3u8"
@@ -1471,7 +1461,7 @@
    "lines": 4,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487"
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
   },
   {
    "group": "广东频道",
@@ -1508,6 +1498,15 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8"
+  },
+  {
+   "group": "卫视频道",
+   "name": "人间卫视",
+   "ok": true,
+   "lines": 3,
+   "resolution": "1280x720",
+   "origin": "公网",
+   "url": "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u"
   },
   {
    "group": "卫视频道",
@@ -1561,7 +1560,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://srs.iyb983.cn/video/CYS/index.m3u8"
+   "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
   },
   {
    "group": "卫视频道",
@@ -1616,6 +1615,15 @@
    "resolution": "1280x720",
    "origin": "公网",
    "url": "https://live.gstv.com.cn/live/oxfhvoy.m3u8"
+  },
+  {
+   "group": "卫视频道",
+   "name": "苏州4K",
+   "ok": true,
+   "lines": 3,
+   "resolution": "3840x2160",
+   "origin": "公网",
+   "url": "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8"
   },
   {
    "group": "卫视频道",
@@ -3937,7 +3945,7 @@
    "lines": 2,
    "resolution": "1024x768",
    "origin": "公网",
-   "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0"
+   "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0"
   },
   {
    "group": "地方频道",
@@ -4081,7 +4089,7 @@
    "lines": 2,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8"
+   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8?zhebd"
   },
   {
    "group": "地方频道",
@@ -4091,6 +4099,15 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://live.ijjnews.com/jjtv/sd/live.m3u8"
+  },
+  {
+   "group": "地方频道",
+   "name": "普陀电视台",
+   "ok": true,
+   "lines": 1,
+   "resolution": "1280x720",
+   "origin": "公网",
+   "url": "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
   },
   {
    "group": "地方频道",
@@ -4135,16 +4152,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481"
-  },
-  {
-   "group": "地方频道",
-   "name": "武进新闻",
-   "ok": true,
-   "lines": 1,
-   "resolution": "720x576",
-   "origin": "公网",
-   "url": "https://live.wjyanghu.com/live/CH1.m3u8"
+   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549"
   },
   {
    "group": "地方频道",
@@ -4244,15 +4252,6 @@
    "resolution": "640x360",
    "origin": "公网",
    "url": "http://8.138.7.223/tv/fjtv1.php?id=fjzh"
-  },
-  {
-   "group": "地方频道",
-   "name": "苏州4K",
-   "ok": true,
-   "lines": 3,
-   "resolution": "3840x2160",
-   "origin": "公网",
-   "url": "https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8"
   },
   {
    "group": "地方频道",
@@ -4378,7 +4377,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://play.yunxya.com/channellive/xinwen.m3u8"
+   "url": "https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8"
   },
   {
    "group": "地方频道",
@@ -4508,15 +4507,6 @@
   },
   {
    "group": "英文台",
-   "name": "Global News",
-   "ok": true,
-   "lines": 2,
-   "resolution": "848x480",
-   "origin": "公网",
-   "url": "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8"
-  },
-  {
-   "group": "英文台",
    "name": "ICI Montreal",
    "ok": true,
    "lines": 1,
@@ -4613,15 +4603,6 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8"
-  },
-  {
-   "group": "英文台",
-   "name": "Telekanal RAI",
-   "ok": true,
-   "lines": 1,
-   "resolution": "720x480",
-   "origin": "公网",
-   "url": "https://stream.rai.ua/rai/stream.m3u8"
   },
   {
    "group": "英文台",
@@ -5258,7 +5239,7 @@
    "name": "兵团五师双河影",
    "ok": true,
    "lines": 1,
-   "resolution": "720x576",
+   "resolution": "1280x720",
    "origin": "公网",
    "url": "https://liveout.btzx.com.cn/62ds9e/6o77s4.m3u8?zxinjd"
   },
@@ -5804,6 +5785,15 @@
   },
   {
    "group": "其他频道",
+   "name": "Beijing Satellite TV HD",
+   "ok": true,
+   "lines": 1,
+   "resolution": "3840x2160",
+   "origin": "公网",
+   "url": "http://114.239.70.69:5180/TVOD/play/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864KHDR"
+  },
+  {
+   "group": "其他频道",
    "name": "Bella e Monella TV",
    "ok": true,
    "lines": 1,
@@ -5984,6 +5974,15 @@
   },
   {
    "group": "其他频道",
+   "name": "Dragon TV International",
+   "ok": true,
+   "lines": 1,
+   "resolution": "1920x1080",
+   "origin": "公网",
+   "url": "https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8"
+  },
+  {
+   "group": "其他频道",
    "name": "Enjoy Television",
    "ok": true,
    "lines": 1,
@@ -6074,6 +6073,15 @@
   },
   {
    "group": "其他频道",
+   "name": "Global News",
+   "ok": true,
+   "lines": 2,
+   "resolution": "848x480",
+   "origin": "公网",
+   "url": "https://live.corusdigitaldev.com/groupb/live/3062d0e3-ed4c-4f47-8482-95648250f4b8/live.isml/.m3u8"
+  },
+  {
+   "group": "其他频道",
    "name": "Globo Tv",
    "ok": true,
    "lines": 1,
@@ -6143,15 +6151,6 @@
    "resolution": "1280x720",
    "origin": "公网",
    "url": "https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8"
-  },
-  {
-   "group": "其他频道",
-   "name": "Hunan Politics & Law Channel",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_348.m3u8?auth_key=1827562234-0-0-3a3362dd1bca568e5559d54214246b2d&extra_key=L5knV2eac1t9qWpBm7xrAnivXAkS6PPtFET3cVPD1uJ9CNJVagjyqkbvFCi261BeJL1hcFhLqBQSMyYb6-cXhEUTjcnI21o0QsWJpQeCib2FBvBy8ArTooN5Pn5uwsYRXNN8MmQtxmjGfTQI24x69QMi3zE3YhoxAOaz5nWy8GA"
   },
   {
    "group": "其他频道",
@@ -6695,6 +6694,15 @@
   },
   {
    "group": "其他频道",
+   "name": "Pet Club TV",
+   "ok": true,
+   "lines": 1,
+   "resolution": "640x360",
+   "origin": "公网",
+   "url": "https://petclub-samsungaus.amagi.tv/playlist.m3u8"
+  },
+  {
+   "group": "其他频道",
    "name": "Praha TV",
    "ok": true,
    "lines": 1,
@@ -6758,15 +6766,6 @@
   },
   {
    "group": "其他频道",
-   "name": "RT Balkan （塞尔维亚语）",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1920x1080",
-   "origin": "公网",
-   "url": "https://rt-srb.rttv.com/dvr/rtbalkan/playlist_4500Kb.m3u8"
-  },
-  {
-   "group": "其他频道",
    "name": "RT DE（德语）",
    "ok": true,
    "lines": 1,
@@ -6818,15 +6817,6 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://rt-glb.rttv.com/dvr/rtnews/playlist_4500Kb.m3u8"
-  },
-  {
-   "group": "其他频道",
-   "name": "RTHK TV 31 (1080p) [Geo-blocked]",
-   "ok": true,
-   "lines": 1,
-   "resolution": "640x360",
-   "origin": "公网",
-   "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8"
   },
   {
    "group": "其他频道",
@@ -7037,15 +7027,6 @@
   },
   {
    "group": "其他频道",
-   "name": "Rete 55",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1024x576",
-   "origin": "公网",
-   "url": "https://live1.giocabet.tv/stream/6/index.m3u8"
-  },
-  {
-   "group": "其他频道",
    "name": "Rete 7 Tv",
    "ok": true,
    "lines": 1,
@@ -7079,15 +7060,6 @@
    "resolution": "400x224",
    "origin": "公网",
    "url": "https://5926fc9c7c5b2.streamlock.net/9332/9332/playlist.m3u8"
-  },
-  {
-   "group": "其他频道",
-   "name": "Rtp Tv",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8"
   },
   {
    "group": "其他频道",
@@ -7339,7 +7311,7 @@
    "lines": 2,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8"
+   "url": "https://chibrics.mediacdn.ru/cdn/brics/chinese/tracks-v1a1/mono.m3u8"
   },
   {
    "group": "其他频道",
@@ -8413,5 +8385,5 @@
    "url": ""
   }
  ],
- "elapsed_sec": 340.5
+ "elapsed_sec": 371.7
 }

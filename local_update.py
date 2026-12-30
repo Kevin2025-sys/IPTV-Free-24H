@@ -409,7 +409,8 @@ def parse_m3u(text, source_tag):
 
 def canon_name(s):
     s = re.sub(r"【(内网|LAN|公网)】", "", s or "")
-    m = re.search(r"(?:RTHK|RHK)\s*3[1-5]", s, re.I) or re.search(r"港台(?:电视|電視)\s*3[1-5]", s)
+    m = (re.search(r"(?:RTHK|RHK)\s*(?:TV\s*)?3[1-5]", s, re.I)
+         or re.search(r"港台(?:电视|電視)\s*3[1-5]", s))
     if m:
         return "港台电视" + re.search(r"3[1-5]", m.group(0)).group(0)
     s = re.sub(r"[\s\u3000·\-_—]+", "", s)
@@ -601,6 +602,52 @@ def git_push(updated_cn):
     return False
 
 
+README_STATS_RE = re.compile(r"<!-- STATS -->.*?<!-- /STATS -->", re.S)
+CHANGELOG_MARK = "<!-- ENTRIES -->"
+
+
+def _brief(names, limit=20):
+    if not names:
+        return "无"
+    shown = "、".join(names[:limit])
+    return shown + ("等 %d 个" % len(names) if len(names) > limit else "")
+
+
+def update_docs(updated_cn, channels, lines, pub, lan, req_ok, req_unver, missing, added, removed):
+    """把本轮结果写进 README 统计块与 CHANGELOG，便于在 GitHub 上直接查看更新日志。"""
+    stats = "最近自动更新：%s ｜ 频道 %d 个 ｜ 线路 %d 条（公网 %d / 内网 %d） ｜ 必需频道 %d/%d" % (
+        updated_cn, channels, lines, pub, lan, req_ok, len(REQUIRED))
+    try:
+        p = ROOT / "README.md"
+        text = p.read_text(encoding="utf-8")
+        new = README_STATS_RE.sub("<!-- STATS -->%s<!-- /STATS -->" % stats, text)
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+    except OSError as e:
+        log("更新 README 统计失败: %s" % e)
+
+    entry = ["## %s" % updated_cn, "",
+             "- 规模：频道 %d ｜ 线路 %d（公网 %d / 内网 %d）" % (channels, lines, pub, lan),
+             "- 必需频道：%d/%d 正常（内网未测 %d）%s" % (
+                 req_ok, len(REQUIRED), req_unver,
+                 ("；缺失：" + "、".join(missing)) if missing else ""),
+             "- 新增频道（%d）：%s" % (len(added), _brief(added)),
+             "- 消失频道（%d）：%s" % (len(removed), _brief(removed)),
+             ""]
+    try:
+        p = ROOT / "CHANGELOG.md"
+        head = ("# 更新日志\n\n"
+                "每次自动更新后由 `local_update.py` 自动追加（最新在最上方），"
+                "GitHub Release 说明从本文件摘取。\n\n" + CHANGELOG_MARK + "\n")
+        cur = p.read_text(encoding="utf-8") if p.exists() else head
+        if CHANGELOG_MARK not in cur:
+            cur = head + "\n" + cur
+        cur = cur.replace(CHANGELOG_MARK, CHANGELOG_MARK + "\n" + "\n".join(entry), 1)
+        p.write_text(cur, encoding="utf-8")
+    except OSError as e:
+        log("写入 CHANGELOG 失败: %s" % e)
+
+
 def main():
     t_start = time.time()
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
@@ -627,10 +674,11 @@ def main():
             if tag == "up_freetv":
                 parsed = [it for it in parsed if UPSTREAM_TARGET.search(it["name"] + " " + it["group"])]
             if tag.startswith("up_"):
-                # 上游频道名常带分辨率后缀，去掉以保持与本列表命名一致
+                # 上游频道名常带分辨率后缀与 [Geo-blocked] 等标注，去掉以保持与本列表命名一致
                 for it in parsed:
-                    it["name"] = (re.sub(r"\s*[\(（]\d{3,4}[pPiI][\)）]\s*$", "", it["name"]).strip()
-                                  or it["name"])
+                    name = re.sub(r"\s*\[[^\]]*\]", "", it["name"])
+                    name = re.sub(r"\s*[\(（]\d{3,4}[pPiI][\)）]\s*$", "", name).strip()
+                    it["name"] = name or it["name"]
             if cap:
                 parsed = parsed[:cap]
             candidates.extend(parsed)
@@ -797,6 +845,11 @@ def main():
     all_lines = sorted(ok_items, key=lambda it: sort_key(it) + (line_rank(it),))
     line_count = collections.Counter(it["canon"] for it in all_lines)
 
+    prev_names = {it["canon"]: it["name"] for it in candidates if it["source"] == "local"}
+    new_names = {it["canon"]: it["name"] for it in selected}
+    added_names = [new_names[k] for k in sorted(new_names) if k not in prev_names]
+    removed_names = [prev_names[k] for k in sorted(prev_names) if k not in new_names]
+
     write_m3u(ROOT / "playlist.m3u", selected)
     write_m3u(ROOT / "playlist_all.m3u", all_lines)
 
@@ -926,6 +979,10 @@ def main():
         len(selected), len(all_lines), pub_count, lan_count, lan_skipped,
         len(REQUIRED) - len(missing) - req_unverified, len(REQUIRED), req_unverified,
         report["elapsed_sec"]))
+
+    update_docs(updated_cn, len(selected), len(all_lines), pub_count, lan_count,
+                len(REQUIRED) - len(missing) - req_unverified, req_unverified, missing,
+                added_names, removed_names)
 
     # 同步交付文件到上级目录（本地播放器订阅用），失败不影响主流程
     for src, dst in (
