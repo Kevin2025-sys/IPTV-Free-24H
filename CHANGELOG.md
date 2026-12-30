@@ -3,6 +3,13 @@
 每次自动更新后由 `local_update.py` 自动追加（最新在最上方），GitHub Release 说明从本文件摘取。
 
 <!-- ENTRIES -->
+## 2026-12-31 03:00 北京时间
+
+- 规模：频道 885 ｜ 线路 973（公网 470 / 内网 415）
+- 必需频道：33/41 正常（内网未测 3）；缺失：CCTV-16 奥林匹克、凤凰卫视中文台、凤凰卫视资讯台、无线新闻台、广东经济科教
+- 新增频道（5）：Anhui TV、BRTV Kaku Childrens Channel、RT Balkan （塞尔维亚语）、武进新闻、邢台生活
+- 消失频道（3）：Beijing Satellite TV HD、Noursat English、德化电视台
+
 ## 2026-12-30 深搜扩充（港台电视31/32 恢复 + 39 条线路补入）
 
 - **深搜范围**：GitHub 9 个中文 IPTV 仓库（vbskycn/iptv、suxuang/myIPTV、Guovin/iptv-api、Meroser/IPTV、zilong7728/Collect-IPTV、EvilCult/iptv-m3u-maker、akiralereal/iptv、ngo5/IPTV、fanmingming/live），两轮共实测约 2800 条候选。

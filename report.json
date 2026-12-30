@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-30 09:38 UTC",
- "updated_at_cn": "2026-12-30 17:38 北京时间",
+ "updated_at": "2026-12-30 19:00 UTC",
+ "updated_at_cn": "2026-12-31 03:00 北京时间",
  "run_mode": "local-daily-schedule",
  "sources": [
   [
@@ -53,41 +53,42 @@
   ]
  ],
  "fetched": {
-  "local": 886,
-  "local_all": 975,
+  "local": 883,
+  "local_all": 973,
   "seeds": 39,
   "interface": 0,
-  "up_cn": 165,
-  "up_hk": 25,
+  "up_cn": 167,
+  "up_hk": 26,
   "up_mo": 6,
   "up_tw": 36,
-  "up_mytvb": 0,
-  "up_freetv": 0,
-  "up_vbskycn": 305,
+  "up_mytvb": 71,
+  "up_freetv": 37,
+  "up_vbskycn": 301,
   "up_suxuang": 400
  },
- "probed": 1271,
- "channels": 883,
+ "probed": 1331,
+ "channels": 885,
  "lines": 973,
- "public_channels": 469,
- "lan_channels": 414,
+ "public_channels": 470,
+ "lan_channels": 415,
  "groups": {
   "央视频道": 85,
-  "港澳台频道": 19,
+  "港澳台频道": 20,
   "广东频道": 16,
-  "卫视频道": 23,
-  "地方频道": 302,
+  "卫视频道": 21,
+  "地方频道": 304,
   "影视剧场": 6,
-  "英文台": 19,
+  "英文台": 18,
   "体育频道": 17,
   "少儿动画": 14,
   "纪实景观": 66,
-  "其他频道": 316
+  "其他频道": 318
  },
  "fail_reasons": {
-  "URLError": 760,
-  "not_decodable_video": 19,
-  "segment_decode_failed": 4,
+  "URLError": 822,
+  "not_decodable_video": 18,
+  "segment_decode_failed": 2,
+  "VOD": 1,
   "http_200": 1
  },
  "lan_skipped": 486,
@@ -381,7 +382,7 @@
    "name": "广州综合",
    "ok": true,
    "unverified": false,
-   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
+   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488"
   },
   {
    "group": "广东频道",
@@ -1276,6 +1277,15 @@
   },
   {
    "group": "港澳台频道",
+   "name": "人间卫视",
+   "ok": true,
+   "lines": 3,
+   "resolution": "1280x720",
+   "origin": "公网",
+   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8"
+  },
+  {
+   "group": "港澳台频道",
    "name": "明珠台",
    "ok": true,
    "lines": 1,
@@ -1287,7 +1297,7 @@
    "group": "港澳台频道",
    "name": "港台电视31",
    "ok": true,
-   "lines": 2,
+   "lines": 1,
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://cdn5.163189.xyz/live/rthk31/stream.m3u8"
@@ -1461,7 +1471,7 @@
    "lines": 4,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
+   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488"
   },
   {
    "group": "广东频道",
@@ -1498,15 +1508,6 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8"
-  },
-  {
-   "group": "卫视频道",
-   "name": "人间卫视",
-   "ok": true,
-   "lines": 3,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u"
   },
   {
    "group": "卫视频道",
@@ -1560,7 +1561,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
+   "url": "https://srs.iyb983.cn/video/CYS/index.m3u8"
   },
   {
    "group": "卫视频道",
@@ -1618,15 +1619,6 @@
   },
   {
    "group": "卫视频道",
-   "name": "苏州4K",
-   "ok": true,
-   "lines": 3,
-   "resolution": "3840x2160",
-   "origin": "公网",
-   "url": "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8"
-  },
-  {
-   "group": "卫视频道",
    "name": "西藏卫视（中文）",
    "ok": true,
    "lines": 1,
@@ -1675,7 +1667,7 @@
    "name": "黑龙江卫视",
    "ok": true,
    "lines": 2,
-   "resolution": "1920x1080",
+   "resolution": "1280x720",
    "origin": "公网",
    "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8"
   },
@@ -3256,6 +3248,15 @@
   },
   {
    "group": "地方频道",
+   "name": "【内网】福建综合",
+   "ok": true,
+   "lines": 1,
+   "resolution": "内网未测",
+   "origin": "内网",
+   "url": "http://192.168.3.60:1905/relay/fjtv-province-665248990102917120.m3u8"
+  },
+  {
+   "group": "地方频道",
    "name": "【内网】第一财经",
    "ok": true,
    "lines": 1,
@@ -3945,7 +3946,7 @@
    "lines": 2,
    "resolution": "1024x768",
    "origin": "公网",
-   "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0"
+   "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0"
   },
   {
    "group": "地方频道",
@@ -4048,15 +4049,6 @@
   },
   {
    "group": "地方频道",
-   "name": "德化电视台",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1920x1080",
-   "origin": "公网",
-   "url": "https://play.cmptp.fjgdwl.com/live/63a563ec75764af588f3215b0afa2588.m3u8"
-  },
-  {
-   "group": "地方频道",
    "name": "怀仁综合",
    "ok": true,
    "lines": 1,
@@ -4089,7 +4081,7 @@
    "lines": 2,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8?zhebd"
+   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8"
   },
   {
    "group": "地方频道",
@@ -4152,7 +4144,16 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549"
+   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481"
+  },
+  {
+   "group": "地方频道",
+   "name": "武进新闻",
+   "ok": true,
+   "lines": 1,
+   "resolution": "720x576",
+   "origin": "公网",
+   "url": "https://live.wjyanghu.com/live/CH1.m3u8"
   },
   {
    "group": "地方频道",
@@ -4246,12 +4247,12 @@
   },
   {
    "group": "地方频道",
-   "name": "福建综合",
+   "name": "苏州4K",
    "ok": true,
-   "lines": 2,
-   "resolution": "640x360",
+   "lines": 3,
+   "resolution": "3840x2160",
    "origin": "公网",
-   "url": "http://8.138.7.223/tv/fjtv1.php?id=fjzh"
+   "url": "https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8"
   },
   {
    "group": "地方频道",
@@ -4327,6 +4328,15 @@
   },
   {
    "group": "地方频道",
+   "name": "邢台生活",
+   "ok": true,
+   "lines": 1,
+   "resolution": "1280x720",
+   "origin": "公网",
+   "url": "https://jwcdnqx.hebyun.com.cn/live/xtcsshpd/1500k/tzwj_video.m3u8"
+  },
+  {
+   "group": "地方频道",
    "name": "邢台综合",
    "ok": true,
    "lines": 1,
@@ -4377,7 +4387,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8"
+   "url": "https://play.yunxya.com/channellive/xinwen.m3u8"
   },
   {
    "group": "地方频道",
@@ -4531,15 +4541,6 @@
    "resolution": "1280x720",
    "origin": "公网",
    "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/ntn-abr/playlist.m3u8"
-  },
-  {
-   "group": "英文台",
-   "name": "Noursat English",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1024x576",
-   "origin": "公网",
-   "url": "https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8"
   },
   {
    "group": "英文台",
@@ -5212,7 +5213,7 @@
    "name": "三汊河",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://nklive2.nbs.cn/hls/e01482be-9a78-4c14-a76a-250f733fd993/index.m3u8"
   },
@@ -5239,7 +5240,7 @@
    "name": "兵团五师双河影",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://liveout.btzx.com.cn/62ds9e/6o77s4.m3u8?zxinjd"
   },
@@ -5257,7 +5258,7 @@
    "name": "南京南站",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://nklive2.nbs.cn/hls/ed208474-9d66-48d1-adfe-55f0d783915c/index.m3u8"
   },
@@ -5347,7 +5348,7 @@
    "name": "石臼湖",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://nklive1.nbs.cn/hls/2a317dc5-f482-48ce-8bad-20a0b33926a3/index.m3u8"
   },
@@ -5356,7 +5357,7 @@
    "name": "石象路",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://yunlive.nbs.cn/live/mzb_sxl_1/playlist.m3u8"
   },
@@ -5473,7 +5474,7 @@
    "name": "音乐台",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://nklive1.nbs.cn/hls/3c38d3ba-ee74-4b93-933c-da8e1e5418fa/index.m3u8"
   },
@@ -5491,7 +5492,7 @@
    "name": "鼓楼广场",
    "ok": true,
    "lines": 1,
-   "resolution": "1280x720",
+   "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://nklive2.nbs.cn/hls/82df63bc-e231-4b84-a277-30f603dd44ca/index.m3u8"
   },
@@ -5659,6 +5660,15 @@
   },
   {
    "group": "其他频道",
+   "name": "Anhui TV",
+   "ok": true,
+   "lines": 1,
+   "resolution": "1920x1080",
+   "origin": "公网",
+   "url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8"
+  },
+  {
+   "group": "其他频道",
    "name": "Antena 3 CNN",
    "ok": true,
    "lines": 1,
@@ -5749,6 +5759,15 @@
   },
   {
    "group": "其他频道",
+   "name": "BRTV Kaku Childrens Channel",
+   "ok": true,
+   "lines": 1,
+   "resolution": "720x576",
+   "origin": "公网",
+   "url": "http://221.120.140.115:8000/play/a01f"
+  },
+  {
+   "group": "其他频道",
    "name": "BTB HD (720p)",
    "ok": true,
    "lines": 1,
@@ -5782,15 +5801,6 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://stream.paroledivita.org/bejoy.m3u8"
-  },
-  {
-   "group": "其他频道",
-   "name": "Beijing Satellite TV HD",
-   "ok": true,
-   "lines": 1,
-   "resolution": "3840x2160",
-   "origin": "公网",
-   "url": "http://114.239.70.69:5180/TVOD/play/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864KHDR"
   },
   {
    "group": "其他频道",
@@ -6763,6 +6773,15 @@
    "resolution": "1920x1080",
    "origin": "公网",
    "url": "https://rt-arb.rttv.com/dvr/rtarab/playlist_4500Kb.m3u8"
+  },
+  {
+   "group": "其他频道",
+   "name": "RT Balkan （塞尔维亚语）",
+   "ok": true,
+   "lines": 1,
+   "resolution": "1920x1080",
+   "origin": "公网",
+   "url": "https://rt-srb.rttv.com/dvr/rtbalkan/playlist_4500Kb.m3u8"
   },
   {
    "group": "其他频道",
@@ -8385,5 +8404,5 @@
    "url": ""
   }
  ],
- "elapsed_sec": 371.7
+ "elapsed_sec": 273.9
 }
