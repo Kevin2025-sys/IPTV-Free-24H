@@ -789,6 +789,18 @@ def main():
         len(REQUIRED) - len(missing) - req_unverified, len(REQUIRED), req_unverified,
         report["elapsed_sec"]))
 
+    # 同步交付文件到上级目录（本地播放器订阅用），失败不影响主流程
+    for src, dst in (
+        ("playlist.m3u", "IPTV可用播放列表_精选.m3u"),
+        ("playlist_all.m3u", "IPTV可用播放列表_全部线路.m3u"),
+        ("STATUS.md", "STATUS.md"),
+        ("report.json", "report.json"),
+    ):
+        try:
+            shutil.copyfile(ROOT / src, ROOT.parent / dst)
+        except OSError as e:
+            log("同步交付文件 %s 失败: %s" % (dst, e))
+
     if os.environ.get("IPTV_NO_PUSH") != "1":
         git_push(updated_cn)
     return 0
