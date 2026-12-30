@@ -15,6 +15,8 @@
 
 播放器：VLC / PotPlayer 打开网络串流；IPTV Pro、TiviMate、Kodi（PVR IPTV Simple Client）等导入 M3U 或订阅链接。
 
+更新日志（每次自动更新后追加，含新增/消失频道）：`CHANGELOG.md`，对应 GitHub Release：`https://github.com/Kevin2025-sys/IPTV-Free-24H/releases`
+
 运行状态页（41 项必需频道检查清单）：
 
 - `https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main/STATUS.md`
