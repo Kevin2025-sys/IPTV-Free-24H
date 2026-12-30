@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-30 00:00 UTC",
- "updated_at_cn": "2026-12-30 08:00 北京时间",
+ "updated_at": "2026-12-30 03:33 UTC",
+ "updated_at_cn": "2026-12-30 11:33 北京时间",
  "run_mode": "local-daily-schedule",
  "sources": [
   [
@@ -17,14 +17,14 @@
   ]
  ],
  "fetched": {
-  "local": 871,
-  "local_all": 963,
+  "local": 860,
+  "local_all": 939,
   "interface": 0
  },
- "probed": 477,
- "channels": 860,
- "lines": 939,
- "public_channels": 441,
+ "probed": 453,
+ "channels": 856,
+ "lines": 935,
+ "public_channels": 437,
  "lan_channels": 419,
  "groups": {
   "央视频道": 79,
@@ -32,17 +32,16 @@
   "广东频道": 16,
   "卫视频道": 20,
   "地方频道": 294,
-  "影视剧场": 7,
+  "影视剧场": 6,
   "英文台": 21,
-  "体育频道": 17,
+  "体育频道": 16,
   "少儿动画": 14,
   "纪实景观": 66,
-  "其他频道": 307
+  "其他频道": 305
  },
  "fail_reasons": {
-  "redirect_to_bad": 17,
-  "segment_decode_failed": 4,
-  "URLError": 3
+  "URLError": 2,
+  "segment_decode_failed": 2
  },
  "lan_skipped": 486,
  "lan_reachable": false,
@@ -336,7 +335,7 @@
    "name": "广州综合",
    "ok": true,
    "unverified": false,
-   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487"
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
   },
   {
    "group": "广东频道",
@@ -1182,7 +1181,7 @@
    "lines": 2,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8"
+   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8"
   },
   {
    "group": "港澳台频道",
@@ -1362,7 +1361,7 @@
    "lines": 4,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487"
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
   },
   {
    "group": "广东频道",
@@ -1452,7 +1451,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://srs.iyb983.cn/video/CYS/index.m3u8"
+   "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
   },
   {
    "group": "卫视频道",
@@ -3945,7 +3944,7 @@
    "lines": 2,
    "resolution": "1280x720",
    "origin": "公网",
-   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8"
+   "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8?zhebd"
   },
   {
    "group": "地方频道",
@@ -3961,7 +3960,7 @@
    "name": "松原新闻综合",
    "ok": true,
    "lines": 2,
-   "resolution": "1280x720",
+   "resolution": "720x576",
    "origin": "公网",
    "url": "https://stream2.jlntv.cn/sytv/sd/live.m3u8"
   },
@@ -3990,7 +3989,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481"
+   "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549"
   },
   {
    "group": "地方频道",
@@ -4197,7 +4196,7 @@
    "lines": 3,
    "resolution": "1920x1080",
    "origin": "公网",
-   "url": "https://play.yunxya.com/channellive/xinwen.m3u8"
+   "url": "https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8"
   },
   {
    "group": "影视剧场",
@@ -4207,15 +4206,6 @@
    "resolution": "640x360",
    "origin": "公网",
    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungau/playlist.m3u8"
-  },
-  {
-   "group": "影视剧场",
-   "name": "LG 1",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=10957&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]&app_store_url=[APP_STOREURL]&app_name=[APP_NAME]&custom_targeting=html5&custom_4=lg_channels_uk&player_height=720&player_width=1280&content_channel=lg_channels&content_dist_name=lg_channels&device_make=[DEVICE_MAKE]&device_model=[DEVICE_MODEL]&device_os=html5&consent=[GDPR_CONSENT]&gdpr=[GDPR]&gender=not_specified&yob=0&livestream=1&custom_param_0=[DEVICE_MODEL]&custom_param_1=tv&custom_param_2=[DEVICE_MAKE]&custom_param_3=[DEVICE_ID]&custom_param_4=lg_channels&custom_param_5=html5&fck=[FCK]&viewsize=[VIEWSIZE]"
   },
   {
    "group": "影视剧场",
@@ -4450,15 +4440,6 @@
    "resolution": "内网未测",
    "origin": "内网",
    "url": "http://192.168.3.60:1905/asian-live-france24-en"
-  },
-  {
-   "group": "体育频道",
-   "name": "NHL FAST",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1920x1080",
-   "origin": "公网",
-   "url": "https://nhl-firetv.amagi.tv/playlist1080p.m3u8"
   },
   {
    "group": "体育频道",
@@ -6505,15 +6486,6 @@
   },
   {
    "group": "其他频道",
-   "name": "Quiero TV",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1920x1080",
-   "origin": "公网",
-   "url": "https://stream.ontvmx.com/ontv/ghxTYEQmKkB2UJyVuW/playlist.m3u8"
-  },
-  {
-   "group": "其他频道",
    "name": "RIK Sat",
    "ok": true,
    "lines": 1,
@@ -7195,15 +7167,6 @@
    "resolution": "426x240",
    "origin": "公网",
    "url": "https://tvr-timisoara.lg.mncdn.com/tvrtimisoara/smil:tvrtimisoara.smil/playlist.m3u8"
-  },
-  {
-   "group": "其他频道",
-   "name": "TapahtumaTV Eveo",
-   "ok": true,
-   "lines": 1,
-   "resolution": "1280x720",
-   "origin": "公网",
-   "url": "https://live-fi.tvkaista.net/tapahtumatv-eveo/live.m3u8?src=freetv"
   },
   {
    "group": "其他频道",
@@ -8142,5 +8105,5 @@
    "url": ""
   }
  ],
- "elapsed_sec": 118.4
+ "elapsed_sec": 132.9
 }
