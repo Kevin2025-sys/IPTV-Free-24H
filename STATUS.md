@@ -1,8 +1,8 @@
 # IPTV-24h 运行状态
 
-- 最近检测：2026-12-30 14:25 北京时间
-- 本次结果：频道 **851** 个 ｜ 线路 **930** 条（公网 432，内网标注 419）
-- 必需清单：**41** 项，正常 **32** 项，内网未测 **3** 项，缺失 **6** 项
+- 最近检测：2026-12-30 15:10 北京时间
+- 本次结果：频道 **859** 个 ｜ 线路 **938** 条（公网 438，内网标注 421）
+- 必需清单：**41** 项，正常 **31** 项，内网未测 **3** 项，缺失 **7** 项
 - 运行方式：本机每日定时更新脚本 local_update.py，仅输出本轮实测通过的线路，更新后自动推送 GitHub
 - 内网线路：本轮共 **486** 条，本机不在该局域网，已跳过实测并原样保留（公网线路正常实测校验）。
 - 说明：标注 `【内网】` / `x-origin="LAN"` 的线路指向订阅源所在局域网地址，仅局域网内可播放；公网线路可在任意网络播放。
@@ -13,17 +13,17 @@
 
 | 分组 | 频道数 |
 |---|---:|
-| 央视频道 | 79 |
-| 港澳台频道 | 19 |
+| 央视频道 | 80 |
+| 港澳台频道 | 18 |
 | 广东频道 | 16 |
-| 卫视频道 | 20 |
-| 地方频道 | 294 |
+| 卫视频道 | 19 |
+| 地方频道 | 295 |
 | 影视剧场 | 6 |
 | 英文台 | 21 |
-| 体育频道 | 16 |
+| 体育频道 | 17 |
 | 少儿动画 | 14 |
 | 纪实景观 | 65 |
-| 其他频道 | 301 |
+| 其他频道 | 308 |
 
 ## 必需频道检查清单
 
@@ -48,7 +48,7 @@
 | 央视频道 | CCTV-17 农业农村 | ✅ 正常 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8 |
 | 央视频道 | CCTV-5+ 体育赛事 | ✅ 正常 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8 |
 | 港澳台频道 | 凤凰卫视中文台 | ❌ 缺失 | — | — | 未找到可用源 |
-| 港澳台频道 | 凤凰卫视资讯台 | ✅ 正常 | 1920x1080 | 公网 | http://31.43.191.125:8080/restream/restream/34641 |
+| 港澳台频道 | 凤凰卫视资讯台 | ❌ 缺失 | — | — | 未找到可用源 |
 | 港澳台频道 | 凤凰卫视香港台 | 🏠 内网未测 | — | 内网 | http://192.168.3.60:1905/fengshows-hongkong.flv?live=1 |
 | 港澳台频道 | 翡翠台 | ✅ 正常 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/fct/ |
 | 港澳台频道 | 明珠台 | ✅ 正常 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/mzt/ |
@@ -71,7 +71,7 @@
 | 广东频道 | 广州综合 | ✅ 正常 | 1280x720 | 公网 | https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488 |
 | 广东频道 | 广州新闻 | 🏠 内网未测 | — | 内网 | http://192.168.3.60:1905/gztv-3002 |
 
-## 全部频道状态清单（共 857 项）
+## 全部频道状态清单（共 866 项）
 
 | 序号 | 分组 | 频道 | 状态 | 线路数 | 分辨率 | 来源 | 主线路 |
 |---:|---|---|---|---:|---|---|---|
@@ -92,83 +92,83 @@
 | 15 | 央视频道 | CCTV-14 少儿 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8 |
 | 16 | 央视频道 | CCTV-15 音乐 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8 |
 | 17 | 央视频道 | CCTV-17 农业农村 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8 |
-| 18 | 央视频道 | CCTV+ 2 | ✅ 正常 | 1 | 426x240 | 公网 | https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8 |
-| 19 | 央视频道 | CGTN英语 | ✅ 正常 | 1 | 1280x720 | 公网 | https://0472.org/hls/cgtn.m3u8 |
-| 20 | 央视频道 | CGTN西语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://0472.org/hls/cgtnx.m3u8 |
-| 21 | 央视频道 | CGTN记录 | ✅ 正常 | 3 | 1920x1080 | 公网 | https://english-livebkali.cgtn.com/live/doccgtn.m3u8 |
-| 22 | 央视频道 | CGTN阿语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://0472.org/hls/cgtna.m3u8 |
-| 23 | 央视频道 | 【内网】云南｜云南红河建水双龙桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-pshdxg01.m3u8 |
-| 24 | 央视频道 | 【内网】云南｜云南驿茶马古道 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-tyhjtys.m3u8 |
-| 25 | 央视频道 | 【内网】云南｜保山板桥镇青龙街 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ylxs12.m3u8 |
-| 26 | 央视频道 | 【内网】云南｜勐焕大金塔 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-dhyyqsm.m3u8 |
-| 27 | 央视频道 | 【内网】云南｜千年古寨曼丢 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-fcw03.m3u8 |
-| 28 | 央视频道 | 【内网】云南｜寻甸县城区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-mdjxxmhjyxj.m3u8 |
-| 29 | 央视频道 | 【内网】云南｜弥勒月亮小镇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsyg.m3u8 |
-| 30 | 央视频道 | 【内网】云南｜景迈山 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-tms05.m3u8 |
-| 31 | 央视频道 | 【内网】云南｜樱花谷 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan01.m3u8 |
-| 32 | 央视频道 | 【内网】云南｜瓦窑镇瓦窑码头 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsxhdxg.m3u8 |
-| 33 | 央视频道 | 【内网】北京｜古北水镇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-dlst03.m3u8 |
-| 34 | 央视频道 | 【内网】吉林｜北山公园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs03.m3u8 |
-| 35 | 央视频道 | 【内网】吉林｜朱雀云顶远眺 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsxksqj.m3u8 |
-| 36 | 央视频道 | 【内网】吉林｜松花江吉林市区段 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zh03.m3u8 |
-| 37 | 央视频道 | 【内网】四川｜安顺廊桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zsslsjjfsd.m3u8 |
-| 38 | 央视频道 | 【内网】安徽｜光明顶 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-drs01.m3u8 |
-| 39 | 央视频道 | 【内网】安徽｜卧云峰 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-wgw02.m3u8 |
-| 40 | 央视频道 | 【内网】安徽｜飞来石 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsptgy.m3u8 |
-| 41 | 央视频道 | 【内网】山东｜艾山天文台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-jhs01.m3u8 |
-| 42 | 央视频道 | 【内网】广东｜福田红树林 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-djyqyl1.m3u8 |
-| 43 | 央视频道 | 【内网】江苏｜无锡大剧院 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan05.m3u8 |
-| 44 | 央视频道 | 【内网】江苏｜江苏徐州之夜 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hspyt.m3u8 |
-| 45 | 央视频道 | 【内网】江苏｜玄武湖景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xwh01.m3u8 |
-| 46 | 央视频道 | 【内网】河北｜京娘湖 视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjjsrsm.m3u8 |
-| 47 | 央视频道 | 【内网】河北｜京娘湖 视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcdhsz.m3u8 |
-| 48 | 央视频道 | 【内网】河北｜南川老街 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-lpsgmjng01.m3u8 |
-| 49 | 央视频道 | 【内网】河北｜塞罕坝视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hssxf.m3u8 |
-| 50 | 央视频道 | 【内网】河北｜塞罕坝视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-gllj01.m3u8 |
-| 51 | 央视频道 | 【内网】河北｜河北承德金山岭长城 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts03.m3u8 |
-| 52 | 央视频道 | 【内网】河北｜老龙头景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjwzbblh.m3u8 |
-| 53 | 央视频道 | 【内网】河北｜金梦海湾 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjwzblt.m3u8 |
-| 54 | 央视频道 | 【内网】河南｜永城市日月湖景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hgsspzxdpb.m3u8 |
-| 55 | 央视频道 | 【内网】河南｜浉河港镇文新茶村 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcdgs.m3u8 |
-| 56 | 央视频道 | 【内网】河南｜浚县古城景区北城门 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hlzycc.m3u8 |
-| 57 | 央视频道 | 【内网】河南｜红石峡 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-pts01.m3u8 |
-| 58 | 央视频道 | 【内网】河南｜鲁山县画眉谷景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcmys.m3u8 |
-| 59 | 央视频道 | 【内网】浙江｜东极岛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-djd01.m3u8 |
-| 60 | 央视频道 | 【内网】浙江｜嵊泗县中心渔港 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-emsyh.m3u8 |
-| 61 | 央视频道 | 【内网】湖南｜崀山八角寨 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts02.m3u8 |
-| 62 | 央视频道 | 【内网】湖南｜田汉文化园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zsslstpt.m3u8 |
-| 63 | 央视频道 | 【内网】甘肃｜漳县贵清山植物园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-lsdfgfl.m3u8 |
-| 64 | 央视频道 | 【内网】福建｜武夷山玉女峰 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-wysynf.m3u8 |
-| 65 | 央视频道 | 【内网】西藏｜南迦巴瓦星空 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-jhs05.m3u8 |
-| 66 | 央视频道 | 【内网】西藏｜岷山彩门民宿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs06.m3u8 |
-| 67 | 央视频道 | 【内网】西藏｜甲岗拉姆雪山及县城湿地 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ahhs01.m3u8 |
-| 68 | 央视频道 | 【内网】辽宁｜沈阳浑河桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ljgcdsc.m3u8 |
-| 69 | 央视频道 | 【内网】重庆｜巫山长江大桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hswlf.m3u8 |
-| 70 | 央视频道 | 【内网】重庆｜巫山长江画卷 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ljgcwglytylxs.m3u8 |
-| 71 | 央视频道 | 【内网】重庆｜李子坝站 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ylh04.m3u8 |
-| 72 | 央视频道 | 【内网】陕西｜乾陵景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan02.m3u8 |
-| 73 | 央视频道 | 【内网】陕西｜西安钟楼 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-blg03.m3u8 |
-| 74 | 央视频道 | 【内网】陕西｜阎良关山石川河风景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-nss01.m3u8 |
-| 75 | 央视频道 | 【内网】陕西｜陕西西安大雁塔 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs01.m3u8 |
-| 76 | 央视频道 | 【内网】青海｜仙米国家森林公园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-mdjxxdsb.m3u8 |
-| 77 | 央视频道 | 【内网】黑龙江｜嘟噜河省级自然保护区视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan03.m3u8 |
-| 78 | 央视频道 | 【内网】黑龙江｜嘟噜河省级自然保护区视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs05.m3u8 |
-| 79 | 央视频道 | 【内网】黑龙江｜霁虹桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts09.m3u8 |
-| 80 | 港澳台频道 | TVB Plus | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/tvbp/ |
-| 81 | 港澳台频道 | TVB星河 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/live/tvbxh/ |
-| 82 | 港澳台频道 | WXTV (480p) | ✅ 正常 | 1 | 854x480 | 公网 | https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8 |
-| 83 | 港澳台频道 | 【内网】凤凰中文 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-chinese.flv?live=1 |
-| 84 | 港澳台频道 | 【内网】凤凰资讯 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-info.flv?live=1 |
-| 85 | 港澳台频道 | 【内网】凤凰香港 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-hongkong.flv?live=1 |
-| 86 | 港澳台频道 | 【内网】澳视澳门 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-ctvp.m3u8 |
-| 87 | 港澳台频道 | 【内网】澳视葡文 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-ptvp.m3u8 |
-| 88 | 港澳台频道 | 【内网】澳门-Macau | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-satellite.m3u8 |
-| 89 | 港澳台频道 | 【内网】澳门体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-sports.m3u8 |
-| 90 | 港澳台频道 | 【内网】澳门综艺 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-variety.m3u8 |
-| 91 | 港澳台频道 | 【内网】澳门资讯 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-info.m3u8 |
-| 92 | 港澳台频道 | 【内网】香港卫视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hkstv-live.m3u8 |
-| 93 | 港澳台频道 | 人间卫视 | ✅ 正常 | 2 | 1280x720 | 公网 | https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8 |
-| 94 | 港澳台频道 | 凤凰卫视资讯台 | ✅ 正常 | 1 | 1920x1080 | 公网 | http://31.43.191.125:8080/restream/restream/34641 |
+| 18 | 央视频道 | CCTV+ 1 (600p) [Not 24/7] | ✅ 正常 | 1 | 426x240 | 公网 | https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8 |
+| 19 | 央视频道 | CCTV+ 2 | ✅ 正常 | 1 | 426x240 | 公网 | https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8 |
+| 20 | 央视频道 | CGTN英语 | ✅ 正常 | 1 | 1280x720 | 公网 | https://0472.org/hls/cgtn.m3u8 |
+| 21 | 央视频道 | CGTN西语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://0472.org/hls/cgtnx.m3u8 |
+| 22 | 央视频道 | CGTN记录 | ✅ 正常 | 3 | 1920x1080 | 公网 | https://english-livebkali.cgtn.com/live/doccgtn.m3u8 |
+| 23 | 央视频道 | CGTN阿语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://0472.org/hls/cgtna.m3u8 |
+| 24 | 央视频道 | 【内网】云南｜云南红河建水双龙桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-pshdxg01.m3u8 |
+| 25 | 央视频道 | 【内网】云南｜云南驿茶马古道 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-tyhjtys.m3u8 |
+| 26 | 央视频道 | 【内网】云南｜保山板桥镇青龙街 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ylxs12.m3u8 |
+| 27 | 央视频道 | 【内网】云南｜勐焕大金塔 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-dhyyqsm.m3u8 |
+| 28 | 央视频道 | 【内网】云南｜千年古寨曼丢 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-fcw03.m3u8 |
+| 29 | 央视频道 | 【内网】云南｜寻甸县城区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-mdjxxmhjyxj.m3u8 |
+| 30 | 央视频道 | 【内网】云南｜弥勒月亮小镇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsyg.m3u8 |
+| 31 | 央视频道 | 【内网】云南｜景迈山 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-tms05.m3u8 |
+| 32 | 央视频道 | 【内网】云南｜樱花谷 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan01.m3u8 |
+| 33 | 央视频道 | 【内网】云南｜瓦窑镇瓦窑码头 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsxhdxg.m3u8 |
+| 34 | 央视频道 | 【内网】北京｜古北水镇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-dlst03.m3u8 |
+| 35 | 央视频道 | 【内网】吉林｜北山公园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs03.m3u8 |
+| 36 | 央视频道 | 【内网】吉林｜朱雀云顶远眺 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsxksqj.m3u8 |
+| 37 | 央视频道 | 【内网】吉林｜松花江吉林市区段 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zh03.m3u8 |
+| 38 | 央视频道 | 【内网】四川｜安顺廊桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zsslsjjfsd.m3u8 |
+| 39 | 央视频道 | 【内网】安徽｜光明顶 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-drs01.m3u8 |
+| 40 | 央视频道 | 【内网】安徽｜卧云峰 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-wgw02.m3u8 |
+| 41 | 央视频道 | 【内网】安徽｜飞来石 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hsptgy.m3u8 |
+| 42 | 央视频道 | 【内网】山东｜艾山天文台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-jhs01.m3u8 |
+| 43 | 央视频道 | 【内网】广东｜福田红树林 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-djyqyl1.m3u8 |
+| 44 | 央视频道 | 【内网】江苏｜无锡大剧院 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan05.m3u8 |
+| 45 | 央视频道 | 【内网】江苏｜江苏徐州之夜 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hspyt.m3u8 |
+| 46 | 央视频道 | 【内网】江苏｜玄武湖景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xwh01.m3u8 |
+| 47 | 央视频道 | 【内网】河北｜京娘湖 视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjjsrsm.m3u8 |
+| 48 | 央视频道 | 【内网】河北｜京娘湖 视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcdhsz.m3u8 |
+| 49 | 央视频道 | 【内网】河北｜南川老街 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-lpsgmjng01.m3u8 |
+| 50 | 央视频道 | 【内网】河北｜塞罕坝视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hssxf.m3u8 |
+| 51 | 央视频道 | 【内网】河北｜塞罕坝视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-gllj01.m3u8 |
+| 52 | 央视频道 | 【内网】河北｜河北承德金山岭长城 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts03.m3u8 |
+| 53 | 央视频道 | 【内网】河北｜老龙头景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjwzbblh.m3u8 |
+| 54 | 央视频道 | 【内网】河北｜金梦海湾 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zjwzblt.m3u8 |
+| 55 | 央视频道 | 【内网】河南｜永城市日月湖景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hgsspzxdpb.m3u8 |
+| 56 | 央视频道 | 【内网】河南｜浉河港镇文新茶村 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcdgs.m3u8 |
+| 57 | 央视频道 | 【内网】河南｜浚县古城景区北城门 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hlzycc.m3u8 |
+| 58 | 央视频道 | 【内网】河南｜红石峡 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-pts01.m3u8 |
+| 59 | 央视频道 | 【内网】河南｜鲁山县画眉谷景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-xjtcmys.m3u8 |
+| 60 | 央视频道 | 【内网】浙江｜东极岛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-djd01.m3u8 |
+| 61 | 央视频道 | 【内网】浙江｜嵊泗县中心渔港 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-emsyh.m3u8 |
+| 62 | 央视频道 | 【内网】湖南｜崀山八角寨 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts02.m3u8 |
+| 63 | 央视频道 | 【内网】湖南｜田汉文化园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-zsslstpt.m3u8 |
+| 64 | 央视频道 | 【内网】甘肃｜漳县贵清山植物园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-lsdfgfl.m3u8 |
+| 65 | 央视频道 | 【内网】福建｜武夷山玉女峰 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-wysynf.m3u8 |
+| 66 | 央视频道 | 【内网】西藏｜南迦巴瓦星空 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-jhs05.m3u8 |
+| 67 | 央视频道 | 【内网】西藏｜岷山彩门民宿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs06.m3u8 |
+| 68 | 央视频道 | 【内网】西藏｜甲岗拉姆雪山及县城湿地 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ahhs01.m3u8 |
+| 69 | 央视频道 | 【内网】辽宁｜沈阳浑河桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ljgcdsc.m3u8 |
+| 70 | 央视频道 | 【内网】重庆｜巫山长江大桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hswlf.m3u8 |
+| 71 | 央视频道 | 【内网】重庆｜巫山长江画卷 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ljgcwglytylxs.m3u8 |
+| 72 | 央视频道 | 【内网】重庆｜李子坝站 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-ylh04.m3u8 |
+| 73 | 央视频道 | 【内网】陕西｜乾陵景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan02.m3u8 |
+| 74 | 央视频道 | 【内网】陕西｜西安钟楼 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-blg03.m3u8 |
+| 75 | 央视频道 | 【内网】陕西｜阎良关山石川河风景区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-nss01.m3u8 |
+| 76 | 央视频道 | 【内网】陕西｜陕西西安大雁塔 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs01.m3u8 |
+| 77 | 央视频道 | 【内网】青海｜仙米国家森林公园 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-mdjxxdsb.m3u8 |
+| 78 | 央视频道 | 【内网】黑龙江｜嘟噜河省级自然保护区视角1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-taishan03.m3u8 |
+| 79 | 央视频道 | 【内网】黑龙江｜嘟噜河省级自然保护区视角2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkylxs05.m3u8 |
+| 80 | 央视频道 | 【内网】黑龙江｜霁虹桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/livechina-hkts09.m3u8 |
+| 81 | 港澳台频道 | TVB Plus | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/tvbp/ |
+| 82 | 港澳台频道 | TVB星河 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/live/tvbxh/ |
+| 83 | 港澳台频道 | WXTV (480p) | ✅ 正常 | 1 | 854x480 | 公网 | https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8 |
+| 84 | 港澳台频道 | 【内网】凤凰中文 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-chinese.flv?live=1 |
+| 85 | 港澳台频道 | 【内网】凤凰资讯 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-info.flv?live=1 |
+| 86 | 港澳台频道 | 【内网】凤凰香港 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/fengshows-hongkong.flv?live=1 |
+| 87 | 港澳台频道 | 【内网】澳视澳门 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-ctvp.m3u8 |
+| 88 | 港澳台频道 | 【内网】澳视葡文 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-ptvp.m3u8 |
+| 89 | 港澳台频道 | 【内网】澳门-Macau | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-satellite.m3u8 |
+| 90 | 港澳台频道 | 【内网】澳门体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-sports.m3u8 |
+| 91 | 港澳台频道 | 【内网】澳门综艺 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-variety.m3u8 |
+| 92 | 港澳台频道 | 【内网】澳门资讯 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tdm-info.m3u8 |
+| 93 | 港澳台频道 | 【内网】香港卫视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hkstv-live.m3u8 |
+| 94 | 港澳台频道 | 人间卫视 | ✅ 正常 | 3 | 1280x720 | 公网 | https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8 |
 | 95 | 港澳台频道 | 明珠台 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/mzt/ |
 | 96 | 港澳台频道 | 澳门莲花卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://37rgxrlbwv370sk6f1s.traesite.cn/lotus/live.m3u8 |
 | 97 | 港澳台频道 | 翡翠台 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn3.indevs.in/stream/tvb/fct/ |
@@ -189,29 +189,29 @@
 | 112 | 广东频道 | 广东移动 | ✅ 正常 | 2 | 1280x720 | 公网 | https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/ydpd.m3u8 |
 | 113 | 广东频道 | 广州综合 | ✅ 正常 | 4 | 1280x720 | 公网 | https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488 |
 | 114 | 广东频道 | 深圳卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8 |
-| 115 | 卫视频道 | 三沙卫视 | ✅ 正常 | 2 | 1280x720 | 公网 | https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8 |
-| 116 | 卫视频道 | 东方卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8 |
-| 117 | 卫视频道 | 东方卫视4K | ✅ 正常 | 1 | 1920x1080 | 公网 | https://bp-resource-dfl.bestv.cn/148/3/video.m3u8 |
-| 118 | 卫视频道 | 云南卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8 |
-| 119 | 卫视频道 | 内蒙古卫视 | ✅ 正常 | 2 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8 |
-| 120 | 卫视频道 | 安徽卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8 |
-| 121 | 卫视频道 | 山东卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8 |
-| 122 | 卫视频道 | 山西卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8 |
-| 123 | 卫视频道 | 延边卫视 | ✅ 正常 | 3 | 1920x1080 | 公网 | https://srs.iyb983.cn/video/CYS/index.m3u8 |
-| 124 | 卫视频道 | 江苏卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8 |
-| 125 | 卫视频道 | 江西卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGXI-HQ/G_JIANGXI-HQ.m3u8 |
-| 126 | 卫视频道 | 河北卫视 | ✅ 正常 | 2 | 3840x2160 | 公网 | https://event.pull.hebtv.com/live/live101.m3u8 |
-| 127 | 卫视频道 | 河南卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8 |
-| 128 | 卫视频道 | 浙江卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8 |
-| 129 | 卫视频道 | 甘肃卫视 | ✅ 正常 | 2 | 1280x720 | 公网 | https://live.gstv.com.cn/live/oxfhvoy.m3u8 |
-| 130 | 卫视频道 | 西藏卫视（中文） | ✅ 正常 | 1 | 1920x1080 | 公网 | https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8 |
-| 131 | 卫视频道 | 西藏卫视（藏语） | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8 |
-| 132 | 卫视频道 | 贵州卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUIZHOU-HQ/G_GUIZHOU-HQ.m3u8 |
-| 133 | 卫视频道 | 辽宁卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8 |
-| 134 | 卫视频道 | 重庆卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8 |
-| 135 | 地方频道 | GRTN生活 | ✅ 正常 | 2 | 1280x720 | 公网 | https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/life.m3u8 |
-| 136 | 地方频道 | 【内网】CQTV新闻 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/chongqing-6.m3u8 |
-| 137 | 地方频道 | 【内网】《红男绿女》慢直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jlntv-slow-red-man-green-woman.m3u8 |
+| 115 | 卫视频道 | 东方卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8 |
+| 116 | 卫视频道 | 东方卫视4K | ✅ 正常 | 1 | 1920x1080 | 公网 | https://bp-resource-dfl.bestv.cn/148/3/video.m3u8 |
+| 117 | 卫视频道 | 云南卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8 |
+| 118 | 卫视频道 | 内蒙古卫视 | ✅ 正常 | 2 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8 |
+| 119 | 卫视频道 | 安徽卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8 |
+| 120 | 卫视频道 | 山东卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8 |
+| 121 | 卫视频道 | 山西卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8 |
+| 122 | 卫视频道 | 延边卫视 | ✅ 正常 | 3 | 1920x1080 | 公网 | https://srs.iyb983.cn/video/CYS/index.m3u8 |
+| 123 | 卫视频道 | 江苏卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8 |
+| 124 | 卫视频道 | 江西卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGXI-HQ/G_JIANGXI-HQ.m3u8 |
+| 125 | 卫视频道 | 河北卫视 | ✅ 正常 | 2 | 3840x2160 | 公网 | https://event.pull.hebtv.com/live/live101.m3u8 |
+| 126 | 卫视频道 | 河南卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8 |
+| 127 | 卫视频道 | 浙江卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8 |
+| 128 | 卫视频道 | 甘肃卫视 | ✅ 正常 | 2 | 1280x720 | 公网 | https://live.gstv.com.cn/live/oxfhvoy.m3u8 |
+| 129 | 卫视频道 | 西藏卫视（中文） | ✅ 正常 | 1 | 1920x1080 | 公网 | https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8 |
+| 130 | 卫视频道 | 西藏卫视（藏语） | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8 |
+| 131 | 卫视频道 | 贵州卫视 | ✅ 正常 | 2 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUIZHOU-HQ/G_GUIZHOU-HQ.m3u8 |
+| 132 | 卫视频道 | 辽宁卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8 |
+| 133 | 卫视频道 | 重庆卫视 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8 |
+| 134 | 地方频道 | GRTN生活 | ✅ 正常 | 2 | 1280x720 | 公网 | https://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/life.m3u8 |
+| 135 | 地方频道 | 【内网】CQTV新闻 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/chongqing-6.m3u8 |
+| 136 | 地方频道 | 【内网】《红男绿女》慢直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jlntv-slow-red-man-green-woman.m3u8 |
+| 137 | 地方频道 | 【内网】三沙卫视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/hnntv-5 |
 | 138 | 地方频道 | 【内网】东南卫视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/fjtv-province-665248966136664064.m3u8 |
 | 139 | 地方频道 | 【内网】临江市·江心岛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jlntv-slow-jiangxin-island.m3u8 |
 | 140 | 地方频道 | 【内网】临汾-1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/shanxi-linfen-1.m3u8 |
@@ -532,411 +532,421 @@
 | 455 | 英文台 | 【内网】France 24 English | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/asian-live-france24-en |
 | 456 | 体育频道 | 【内网】ACCDN | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-accdn.m3u8 |
 | 457 | 体育频道 | 【内网】FIFA+ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-fifa.m3u8 |
-| 458 | 体育频道 | 【内网】MTRSPT1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-mtrspt1.m3u8 |
-| 459 | 体育频道 | 【内网】World Poker Tour | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cp-3ed6edb30b52d39f.m3u8 |
-| 460 | 体育频道 | 【内网】体坛名栏汇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/629943305 |
-| 461 | 体育频道 | 【内网】四海钓鱼 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/637444975 |
-| 462 | 体育频道 | 【内网】天津体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tianjin-sports.m3u8 |
-| 463 | 体育频道 | 【内网】安徽综艺体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/anhui-zytytv.m3u8 |
-| 464 | 体育频道 | 【内网】山东体育休闲 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/iqilu-typd |
-| 465 | 体育频道 | 【内网】杭州青少体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hangzhou-youth.m3u8 |
-| 466 | 体育频道 | 【内网】武术世界 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/hntv-156 |
-| 467 | 体育频道 | 【内网】江苏体育休闲 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-665.m3u8 |
-| 468 | 体育频道 | 【内网】河北文旅体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10516510.m3u8 |
-| 469 | 体育频道 | 【内网】福建文旅体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/fjtv-province-665248752898248704.m3u8 |
-| 470 | 体育频道 | 【内网】赛事最经典 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/646596895 |
-| 471 | 体育频道 | 【内网】陕西体育休闲频道 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/shaanxi-sports-leisure.m3u8 |
-| 472 | 少儿动画 | Kartoon Channel | ✅ 正常 | 1 | 640x360 | 公网 | https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8 |
-| 473 | 少儿动画 | 【内网】优漫卡通 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-667.m3u8 |
-| 474 | 少儿动画 | 【内网】内蒙古少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/nmtv-kids.m3u8 |
-| 475 | 少儿动画 | 【内网】山东少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/iqilu-sepd |
-| 476 | 少儿动画 | 【内网】江西少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jxntv-kids.m3u8 |
-| 477 | 少儿动画 | 【内网】河北少儿科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10516511.m3u8 |
-| 478 | 少儿动画 | 【内网】浙江少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cztv-108.m3u8 |
-| 479 | 少儿动画 | 【内网】海南少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/hnntv-7 |
-| 480 | 少儿动画 | 【内网】甘肃少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gansu-4.m3u8 |
-| 481 | 少儿动画 | 【内网】福建少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/fjtv-province-665248553475870720.m3u8 |
-| 482 | 少儿动画 | 【内网】经典动画大集合 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/629942219 |
-| 483 | 少儿动画 | 【内网】金鹰卡通 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/mgtv-287.m3u8 |
-| 484 | 少儿动画 | 【内网】黑龙江少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/heilongjiang-hljse_hd.m3u8 |
-| 485 | 少儿动画 | 福州少儿 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.zohi.tv/video/s10001-fztv-4/index.m3u8 |
-| 486 | 纪实景观 | 【内网】“医声传健康 科普绽风采”健康科普大赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-504t18l021f98goab48ntel0npj.m3u8 |
-| 487 | 纪实景观 | 【内网】“医声传健康 科普绽风采！”健康科普大赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-52s9glkh9pc9spqf63205m9cnh8.m3u8 |
-| 488 | 纪实景观 | 【内网】【20261225】布局60分——吴蕊 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-57nu40ke5829pt86k28oj2or8av.m3u8 |
-| 489 | 纪实景观 | 【内网】云南白马雪山自然保护区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-yunnan-baima-snow-mountain.m3u8 |
-| 490 | 纪实景观 | 【内网】保定 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605042.m3u8 |
-| 491 | 纪实景观 | 【内网】北外滩 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13973.m3u8 |
-| 492 | 纪实景观 | 【内网】唐山 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605039.m3u8 |
-| 493 | 纪实景观 | 【内网】外滩观光平台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13755.m3u8 |
-| 494 | 纪实景观 | 【内网】外白渡桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13974.m3u8 |
-| 495 | 纪实景观 | 【内网】定州 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10936263.m3u8 |
-| 496 | 纪实景观 | 【内网】廊坊 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605041.m3u8 |
-| 497 | 纪实景观 | 【内网】张家口 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605035.m3u8 |
-| 498 | 纪实景观 | 【内网】慢直播｜云赏石家庄正定古城 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-56h0mbnjsvi9v7pcmsdckvsfbpo.m3u8 |
-| 499 | 纪实景观 | 【内网】慢直播｜副中心五河交汇——北京邮储大厦（副中心）2026 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-50i9985soo091qr2sdcmaq86rso.m3u8 |
-| 500 | 纪实景观 | 【内网】慢直播｜秦皇岛阿那亚 静听潮起潮落 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-5175bgu33ab9id9v5hco8nbp506.m3u8 |
-| 501 | 纪实景观 | 【内网】成都基地 24小时 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-chengdu.m3u8 |
-| 502 | 纪实景观 | 【内网】承德 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605049.m3u8 |
-| 503 | 纪实景观 | 【内网】松江融媒慢直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/songjiang-slow-live.m3u8 |
-| 504 | 纪实景观 | 【内网】江苏大丰麋鹿国家级自然保护区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-jiangsu-dafeng-milu.m3u8 |
-| 505 | 纪实景观 | 【内网】沧州 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605043.m3u8 |
-| 506 | 纪实景观 | 【内网】熊猫频道01高清 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/609158151 |
-| 507 | 纪实景观 | 【内网】熊猫频道1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608933610 |
-| 508 | 纪实景观 | 【内网】熊猫频道2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608933640 |
-| 509 | 纪实景观 | 【内网】熊猫频道3 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608934619 |
-| 510 | 纪实景观 | 【内网】熊猫频道4 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608934721 |
-| 511 | 纪实景观 | 【内网】生活频道精彩节目陪你度过每一天！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-50o0kdlqgl89ir9reskt2gfjnqd.m3u8 |
-| 512 | 纪实景观 | 【内网】石家庄 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605050.m3u8 |
-| 513 | 纪实景观 | 【内网】秦皇岛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605037.m3u8 |
-| 514 | 纪实景观 | 【内网】衡水 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605044.m3u8 |
-| 515 | 纪实景观 | 【内网】邢台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605045.m3u8 |
-| 516 | 纪实景观 | 【内网】邯郸 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605046.m3u8 |
-| 517 | 纪实景观 | 【内网】陆家嘴 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-15989.m3u8 |
-| 518 | 纪实景观 | 【内网】雄安新区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605048.m3u8 |
-| 519 | 纪实景观 | 【内网】魔都眼景观 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-12835.m3u8 |
-| 520 | 纪实景观 | 三汊河 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/e01482be-9a78-4c14-a76a-250f733fd993/index.m3u8 |
-| 521 | 纪实景观 | 五四广场 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/aqdwsgc2022/manifest.m3u8 |
-| 522 | 纪实景观 | 五马渡 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive1.nbs.cn/hls/019fe26e-5595-4330-a3be-df72d5e01e6b/index.m3u8 |
-| 523 | 纪实景观 | 北极阁 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/157b42cc-93a7-42aa-89e7-0a07452ad4c3/index.m3u8 |
-| 524 | 纪实景观 | 南京南站 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/ed208474-9d66-48d1-adfe-55f0d783915c/index.m3u8 |
-| 525 | 纪实景观 | 南京眼 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/2496cb32-fa2a-469b-bfd7-2d1991d671d5/index.m3u8 |
-| 526 | 纪实景观 | 奥帆中心 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/aqdafzx2022/manifest.m3u8 |
-| 527 | 纪实景观 | 快速路大润发方向 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt1/manifest.m3u8 |
-| 528 | 纪实景观 | 成都·一号别墅A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao09_2/index.m3u8 |
-| 529 | 纪实景观 | 成都·一号别墅B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao10_2/index.m3u8 |
-| 530 | 纪实景观 | 成都·成年园A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao01_2/index.m3u8 |
-| 531 | 纪实景观 | 成都·成年园B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao02_2/index.m3u8 |
-| 532 | 纪实景观 | 成都·母子园A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao07_2/index.m3u8 |
-| 533 | 纪实景观 | 成都·母子园B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao08_2/index.m3u8 |
-| 534 | 纪实景观 | 石臼湖 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive1.nbs.cn/hls/2a317dc5-f482-48ce-8bad-20a0b33926a3/index.m3u8 |
-| 535 | 纪实景观 | 石象路 | ✅ 正常 | 1 | 1280x720 | 公网 | https://yunlive.nbs.cn/live/mzb_sxl_1/playlist.m3u8 |
-| 536 | 纪实景观 | 紫金山 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/aff6d607-073a-4b4b-ab42-2f65f2b9ac4c/index.m3u8 |
-| 537 | 纪实景观 | 胶宁高架福州路口 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt3/manifest.m3u8 |
-| 538 | 纪实景观 | 胶宁高架银川西路口 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt2/manifest.m3u8 |
-| 539 | 纪实景观 | 都江堰·优悠 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao15_2/index.m3u8 |
-| 540 | 纪实景观 | 都江堰·吉福A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao11_2/index.m3u8 |
-| 541 | 纪实景观 | 都江堰·吉福B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao18_2/index.m3u8 |
-| 542 | 纪实景观 | 都江堰·新乔 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao13_2/index.m3u8 |
-| 543 | 纪实景观 | 都江堰·春野、秋野 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao20_2/index.m3u8 |
-| 544 | 纪实景观 | 都江堰·瑞喜、乔怡A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao12_2/index.m3u8 |
-| 545 | 纪实景观 | 都江堰·瑞喜、乔怡B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao16_2/index.m3u8 |
-| 546 | 纪实景观 | 都江堰·青灵 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao14_2/index.m3u8 |
-| 547 | 纪实景观 | 长江大桥 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/292e69b9-9ca1-4908-bba0-32438dd7c464/index.m3u8 |
-| 548 | 纪实景观 | 音乐台 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive1.nbs.cn/hls/3c38d3ba-ee74-4b93-933c-da8e1e5418fa/index.m3u8 |
-| 549 | 纪实景观 | 鱼嘴 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/509207c4-e2b1-43f0-b8f0-f04d0f584ed8/index.m3u8 |
-| 550 | 纪实景观 | 鼓楼广场 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/82df63bc-e231-4b84-a277-30f603dd44ca/index.m3u8 |
-| 551 | 其他频道 | +Perfil | ✅ 正常 | 1 | 854x480 | 公网 | https://unlimited1-us.dps.live/perfiltv/perfiltv.smil/perfiltv/livestream2/chunks.m3u8 |
-| 552 | 其他频道 | 12 Tv Parma | ✅ 正常 | 1 | 960x540 | 公网 | https://5929b138b139d.streamlock.net/12TVParma/livestream/playlist.m3u8 |
-| 553 | 其他频道 | 16TV | ✅ 正常 | 1 | 640x360 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8 |
-| 554 | 其他频道 | ABN China | ✅ 正常 | 1 | 640x360 | 公网 | https://mediaserver.abnvideos.com/streams/abnchina.m3u8 |
-| 555 | 其他频道 | AM Terni Television | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream9.xdevel.com/video0s976364-1176/stream/playlist.m3u8 |
-| 556 | 其他频道 | Advocate Broadcasting Network | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_045/Stream/playlist.m3u8 |
-| 557 | 其他频道 | Aghapy TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8 |
-| 558 | 其他频道 | Al Arabiya Business | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8 |
-| 559 | 其他频道 | Al Rayyan | ✅ 正常 | 1 | 640x360 | 公网 | https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8 |
-| 560 | 其他频道 | Al Rayyan Old TV | ✅ 正常 | 1 | 640x360 | 公网 | https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8 |
-| 561 | 其他频道 | Al Wousta | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8 |
-| 562 | 其他频道 | Alabbassia TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.alabbassia.com/live/alabbassia/index.m3u8 |
-| 563 | 其他频道 | AlbKanale Music TV Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://albportal.net/albkanalemusic.m3u8 |
-| 564 | 其他频道 | Alert | ✅ 正常 | 1 | 1024x576 | 公网 | https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8 |
-| 565 | 其他频道 | Alfa Ⓢ | ✅ 正常 | 1 | 1024x576 | 公网 | https://irrtv2.digitacdn.net/live/ott/irrtv/playlist.m3u8?organizationId=229401409&suiteItemId=230439940 |
-| 566 | 其他频道 | Aliman TV | ✅ 正常 | 1 | 320x256 | 公网 | https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8 |
-| 567 | 其他频道 | Alpauno | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/alpaunotv/alpaunotv/playlist.m3u8 |
-| 568 | 其他频道 | Antena 3 CNN | ✅ 正常 | 1 | 640x360 | 公网 | https://live3vox.antenaplay.ro/a3free/a3free.m3u8 |
-| 569 | 其他频道 | Antenna 2 Bergamo | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/Antenna2/livestream/playlist.m3u8 |
-| 570 | 其他频道 | Arirang | ✅ 正常 | 2 | 640x360 | 公网 | https://amdlive-ch01-g-ctnd-com.akamaized.net/arirang_1gch/smil:arirang_1gch.smil/playlist.m3u8 |
-| 571 | 其他频道 | Aristanis SuperTv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://video2.azotosolutions.com:1936/supertvoristano/supertvoristano/playlist.m3u8 |
-| 572 | 其他频道 | Arte Network Orler | ✅ 正常 | 1 | 1280x720 | 公网 | https://tsw.streamingwebtv24.it:1936/artenetwork/artenetwork/playlist.m3u8 |
-| 573 | 其他频道 | AsianBox | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/AsianBOX/HLSv3-FTA/AsianBOX.m3u8 |
-| 574 | 其他频道 | Astra | ✅ 正常 | 1 | 1920x1080 | 公网 | https://server.gointernet.gr/live/livestream.m3u8 |
-| 575 | 其他频道 | Auto TV (720p) | ✅ 正常 | 1 | 850x480 | 公网 | https://cdn4.skygo.mn/live/disk1/AutoTV/HLSv3-FTA/AutoTV.m3u8 |
-| 576 | 其他频道 | BOM Channel | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/canale6/canale6/playlist.m3u8 |
-| 577 | 其他频道 | BTB HD (720p) | ✅ 正常 | 1 | 1600x900 | 公网 | https://emisja.btb.j00r.us/iptv/session/1/live.m3u8 |
-| 578 | 其他频道 | BX1 | ✅ 正常 | 1 | 1280x720 | 公网 | https://59959724487e3.streamlock.net/stream/live/playlist.m3u8 |
-| 579 | 其他频道 | Bantan | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Popcorn/HLSv3-FTA/Popcorn.m3u8 |
-| 580 | 其他频道 | BeJoy.Kids | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.paroledivita.org/bejoy.m3u8 |
-| 581 | 其他频道 | Bella e Monella TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58d921499d3d3.streamlock.net/RadioBelllaemonellaTV/livestream/playlist.m3u8 |
-| 582 | 其他频道 | Bergamo Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://db142859fd5541b09de25d6507f1f2d3.msvdn.net/live/S17501676/oIxAsgEEA46M/playlist.m3u8?DVR |
-| 583 | 其他频道 | Bialogardzka Telewizja Kablowa (1080p) | ✅ 正常 | 1 | 800x450 | 公网 | https://bsmbialogard.pl/live/index.m3u8 |
-| 584 | 其他频道 | Bloomberg TV Mongolia HD (720p) | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/BloombergMon/HLSv3-FTA/BloombergMon.m3u8 |
-| 585 | 其他频道 | Budapest Európa TV | ✅ 正常 | 1 | 720x576 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/bpetv.sdp/playlist.m3u8 |
-| 586 | 其他频道 | C1 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/C1/HLSv3-FTA/C1.m3u8 |
-| 587 | 其他频道 | CMC TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.cmctv.hr:49998/cmc/live.m3u8 |
-| 588 | 其他频道 | CNA 亚洲新闻台 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live1.mediadesk.al/cnatvlive.m3u8 |
-| 589 | 其他频道 | Cafe Tv 24 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://srvx1.selftv.video/cafe/live/playlist.m3u8 |
-| 590 | 其他频道 | Canal 1 | ✅ 正常 | 1 | 1280x720 | 公网 | https://vid.canal1cr.com:3424/multi_live/play_720.m3u8 |
-| 591 | 其他频道 | Canal Once | ✅ 正常 | 1 | 1920x1080 | 公网 | https://vivo.canaloncelive.tv/secureoncedos/oncedigital/playlist.m3u8 |
-| 592 | 其他频道 | Canale 10 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nrvideo1.newradio.it:1936/desxcerbht/desxcerbht/playlist.m3u8 |
-| 593 | 其他频道 | Canale 21 Extra | ✅ 正常 | 1 | 640x360 | 公网 | https://ch21extra-cdn.encoders.immergo.tv/master.m3u8 |
-| 594 | 其他频道 | Casa Sanremo Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://router.xdevel.com/video0s975911-633/stream/playlist_dvr.m3u8 |
-| 595 | 其他频道 | China Travel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8 |
-| 596 | 其他频道 | Cittaceleste Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://sportitaliaamd.akamaized.net/live/Cittaceleste/hls/A990687F506536598442FC5CD12C97CB78873FBA/index.m3u8 |
-| 597 | 其他频道 | CityTV (Belváros Lipótváros) | ✅ 正常 | 1 | 720x576 | 公网 | https://citytv.hu/playlist.m3u8 |
-| 598 | 其他频道 | DTV Ⓖ | ✅ 正常 | 1 | 1280x720 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/livestream002.sdp/playlist.m3u8 |
-| 599 | 其他频道 | Di.Tv 80 | ✅ 正常 | 1 | 720x576 | 公网 | https://5f22d76e220e1.streamlock.net/ditv80/ditv80/playlist.m3u8 |
-| 600 | 其他频道 | Enjoy Television | ✅ 正常 | 1 | 1280x720 | 公网 | https://str27.fluid.stream/EnjoyTelevision/livestream/playlist.m3u8 |
-| 601 | 其他频道 | Estrella TV | ✅ 正常 | 2 | 1920x1080 | 公网 | https://estrellatv-oando.amagi.tv/playlistR1080p.m3u8 |
-| 602 | 其他频道 | Euro Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/eurotv/eurotv/playlist.m3u8 |
-| 603 | 其他频道 | FehérvárTV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE046.sdp/playlist.m3u8 |
-| 604 | 其他频道 | FloRacing | ✅ 正常 | 2 | 1920x1080 | 公网 | https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/1080p-cc/index.m3u8 |
-| 605 | 其他频道 | Folketinget TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8 |
-| 606 | 其他频道 | France 24 Español | ✅ 正常 | 2 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8 |
-| 607 | 其他频道 | France 24 法语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8 |
-| 608 | 其他频道 | France 24 英语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8 |
-| 609 | 其他频道 | GB News | ✅ 正常 | 1 | 640x360 | 公网 | https://rakutenaa-lightning-gbnews-rakuten-ccoa9.amagi.tv/playlist/rakutenAA-lightning-gbnews-rakuten/playlist.m3u8 |
-| 610 | 其他频道 | GO-TV Channel | ✅ 正常 | 1 | 1280x720 | 公网 | https://6zklxkbbdw9b-hls-live.mariatvcdn.it/msmotor/2f759512164fc6fe4acbed6a5648993a.sdp/playlist.m3u8 |
-| 611 | 其他频道 | Globo Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://nrvideo1.newradio.it:1936/awrgaebshj/awrgaebshj/playlist.m3u8 |
-| 612 | 其他频道 | Gnomi | ✅ 正常 | 1 | 1280x720 | 公网 | https://live.streams.ovh:8081/gnomitv/index.m3u8 |
-| 613 | 其他频道 | Graham Norton | ✅ 正常 | 2 | 1920x1080 | 公网 | https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist1080_p.m3u8 |
-| 614 | 其他频道 | Gyöngyös TV | ✅ 正常 | 1 | 720x420 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE043.sdp/playlist.m3u8 |
-| 615 | 其他频道 | Handicap TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://srv.webtvmanager.fr:3697/stream/play.m3u8 |
-| 616 | 其他频道 | History Hit | ✅ 正常 | 2 | 1920x1080 | 公网 | https://lds-timeline-rakuten.amagi.tv/1080p-cc/index.m3u8 |
-| 617 | 其他频道 | Huda TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8 |
-| 618 | 其他频道 | Hír TV | ✅ 正常 | 1 | 1440x1080 | 公网 | https://video11.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8 |
-| 619 | 其他频道 | Iraq Future Ⓢ | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8 |
-| 620 | 其他频道 | Itage TV | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8 |
-| 621 | 其他频道 | Iunior Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/iuniortv/iuniortv/playlist.m3u8 |
-| 622 | 其他频道 | Jim | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/jim/live.m3u8?src=freetv |
-| 623 | 其他频道 | Kanizsa TV | ✅ 正常 | 1 | 700x400 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/kanizsavtv.sdp/playlist.m3u8 |
-| 624 | 其他频道 | Kapos TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/broadcast004.sdp/playlist.m3u8 |
-| 625 | 其他频道 | Klasik | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnsk003.panaccess.com/local/Markiza_Klasik/index.m3u8 |
-| 626 | 其他频道 | Komáromi Televízió | ✅ 正常 | 1 | 700x400 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/HDE017.sdp/playlist.m3u8 |
-| 627 | 其他频道 | Kutonen | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/kutonen/live.m3u8?src=freetv |
-| 628 | 其他频道 | La 8 Mediterráneo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8 |
-| 629 | 其他频道 | Latina | ✅ 正常 | 1 | 1920x1080 | 公网 | https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8 |
-| 630 | 其他频道 | Libertas TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8 |
-| 631 | 其他频道 | Love Nature 4K | ✅ 正常 | 1 | 3840x2160 | 公网 | https://pb-ehs1glsha1juy.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ehs1glsha1juy/f2141f37-1f |
-| 632 | 其他频道 | MNB International | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/MNB_World/HLSv3-FTA/MNB_World.m3u8 |
-| 633 | 其他频道 | MNB Sport | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mnb.mn/hls/mnb_sport.stream.m3u8 |
-| 634 | 其他频道 | MNB Гэр бүл | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/MNB_Family/HLSv3-FTA/MNB_Family.m3u8 |
-| 635 | 其他频道 | MTV Ava | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/ava/live.m3u8?src=freetv |
-| 636 | 其他频道 | Made in BO | ✅ 正常 | 1 | 1920x1080 | 公网 | https://srvx1.selftv.video/dmchannel/live/playlist.m3u8 |
-| 637 | 其他频道 | Malchin TV | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Malchin/HLSv3-FTA/Malchin.m3u8 |
-| 638 | 其他频道 | Maria Vision | ✅ 正常 | 1 | 1920x1080 | 公网 | https://1601580044.rsc.cdn77.org/live/_jcn_/amls:CHANNEL_2/playlist.m3u8 |
-| 639 | 其他频道 | Markíza | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnsk003.panaccess.com/local/Markiza/index.m3u8 |
-| 640 | 其他频道 | Medjugorje Italia Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/medjugorjeitaliatv/medjugorjeitaliatv/playlist.m3u8 |
-| 641 | 其他频道 | Mega | ✅ 正常 | 1 | 1920x1080 | 公网 | https://unlimited2-cl-isp.dps.live/mega/mega.smil/playlist.m3u8 |
-| 642 | 其他频道 | Moldova 1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://v0.trm.md/static/streaming-playlists/hls/9b79338b-1870-4cd7-91d4-0f6ce5cac7ca/master.m3u8 |
-| 643 | 其他频道 | Moldova 2 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://v0.trm.md/static/streaming-playlists/hls/d5fafab0-9c37-4746-9e7a-b2d6c0427015/master.m3u8 |
-| 644 | 其他频道 | MonacoInfo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://webtv.monacoinfo.com/live/prod/index.m3u8 |
-| 645 | 其他频道 | Mongolia Music | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Khugjim/HLSv3-FTA/Khugjim.m3u8 |
-| 646 | 其他频道 | Mongolian Plus1 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/VolumePlus/HLSv3-FTA/VolumePlus.m3u8 |
-| 647 | 其他频道 | MovieBox | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Moviebox/HLSv3-FTA/Moviebox.m3u8 |
-| 648 | 其他频道 | Mystery TV | ✅ 正常 | 2 | 1920x1080 | 公网 | https://aenetworks-mysterytv-rakuten.amagi.tv/1080p-vtt/index.m3u8 |
-| 649 | 其他频道 | México Travel TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://5ca9af4645e15.streamlock.net/mexicotravel/videomexicotravel/playlist.m3u8 |
-| 650 | 其他频道 | NEWS1 | ✅ 正常 | 2 | 1280x720 | 公网 | https://server1.streamssl.com/stream/news1_mid.m3u8 |
-| 651 | 其他频道 | NH Nieuws | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rrr.sz.xlcdn.com/?account=nhnieuws&file=live&type=live&service=wowza&protocol=https&output=playlist.m3u8 |
-| 652 | 其他频道 | Negocios | ✅ 正常 | 1 | 1280x720 | 公网 | https://streaming013.gestec-video.com/hls/negociostv.m3u8 |
-| 653 | 其他频道 | NewTV (1080p) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://1409502578.rsc.cdn77.org/live/stream-1/chunklist.m3u8 |
-| 654 | 其他频道 | News 24 Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tv.balkanweb.com/news24/livestream/playlist.m3u8 |
-| 655 | 其他频道 | Newsmax Balkans | ✅ 正常 | 1 | 480x270 | 公网 | https://newsmaxadria.mts-si.tv/newsmaxadria/index.m3u8 |
-| 656 | 其他频道 | Nour Al Koddas | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8 |
-| 657 | 其他频道 | Nour Al Sharq | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8 |
-| 658 | 其他频道 | NourSAT | ✅ 正常 | 1 | 1024x576 | 公网 | https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8 |
-| 659 | 其他频道 | Nuova TV Nazionale | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream4.xdevel.com/video0s975955-782/stream/playlist.m3u8 |
-| 660 | 其他频道 | När-TV Ⓢ | ✅ 正常 | 1 | 640x360 | 公网 | https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8 |
-| 661 | 其他频道 | OcioNews TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.ocionews.com/ocionews/index.m3u8 |
-| 662 | 其他频道 | Onda Tv Sicilia | ✅ 正常 | 1 | 940x560 | 公网 | https://5926fc9c7c5b2.streamlock.net/9040/9040/playlist.m3u8 |
-| 663 | 其他频道 | One Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://onechannel.siliconweb.com/one/stream/chunks_dvr.m3u8 |
-| 664 | 其他频道 | OnniTV | ✅ 正常 | 1 | 854x480 | 公网 | https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8?organizationId=83459409&suiteItemId=83459780 |
-| 665 | 其他频道 | Ora News | ✅ 正常 | 1 | 1280x720 | 公网 | https://live1.mediadesk.al/oranews.m3u8 |
-| 666 | 其他频道 | Orler Tv | ✅ 正常 | 1 | 720x410 | 公网 | https://w1.mediastreaming.it/orlertv/livestream/playlist.m3u8 |
-| 667 | 其他频道 | Oroszlányi Városi Televízió | ✅ 正常 | 1 | 1280x720 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/broadcast002.sdp/playlist.m3u8 |
-| 668 | 其他频道 | Pac-12 Insider | ✅ 正常 | 2 | 1920x1080 | 公网 | https://pac12-firetv.amagi.tv/1080p-en-cc/index.m3u8 |
-| 669 | 其他频道 | Padre Pio Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8 |
-| 670 | 其他频道 | Parole di Vita | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.paroledivita.org/paroledivita.m3u8 |
-| 671 | 其他频道 | Peer TV Südtirol | ✅ 正常 | 1 | 1920x1080 | 公网 | https://iptv.peer.biz/live/peertv.m3u8 |
-| 672 | 其他频道 | Peer Tv Alto Adige | ✅ 正常 | 1 | 1920x1080 | 公网 | https://iptv.peer.biz/live/peertv-it.m3u8 |
-| 673 | 其他频道 | Pella | ✅ 正常 | 1 | 1280x720 | 公网 | https://video.streams.ovh:1936/pellatv/pellatv/playlist.m3u8 |
-| 674 | 其他频道 | Pet Club TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://petclub-samsungaus.amagi.tv/playlist1080p.m3u8 |
-| 675 | 其他频道 | Praha TV | ✅ 正常 | 1 | 640x360 | 公网 | https://1977134029.rsc.cdn77.org/1977134029/index.m3u8 |
-| 676 | 其他频道 | Prima Tv Napoli | ✅ 正常 | 1 | 1280x720 | 公网 | https://57068da1deb21.streamlock.net/primatvnapoli/primatvnapoli/playlist.m3u8 |
-| 677 | 其他频道 | PrimaFREE | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/primafree/primafree/playlist.m3u8 |
-| 678 | 其他频道 | Primocanale | ✅ 正常 | 1 | 1920x1080 | 公网 | https://msh0203.stream.seeweb.it/live/flv:stream2.sdp/playlist.m3u8 |
-| 679 | 其他频道 | Qello Concerts | ✅ 正常 | 2 | 640x360 | 公网 | https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8 |
-| 680 | 其他频道 | RIK Sat | ✅ 正常 | 1 | 1280x720 | 公网 | https://l3.cloudskep.com/cybcsat/abr/playlist.m3u8 |
-| 681 | 其他频道 | RT Documentary | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rt-rtd.rttv.com/live/rtdoc/playlist_4500Kb.m3u8 |
-| 682 | 其他频道 | RTL 102.5 + Plus | ✅ 正常 | 1 | 1920x1080 | 公网 | https://streamcdng14-dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S82929343/cAcsSu4Wecc5/chunklist_b5256000.m3u8 |
-| 683 | 其他频道 | RTL Télé Lëtzebuerg | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live-edge.rtl.lu/channel1/smil:channel1/playlist.m3u8 |
-| 684 | 其他频道 | RTN Napoli | ✅ 正常 | 1 | 1280x720 | 公网 | https://rst2.saiuzwebnetwork.it:8081/saiuz-2/index.m3u8 |
-| 685 | 其他频道 | RTV BN | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream2.rtvbn.tv:8080/live_1935/bnstream/index.m3u8 |
-| 686 | 其他频道 | RTV HB Ⓢ | ✅ 正常 | 1 | 436x240 | 公网 | https://prd-hometv-live-open.spectar.tv/ERO_1_083/playlist.m3u8 |
-| 687 | 其他频道 | Radio Arancia TV | ✅ 正常 | 1 | 1440x810 | 公网 | https://stream3.xdevel.com/video0s975447-164/stream/playlist.m3u8 |
-| 688 | 其他频道 | Radio Birikina Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvd-bk.fluid.stream/RadioBirikinaTV/livestream/chunklist_w84398277.m3u8 |
-| 689 | 其他频道 | Radio Delta 1 TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream6.xdevel.com/video0s976486-1271/stream/playlist.m3u8 |
-| 690 | 其他频道 | Radio Ibiza | ✅ 正常 | 1 | 1280x720 | 公网 | https://str48.fluid.stream/RadioIbizaTV/livestream/playlist.m3u8 |
-| 691 | 其他频道 | Radio Juke Box TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://5926fc9c7c5b2.streamlock.net/9108/9108/playlist.m3u8 |
-| 692 | 其他频道 | Radio Kiss Kiss Italia TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/KKTV01/livestream/playlist.m3u8 |
-| 693 | 其他频道 | Radio Kiss Kiss Napoli TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/KKTVNapoli/livestream/playlist.m3u8 |
-| 694 | 其他频道 | Radio Monte Kronio Tv (R.M.K.) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://648026e87a75e.streamlock.net/rmktv/rmktv/playlist.m3u8 |
-| 695 | 其他频道 | Radio Norba Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://router.xdevel.com/video0s975885-462/stream/playlist_dvr.m3u8 |
-| 696 | 其他频道 | Radio Padova TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58d921499d3d3.streamlock.net/RadioPadova/livestream/playlist.m3u8 |
-| 697 | 其他频道 | Radio Piter Pan Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvd-piter.fluid.stream/RadioPiterpanTV/livestream/chunklist_w1866496033.m3u8 |
-| 698 | 其他频道 | Radio Punto Zero TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://58d921499d3d3.streamlock.net/RPZ/livestream/playlist.m3u8 |
-| 699 | 其他频道 | Radio Radiosa Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream7.zivoli.it/radiosatv/radiosatv/playlist.m3u8 |
-| 700 | 其他频道 | Radio Studio TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream10.xdevel.com/video0s978116-2477/stream/playlist.m3u8 |
-| 701 | 其他频道 | Radio Taormina TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream2.xdevel.com/video1s3-7/stream/playlist.m3u8 |
-| 702 | 其他频道 | Radio Tivù Azzurra | ✅ 正常 | 1 | 1280x720 | 公网 | https://video.azotosolutions.com:9553/radiotivuazzurralive/radiotivuazzurralive/playlist.m3u8 |
-| 703 | 其他频道 | Radio24-IlSole24OreTV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8 |
-| 704 | 其他频道 | Ran Friul | ✅ 正常 | 1 | 1280x720 | 公网 | https://load-balancer.azotosolutions.com/cdnedge34/ranfriul/playlist.m3u8 |
-| 705 | 其他频道 | Rete 55 | ✅ 正常 | 1 | 1024x576 | 公网 | https://live1.giocabet.tv/stream/6/index.m3u8 |
-| 706 | 其他频道 | Rete 7 Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.ets-sistemi.it:2020/hls/rete7-live/rete7-live.m3u8 |
-| 707 | 其他频道 | Rete Biella Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://sb.top-ix.org/retebiella/streaming/playlist.m3u8 |
-| 708 | 其他频道 | Rete Oro Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5926fc9c7c5b2.streamlock.net/9094/9094/playlist.m3u8 |
-| 709 | 其他频道 | Rete Sole | ✅ 正常 | 1 | 400x224 | 公网 | https://5926fc9c7c5b2.streamlock.net/9332/9332/playlist.m3u8 |
-| 710 | 其他频道 | Rtp Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8 |
-| 711 | 其他频道 | Rttr | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5f204aff97bee.streamlock.net/RTTRlive/livestream/playlist.m3u8 |
-| 712 | 其他频道 | Sat/Sun 18:00-22:00 KST) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.koryocdn.org/sports/index.m3u8 |
-| 713 | 其他频道 | Set Tv Cilento | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream1.aswifi.it/settv/live/index.m3u8 |
-| 714 | 其他频道 | Seven Channel | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV7/HLS-FTA/TV7.m3u8 |
-| 715 | 其他频道 | Sfera TV (480p) [Not 24/7] Ⓢ | ✅ 正常 | 1 | 1024x576 | 公网 | https://stream.sferatv.pl/sferatvlive/live.m3u8 |
-| 716 | 其他频道 | Sharjah TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8 |
-| 717 | 其他频道 | Sicilia 24 Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/sicilia24/sicilia24/playlist.m3u8 |
-| 718 | 其他频道 | Sky Racing 1 | ✅ 正常 | 2 | 1280x720 | 公网 | https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8 |
-| 719 | 其他频道 | Sky Racing 2 | ✅ 正常 | 2 | 1280x720 | 公网 | https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8 |
-| 720 | 其他频道 | Smash TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.smashmalta.com/live/webplayer/livestream/1.m3u8 |
-| 721 | 其他频道 | SoloTV | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.making.cl/memfs/ee909361-73e9-4e74-8391-5f1b0b8006c2.m3u8 |
-| 722 | 其他频道 | SportsGrid | ✅ 正常 | 2 | 1920x1080 | 公网 | https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8 |
-| 723 | 其他频道 | Star | ✅ 正常 | 1 | 1920x1080 | 公网 | https://livestar.siliconweb.com/starvod/star4/star4.m3u8 |
-| 724 | 其他频道 | Star International | ✅ 正常 | 1 | 1920x1080 | 公网 | https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8 |
-| 725 | 其他频道 | Star TV | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Star/HLSv3-FTA/Star.m3u8 |
-| 726 | 其他频道 | Sundskanalen | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.sundskanalen.se/live/view/index.m3u8 |
-| 727 | 其他频道 | Super! | ✅ 正常 | 1 | 1280x720 | 公网 | https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8 |
-| 728 | 其他频道 | Syri | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.syritv.al/live/syritv/playlist.m3u8 |
-| 729 | 其他频道 | Syros TV1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://eco.streams.ovh:1936/syrostv1/syrostv1/playlist.m3u8 |
-| 730 | 其他频道 | TGS Telegiornale di Sicilia | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream9.xdevel.com/video1s975436-830/stream/playlist.m3u8 |
-| 731 | 其他频道 | TLT Molise | ✅ 正常 | 1 | 854x480 | 公网 | https://5f22d76e220e1.streamlock.net/tltmolise/tltmolise/playlist.m3u8 |
-| 732 | 其他频道 | TRT EBA Ortaokul | ✅ 正常 | 1 | 1280x720 | 公网 | https://tv-e-okul01.medya.trt.com.tr/master.m3u8 |
-| 733 | 其他频道 | TSD Tv Arezzo(Tele San Domenico) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.mariatvcdn.com/tsd/7c59373bfdb38201b9215ff86f0ce6af.sdp/playlist.m3u8 |
-| 734 | 其他频道 | TV 21 Ⓢ Ⓖ | ✅ 正常 | 1 | 640x360 | 公网 | https://t2.tvmak.com/tv/TV21MK.m3u8?QScgsh2FfM |
-| 735 | 其他频道 | TV ASTA (720p) | ✅ 正常 | 1 | 1280x720 | 公网 | https://5cce8c6f0e84c.streamlock.net/LiveCast/smil:PlayStream9.smil/playlist.m3u8 |
-| 736 | 其他频道 | TV Alsace | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvs.kasumay.international/hls/radioalsace.m3u8 |
-| 737 | 其他频道 | TV Alsace International | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvs.kasumay.international/hls/radioalsaceintl.m3u8 |
-| 738 | 其他频道 | TV BRICS 中文 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8 |
-| 739 | 其他频道 | TV Brics | ✅ 正常 | 1 | 1920x1080 | 公网 | https://chibrics.mediacdn.ru/cdn/brics/chinese/tracks-v1a1/mono.m3u8 |
-| 740 | 其他频道 | TV Cultura | ✅ 正常 | 1 | 960x540 | 公网 | https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8 |
-| 741 | 其他频道 | TV Jadran | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8 |
-| 742 | 其他频道 | TV Nova | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.agatin.hr:3727/live/tvnovalive.m3u8 |
-| 743 | 其他频道 | TV5 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV5HD/HLSv3-FTA/TV5HD.m3u8 |
-| 744 | 其他频道 | TV5 Finland | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/tv5/live.m3u8?src=freetv |
-| 745 | 其他频道 | TV7 Békéscsaba | ✅ 正常 | 1 | 640x360 | 公网 | https://stream.y5.hu/stream/stream_bekescsaba/stream.m3u8 |
-| 746 | 其他频道 | TV9 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV9HD/HLSv3-FTA/TV9HD.m3u8 |
-| 747 | 其他频道 | TVK Stella (576p) Ⓢ | ✅ 正常 | 1 | 854x480 | 公网 | https://stream.tvkstella.pl/stella/stella.m3u8 |
-| 748 | 其他频道 | TVL (TV Libera Pistoia) | ✅ 正常 | 1 | 1280x720 | 公网 | https://oj7lnw79lg82-hls-live.mariatvcdn.it/mariatvcdn/70564e1c6884c007c76f0c128d679eed.sdp/playlist.m3u8 |
-| 749 | 其他频道 | TVP Info Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash4.antik.sk/live/test_tvp_info/playlist.m3u8 |
-| 750 | 其他频道 | TVP Polonia Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash2.antik.sk/live/test_tvp_polonia/playlist.m3u8 |
-| 751 | 其他频道 | TVP World Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash2.antik.sk/live/test_tvp_world/playlist.m3u8 |
-| 752 | 其他频道 | TVR Craiova Ⓖ | ✅ 正常 | 1 | 426x240 | 公网 | https://tvr-craiova.lg.mncdn.com/tvrcraiova/smil:tvrcraiova.smil/playlist.m3u8 |
-| 753 | 其他频道 | TVR Timișoara Ⓖ | ✅ 正常 | 1 | 426x240 | 公网 | https://tvr-timisoara.lg.mncdn.com/tvrtimisoara/smil:tvrtimisoara.smil/playlist.m3u8 |
-| 754 | 其他频道 | Tcf Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream10.xdevel.com/video1s977294-1864/stream/playlist.m3u8 |
-| 755 | 其他频道 | Tele Boario | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream7.xdevel.com/video0s976425-1244/stream/playlist_dvr.m3u8 |
-| 756 | 其他频道 | Tele Bruzzano | ✅ 正常 | 1 | 1920x1080 | 公网 | https://playerssl.telemia.tv/fileadmin/hls/Telebruzzano/telebruzzano_mediachunks.m3u8 |
-| 757 | 其他频道 | Tele Club Italia | ✅ 正常 | 1 | 1920x1080 | 公网 | https://www.theclubfactory.com/streaming/index.m3u8 |
-| 758 | 其他频道 | Tele Friuli | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/playlist.m3u8 |
-| 759 | 其他频道 | Tele Ischia | ✅ 正常 | 1 | 720x576 | 公网 | https://57068da1deb21.streamlock.net/livetv/livetv/playlist.m3u8 |
-| 760 | 其他频道 | Tele Liban | ✅ 正常 | 1 | 1280x720 | 公网 | https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8 |
-| 761 | 其他频道 | Tele Mantova | ✅ 正常 | 1 | 1280x720 | 公网 | https://5ce9406b73c33.streamlock.net/TeleMantova/livestream/playlist.m3u8 |
-| 762 | 其他频道 | Tele Mia | ✅ 正常 | 1 | 1920x1080 | 公网 | https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8 |
-| 763 | 其他频道 | Tele Mistretta | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mariatvcdn.com/telemistretta/8fbcd205ada81b295ee6c211c3a80dde.sdp/playlist.m3u8 |
-| 764 | 其他频道 | Tele One | ✅ 正常 | 1 | 1920x1080 | 公网 | https://648026e87a75e.streamlock.net/teleone/teleone/playlist.m3u8 |
-| 765 | 其他频道 | Tele Radio Ercolano | ✅ 正常 | 1 | 1280x720 | 公网 | https://rst2.saiuzwebnetwork.it:8081/teleradioercolano/index.m3u8 |
-| 766 | 其他频道 | Tele Radio Pace 1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://jk3lz2bwlw79-hls-live.mariatvcdn.it/teleradiopace1/efcc8fc46cab26315ce3f5845d76008f.sdp/playlist.m3u8 |
-| 767 | 其他频道 | Tele Radio Pace 2 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://zkpywrbgdbeg-hls-live.mariatvcdn.it/teleradiopace2/254c9b5c52a73a94ef0f6169cbd05dc2.sdp/playlist.m3u8 |
-| 768 | 其他频道 | Tele Radio Pace 3 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://932y4273djv8-hls-live.mariatvcdn.it/teleradiopace3/d2274c22e9ee09eb2eda01ed0496f8f5.sdp/playlist.m3u8 |
-| 769 | 其他频道 | Tele Ritmo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ed04.top-ix.org/avtvlive/teleritmo/streaming/playlist.m3u8 |
-| 770 | 其他频道 | Tele8 Tv | ✅ 正常 | 1 | 640x360 | 公网 | https://57068da1deb21.streamlock.net/teletv8/teletv8/playlist.m3u8 |
-| 771 | 其他频道 | TeleRomaDue | ✅ 正常 | 1 | 1280x720 | 公网 | https://57068da1deb21.streamlock.net/teletibur/teletibur/playlist.m3u8 |
-| 772 | 其他频道 | Telecolore Salerno | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream10.xdevel.com/video14s975955-1911/stream/playlist.m3u8 |
-| 773 | 其他频道 | Telerama | ✅ 正常 | 1 | 720x576 | 公网 | https://58d921499d3d3.streamlock.net/TeleRama/livestream/playlist.m3u8 |
-| 774 | 其他频道 | Telestar1 | ✅ 正常 | 1 | 640x360 | 公网 | https://dvb.tennet.ro/mobile_tv/telestar.m3u8 |
-| 775 | 其他频道 | Teleticino | ✅ 正常 | 1 | 1280x720 | 公网 | https://vstream-cdn.ch/hls/teleticino_720p/index.m3u8 |
-| 776 | 其他频道 | Televisión Canaria Ⓨ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8 |
-| 777 | 其他频道 | Telewizja Regionalna Zary Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvregfull.mailfull.pl/tvregfull/memfs/e64b3e05-649c-4939-9ff6-584e79285ccd_output_0.m3u8 |
-| 778 | 其他频道 | The First | ✅ 正常 | 1 | 426x240 | 公网 | https://thefirst-oando.amagi.tv/playlist.m3u8 |
-| 779 | 其他频道 | Totalmusic Concerts | ✅ 正常 | 2 | 1920x1080 | 公网 | https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8 |
-| 780 | 其他频道 | Trace Sport Stars | ✅ 正常 | 2 | 1920x1080 | 公网 | https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8 |
-| 781 | 其他频道 | Tv Prato | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mariatvcdn.com/tvprato/2db0dd5674586686a867ec52c3aa8e06.sdp/mono.m3u8 |
-| 782 | 其他频道 | UlZii | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/UlziiTV/HLSv3-FTA/UlziiTV.m3u8 |
-| 783 | 其他频道 | UniNettuno University TV Ⓖ | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream6-rai-it.akamaized.net/live/uninettuno/playlist.m3u8 |
-| 784 | 其他频道 | Uno4 Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn.uno4.it/index.m3u8 |
-| 785 | 其他频道 | Video Calabria | ✅ 正常 | 1 | 1024x576 | 公网 | https://a8a02dd9a49a4fc9810743615c65ab73.msvdn.net/live/S76734991/i6NeNqLYaspb/playlist.m3u8 |
-| 786 | 其他频道 | Videonovara | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ed04.top-ix.org/avtvlive/videonovara/streaming/playlist.m3u8 |
-| 787 | 其他频道 | Vocea Basarabiei | ✅ 正常 | 1 | 1920x1080 | 公网 | https://media.voceabasarabiei.md/vocea/bitrate_1080p.m3u8 |
-| 788 | 其他频道 | W Polsce PL (720p) | ✅ 正常 | 1 | 1280x720 | 公网 | https://str.onnetwork.tv/hls/onnet-358726_hi/index.m3u8 |
-| 789 | 其他频道 | WildEarth | ✅ 正常 | 1 | 1920x1080 | 公网 | https://wildearth-plex.amagi.tv/masterR1080p.m3u8 |
-| 790 | 其他频道 | World of Freesports | ✅ 正常 | 2 | 1920x1080 | 公网 | https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/1080p-en/index.m3u8 |
-| 791 | 其他频道 | Zalaegerszeg TV | ✅ 正常 | 1 | 720x480 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8 |
-| 792 | 其他频道 | beIN Sports Xtra | ✅ 正常 | 2 | 1920x1080 | 公网 | https://bein-xtra-bein.amagi.tv/playlistR1080p.m3u8 |
-| 793 | 其他频道 | inter TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://streamtv.intervenhosting.net:3439/hybrid/play.m3u8 |
-| 794 | 其他频道 | Óčko Expres Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist.m3u8 |
-| 795 | 其他频道 | Óčko Star Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist.m3u8 |
-| 796 | 其他频道 | Óčko Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist.m3u8 |
-| 797 | 其他频道 | Министерство Идей | ✅ 正常 | 1 | 720x576 | 公网 | https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8 |
-| 798 | 其他频道 | Наша ТВ | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.nasatv.com.mk/hls/nasatv_live.m3u8 |
-| 799 | 其他频道 | СТВ | ✅ 正常 | 1 | 1280x720 | 公网 | https://ctv.dc.beltelecom.by/ctv/ctv.stream/playlist.m3u8 |
-| 800 | 其他频道 | ערוץ 14 | ✅ 正常 | 1 | 960x540 | 公网 | https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8 |
-| 801 | 其他频道 | 【内网】Bloomberg TV Asia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-asia.m3u8 |
-| 802 | 其他频道 | 【内网】Bloomberg TV Europe | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-europe.m3u8 |
-| 803 | 其他频道 | 【内网】Bloomberg TV US | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-us.m3u8 |
-| 804 | 其他频道 | 【内网】CETV1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287154 |
-| 805 | 其他频道 | 【内网】CETV2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287211 |
-| 806 | 其他频道 | 【内网】CETV4 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287339 |
-| 807 | 其他频道 | 【内网】CNA | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/asian-live-cna |
-| 808 | 其他频道 | 【内网】Documentary+ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-documentary.m3u8 |
-| 809 | 其他频道 | 【内网】FashionTV Paris L'Original | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-fashiontv-paris-l-original.m3u8 |
-| 810 | 其他频道 | 【内网】France 24 Français | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/asian-live-france24-fr |
-| 811 | 其他频道 | 【内网】Gusto TV | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-gusto-tv.m3u8 |
-| 812 | 其他频道 | 【内网】InTravel | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-intravel.m3u8 |
-| 813 | 其他频道 | 【内网】Mediaset Italia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-mediaset-italia.m3u8 |
-| 814 | 其他频道 | 【内网】MovieSphere | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-moviesphere.m3u8 |
-| 815 | 其他频道 | 【内网】NASA+ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-nasa.m3u8 |
-| 816 | 其他频道 | 【内网】NHK World | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/asian-live-nhk-world.m3u8 |
-| 817 | 其他频道 | 【内网】Rai Italia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-rai-italia.m3u8 |
-| 818 | 其他频道 | 【内网】Rai World Premium | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-rai-world-premium.m3u8 |
-| 819 | 其他频道 | 【内网】Thai PBS | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-thai-pbs.m3u8 |
-| 820 | 其他频道 | 【内网】Wipeout Xtra | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-wipeout-xtra.m3u8 |
-| 821 | 其他频道 | 【内网】YTN News | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/asian-live-ytn.m3u8 |
-| 822 | 其他频道 | 【内网】[超清] Joshua_Punkhead · 全日本锦标赛 女单短节目 纯净流 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-935042.m3u8 |
-| 823 | 其他频道 | 【内网】[超清] 大勇财经 · 金融护盘！科技下跌！能止跌吗？？？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1963659477.m3u8 |
-| 824 | 其他频道 | 【内网】[超清] 央视频 · 新闻正在直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21623527.m3u8 |
-| 825 | 其他频道 | 【内网】[超清] 无畏契约赛事 · 恭喜IRON获得2026无畏契约解说主持杯冠军！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-22908869.m3u8 |
-| 826 | 其他频道 | 【内网】[超清] 昕财说 · A股冲高回落，下午能拉回来吗？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1840176703.m3u8 |
-| 827 | 其他频道 | 【内网】[超清] 游资混江龙 · 紧急加播！加仓还是跑路？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-30441956.m3u8 |
-| 828 | 其他频道 | 【内网】[超清] 第五人格赛事 · 【重播】2026高校推演盛会决赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-6650029.m3u8 |
-| 829 | 其他频道 | 【内网】[超清] 老王叨笔叨 · 聊聊天呀 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-4258994.m3u8 |
-| 830 | 其他频道 | 【内网】[超清] 老蒋巨靠谱 · 用AI一周极限学习 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21587367.m3u8 |
-| 831 | 其他频道 | 【内网】[超清] 财经导师大将之风 · 每日实时梳理与重点关注 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-31281208.m3u8 |
-| 832 | 其他频道 | 【内网】[超清] 财经彭教主 · 来了！大盘关键变盘点！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1708078286.m3u8 |
-| 833 | 其他频道 | 【内网】[高清] 哔哩哔哩王者荣耀赛事 · 30日14点直播 KPL常规赛第一周 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21144080.m3u8 |
-| 834 | 其他频道 | 【内网】─「 橙記 最人气港剧间 」─ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/douyu-4549169 |
-| 835 | 其他频道 | 【内网】信宜风光 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-3710-1629.m3u8 |
-| 836 | 其他频道 | 【内网】天津教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tianjin-education.m3u8 |
-| 837 | 其他频道 | 【内网】安徽农业科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/anhui-nykjtv.m3u8 |
-| 838 | 其他频道 | 【内网】山东教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/609154353 |
-| 839 | 其他频道 | 【内网】江苏教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-666.m3u8 |
-| 840 | 其他频道 | 【内网】浙江教科影视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cztv-104.m3u8 |
-| 841 | 其他频道 | 【内网】湖北教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hbtv-437.m3u8 |
-| 842 | 其他频道 | 【内网】珠海金湾 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-3819-2756.m3u8 |
-| 843 | 其他频道 | 【内网】珠海金湾二 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-4024-2756.m3u8 |
-| 844 | 其他频道 | 【内网】甘肃科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gansu-5.m3u8 |
-| 845 | 其他频道 | 【内网】电影频道云影院 · 直播丨𝐂𝐂𝐓𝐕𝟔电影频道🎬 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/douyinfilm-232551178364 |
-| 846 | 其他频道 | 【内网】贵州科教健康 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/gzstv-science-health.m3u8 |
-| 847 | 其他频道 | 【内网】青岛教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/qingdao-5.m3u8 |
-| 848 | 其他频道 | 【内网】黑龙江农业科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/heilongjiang-hljgg_hd.m3u8 |
-| 849 | 其他频道 | ショップチャンネル | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream3.shopch.jp/HLS/master.m3u8 |
-| 850 | 其他频道 | 南京教育科技 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive.nbs.cn/hls/18f88094-0532-427e-8933-e29a481942a0/index.m3u8 |
-| 851 | 其他频道 | 洛阳科教 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.lytv.com.cn/live/LYTV2.m3u8 |
-| 852 | 央视频道 | CCTV-16 奥林匹克 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
-| 853 | 港澳台频道 | 凤凰卫视中文台 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
-| 854 | 港澳台频道 | 无线新闻台 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
-| 855 | 港澳台频道 | 港台电视31 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
-| 856 | 港澳台频道 | 港台电视32 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
-| 857 | 广东频道 | 广东经济科教 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 458 | 体育频道 | 【内网】FloRacing | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-floracing.m3u8 |
+| 459 | 体育频道 | 【内网】MTRSPT1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-mtrspt1.m3u8 |
+| 460 | 体育频道 | 【内网】World Poker Tour | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cp-3ed6edb30b52d39f.m3u8 |
+| 461 | 体育频道 | 【内网】体坛名栏汇 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/629943305 |
+| 462 | 体育频道 | 【内网】四海钓鱼 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/637444975 |
+| 463 | 体育频道 | 【内网】天津体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tianjin-sports.m3u8 |
+| 464 | 体育频道 | 【内网】安徽综艺体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/anhui-zytytv.m3u8 |
+| 465 | 体育频道 | 【内网】山东体育休闲 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/iqilu-typd |
+| 466 | 体育频道 | 【内网】杭州青少体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hangzhou-youth.m3u8 |
+| 467 | 体育频道 | 【内网】武术世界 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/hntv-156 |
+| 468 | 体育频道 | 【内网】江苏体育休闲 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-665.m3u8 |
+| 469 | 体育频道 | 【内网】河北文旅体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10516510.m3u8 |
+| 470 | 体育频道 | 【内网】福建文旅体育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/fjtv-province-665248752898248704.m3u8 |
+| 471 | 体育频道 | 【内网】赛事最经典 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/646596895 |
+| 472 | 体育频道 | 【内网】陕西体育休闲频道 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/shaanxi-sports-leisure.m3u8 |
+| 473 | 少儿动画 | Kartoon Channel | ✅ 正常 | 1 | 640x360 | 公网 | https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8 |
+| 474 | 少儿动画 | 【内网】优漫卡通 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-667.m3u8 |
+| 475 | 少儿动画 | 【内网】内蒙古少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/nmtv-kids.m3u8 |
+| 476 | 少儿动画 | 【内网】山东少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/iqilu-sepd |
+| 477 | 少儿动画 | 【内网】江西少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jxntv-kids.m3u8 |
+| 478 | 少儿动画 | 【内网】河北少儿科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10516511.m3u8 |
+| 479 | 少儿动画 | 【内网】浙江少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cztv-108.m3u8 |
+| 480 | 少儿动画 | 【内网】海南少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/hnntv-7 |
+| 481 | 少儿动画 | 【内网】甘肃少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gansu-4.m3u8 |
+| 482 | 少儿动画 | 【内网】福建少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/fjtv-province-665248553475870720.m3u8 |
+| 483 | 少儿动画 | 【内网】经典动画大集合 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/629942219 |
+| 484 | 少儿动画 | 【内网】金鹰卡通 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/mgtv-287.m3u8 |
+| 485 | 少儿动画 | 【内网】黑龙江少儿 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/heilongjiang-hljse_hd.m3u8 |
+| 486 | 少儿动画 | 福州少儿 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.zohi.tv/video/s10001-fztv-4/index.m3u8 |
+| 487 | 纪实景观 | 【内网】“医声传健康 科普绽风采”健康科普大赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-504t18l021f98goab48ntel0npj.m3u8 |
+| 488 | 纪实景观 | 【内网】“医声传健康 科普绽风采！”健康科普大赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-52s9glkh9pc9spqf63205m9cnh8.m3u8 |
+| 489 | 纪实景观 | 【内网】【20261225】布局60分——吴蕊 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-57nu40ke5829pt86k28oj2or8av.m3u8 |
+| 490 | 纪实景观 | 【内网】云南白马雪山自然保护区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-yunnan-baima-snow-mountain.m3u8 |
+| 491 | 纪实景观 | 【内网】保定 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605042.m3u8 |
+| 492 | 纪实景观 | 【内网】北外滩 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13973.m3u8 |
+| 493 | 纪实景观 | 【内网】唐山 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605039.m3u8 |
+| 494 | 纪实景观 | 【内网】外滩观光平台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13755.m3u8 |
+| 495 | 纪实景观 | 【内网】外白渡桥 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-13974.m3u8 |
+| 496 | 纪实景观 | 【内网】定州 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-10936263.m3u8 |
+| 497 | 纪实景观 | 【内网】廊坊 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605041.m3u8 |
+| 498 | 纪实景观 | 【内网】张家口 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605035.m3u8 |
+| 499 | 纪实景观 | 【内网】慢直播｜云赏石家庄正定古城 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-56h0mbnjsvi9v7pcmsdckvsfbpo.m3u8 |
+| 500 | 纪实景观 | 【内网】慢直播｜副中心五河交汇——北京邮储大厦（副中心）2026 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-50i9985soo091qr2sdcmaq86rso.m3u8 |
+| 501 | 纪实景观 | 【内网】慢直播｜秦皇岛阿那亚 静听潮起潮落 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-5175bgu33ab9id9v5hco8nbp506.m3u8 |
+| 502 | 纪实景观 | 【内网】成都基地 24小时 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-chengdu.m3u8 |
+| 503 | 纪实景观 | 【内网】承德 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605049.m3u8 |
+| 504 | 纪实景观 | 【内网】松江融媒慢直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/songjiang-slow-live.m3u8 |
+| 505 | 纪实景观 | 【内网】江苏大丰麋鹿国家级自然保护区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/ipanda-jiangsu-dafeng-milu.m3u8 |
+| 506 | 纪实景观 | 【内网】沧州 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605043.m3u8 |
+| 507 | 纪实景观 | 【内网】熊猫频道01高清 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/609158151 |
+| 508 | 纪实景观 | 【内网】熊猫频道1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608933610 |
+| 509 | 纪实景观 | 【内网】熊猫频道2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608933640 |
+| 510 | 纪实景观 | 【内网】熊猫频道3 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608934619 |
+| 511 | 纪实景观 | 【内网】熊猫频道4 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/608934721 |
+| 512 | 纪实景观 | 【内网】生活频道精彩节目陪你度过每一天！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/beijing-live-6-50o0kdlqgl89ir9reskt2gfjnqd.m3u8 |
+| 513 | 纪实景观 | 【内网】石家庄 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605050.m3u8 |
+| 514 | 纪实景观 | 【内网】秦皇岛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605037.m3u8 |
+| 515 | 纪实景观 | 【内网】衡水 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605044.m3u8 |
+| 516 | 纪实景观 | 【内网】邢台 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605045.m3u8 |
+| 517 | 纪实景观 | 【内网】邯郸 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605046.m3u8 |
+| 518 | 纪实景观 | 【内网】陆家嘴 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-15989.m3u8 |
+| 519 | 纪实景观 | 【内网】雄安新区 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/hebtv-11605048.m3u8 |
+| 520 | 纪实景观 | 【内网】魔都眼景观 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/kankanews-scenic-12835.m3u8 |
+| 521 | 纪实景观 | 三汊河 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/e01482be-9a78-4c14-a76a-250f733fd993/index.m3u8 |
+| 522 | 纪实景观 | 五四广场 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/aqdwsgc2022/manifest.m3u8 |
+| 523 | 纪实景观 | 五马渡 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive1.nbs.cn/hls/019fe26e-5595-4330-a3be-df72d5e01e6b/index.m3u8 |
+| 524 | 纪实景观 | 北极阁 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/157b42cc-93a7-42aa-89e7-0a07452ad4c3/index.m3u8 |
+| 525 | 纪实景观 | 南京南站 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/ed208474-9d66-48d1-adfe-55f0d783915c/index.m3u8 |
+| 526 | 纪实景观 | 南京眼 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/2496cb32-fa2a-469b-bfd7-2d1991d671d5/index.m3u8 |
+| 527 | 纪实景观 | 奥帆中心 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/aqdafzx2022/manifest.m3u8 |
+| 528 | 纪实景观 | 快速路大润发方向 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt1/manifest.m3u8 |
+| 529 | 纪实景观 | 成都·一号别墅A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao09_2/index.m3u8 |
+| 530 | 纪实景观 | 成都·一号别墅B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao10_2/index.m3u8 |
+| 531 | 纪实景观 | 成都·成年园A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao01_2/index.m3u8 |
+| 532 | 纪实景观 | 成都·成年园B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao02_2/index.m3u8 |
+| 533 | 纪实景观 | 成都·母子园A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao07_2/index.m3u8 |
+| 534 | 纪实景观 | 成都·母子园B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao08_2/index.m3u8 |
+| 535 | 纪实景观 | 石臼湖 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive1.nbs.cn/hls/2a317dc5-f482-48ce-8bad-20a0b33926a3/index.m3u8 |
+| 536 | 纪实景观 | 石象路 | ✅ 正常 | 1 | 1280x720 | 公网 | https://yunlive.nbs.cn/live/mzb_sxl_1/playlist.m3u8 |
+| 537 | 纪实景观 | 紫金山 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/aff6d607-073a-4b4b-ab42-2f65f2b9ac4c/index.m3u8 |
+| 538 | 纪实景观 | 胶宁高架福州路口 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt3/manifest.m3u8 |
+| 539 | 纪实景观 | 胶宁高架银川西路口 | ✅ 正常 | 1 | 1280x720 | 公网 | https://video10.qtv.com.cn/sxt2/manifest.m3u8 |
+| 540 | 纪实景观 | 都江堰·优悠 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao15_2/index.m3u8 |
+| 541 | 纪实景观 | 都江堰·吉福A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao11_2/index.m3u8 |
+| 542 | 纪实景观 | 都江堰·吉福B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao18_2/index.m3u8 |
+| 543 | 纪实景观 | 都江堰·新乔 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao13_2/index.m3u8 |
+| 544 | 纪实景观 | 都江堰·春野、秋野 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao20_2/index.m3u8 |
+| 545 | 纪实景观 | 都江堰·瑞喜、乔怡A | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao12_2/index.m3u8 |
+| 546 | 纪实景观 | 都江堰·瑞喜、乔怡B | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao16_2/index.m3u8 |
+| 547 | 纪实景观 | 都江堰·青灵 | ✅ 正常 | 1 | 1280x720 | 公网 | https://gcwbndali.v.myalicdn.com/gcwbnd/xiongmao14_2/index.m3u8 |
+| 548 | 纪实景观 | 长江大桥 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://nklive2.nbs.cn/hls/292e69b9-9ca1-4908-bba0-32438dd7c464/index.m3u8 |
+| 549 | 纪实景观 | 音乐台 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive1.nbs.cn/hls/3c38d3ba-ee74-4b93-933c-da8e1e5418fa/index.m3u8 |
+| 550 | 纪实景观 | 鱼嘴 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/509207c4-e2b1-43f0-b8f0-f04d0f584ed8/index.m3u8 |
+| 551 | 纪实景观 | 鼓楼广场 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive2.nbs.cn/hls/82df63bc-e231-4b84-a277-30f603dd44ca/index.m3u8 |
+| 552 | 其他频道 | +Perfil | ✅ 正常 | 1 | 854x480 | 公网 | https://unlimited1-us.dps.live/perfiltv/perfiltv.smil/perfiltv/livestream2/chunks.m3u8 |
+| 553 | 其他频道 | 12 Tv Parma | ✅ 正常 | 1 | 960x540 | 公网 | https://5929b138b139d.streamlock.net/12TVParma/livestream/playlist.m3u8 |
+| 554 | 其他频道 | 16TV | ✅ 正常 | 1 | 640x360 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8 |
+| 555 | 其他频道 | ABN China | ✅ 正常 | 1 | 640x360 | 公网 | https://mediaserver.abnvideos.com/streams/abnchina.m3u8 |
+| 556 | 其他频道 | AM Terni Television | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream9.xdevel.com/video0s976364-1176/stream/playlist.m3u8 |
+| 557 | 其他频道 | Advocate Broadcasting Network | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_045/Stream/playlist.m3u8 |
+| 558 | 其他频道 | Aghapy TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8 |
+| 559 | 其他频道 | Al Arabiya Business | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8 |
+| 560 | 其他频道 | Al Rayyan | ✅ 正常 | 1 | 640x360 | 公网 | https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8 |
+| 561 | 其他频道 | Al Rayyan Old TV | ✅ 正常 | 1 | 640x360 | 公网 | https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8 |
+| 562 | 其他频道 | Al Wousta | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8 |
+| 563 | 其他频道 | Alabbassia TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.alabbassia.com/live/alabbassia/index.m3u8 |
+| 564 | 其他频道 | AlbKanale Music TV Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://albportal.net/albkanalemusic.m3u8 |
+| 565 | 其他频道 | Alert | ✅ 正常 | 1 | 1024x576 | 公网 | https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8 |
+| 566 | 其他频道 | Alfa Ⓢ | ✅ 正常 | 1 | 1024x576 | 公网 | https://irrtv2.digitacdn.net/live/ott/irrtv/playlist.m3u8?organizationId=229401409&suiteItemId=230439940 |
+| 567 | 其他频道 | Aliman TV | ✅ 正常 | 1 | 320x256 | 公网 | https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8 |
+| 568 | 其他频道 | Alpauno | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/alpaunotv/alpaunotv/playlist.m3u8 |
+| 569 | 其他频道 | Angel TV Chinese (720p) | ✅ 正常 | 1 | 1280x720 | 公网 | https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8 |
+| 570 | 其他频道 | Antena 3 CNN | ✅ 正常 | 1 | 640x360 | 公网 | https://live3vox.antenaplay.ro/a3free/a3free.m3u8 |
+| 571 | 其他频道 | Antenna 2 Bergamo | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/Antenna2/livestream/playlist.m3u8 |
+| 572 | 其他频道 | Arirang | ✅ 正常 | 2 | 640x360 | 公网 | https://amdlive-ch01-g-ctnd-com.akamaized.net/arirang_1gch/smil:arirang_1gch.smil/playlist.m3u8 |
+| 573 | 其他频道 | Aristanis SuperTv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://video2.azotosolutions.com:1936/supertvoristano/supertvoristano/playlist.m3u8 |
+| 574 | 其他频道 | Arte Network Orler | ✅ 正常 | 1 | 1280x720 | 公网 | https://tsw.streamingwebtv24.it:1936/artenetwork/artenetwork/playlist.m3u8 |
+| 575 | 其他频道 | AsianBox | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/AsianBOX/HLSv3-FTA/AsianBOX.m3u8 |
+| 576 | 其他频道 | Astra | ✅ 正常 | 1 | 1920x1080 | 公网 | https://server.gointernet.gr/live/livestream.m3u8 |
+| 577 | 其他频道 | Auto TV (720p) | ✅ 正常 | 1 | 850x480 | 公网 | https://cdn4.skygo.mn/live/disk1/AutoTV/HLSv3-FTA/AutoTV.m3u8 |
+| 578 | 其他频道 | BOM Channel | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/canale6/canale6/playlist.m3u8 |
+| 579 | 其他频道 | BRTV Kaku Childrens Channel (1080p) | ✅ 正常 | 1 | 720x576 | 公网 | http://221.120.140.115:8000/play/a01f |
+| 580 | 其他频道 | BTB HD (720p) | ✅ 正常 | 1 | 1600x900 | 公网 | https://emisja.btb.j00r.us/iptv/session/1/live.m3u8 |
+| 581 | 其他频道 | BX1 | ✅ 正常 | 1 | 1280x720 | 公网 | https://59959724487e3.streamlock.net/stream/live/playlist.m3u8 |
+| 582 | 其他频道 | Bantan | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Popcorn/HLSv3-FTA/Popcorn.m3u8 |
+| 583 | 其他频道 | BeJoy.Kids | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.paroledivita.org/bejoy.m3u8 |
+| 584 | 其他频道 | Bella e Monella TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58d921499d3d3.streamlock.net/RadioBelllaemonellaTV/livestream/playlist.m3u8 |
+| 585 | 其他频道 | Bergamo Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://db142859fd5541b09de25d6507f1f2d3.msvdn.net/live/S17501676/oIxAsgEEA46M/playlist.m3u8?DVR |
+| 586 | 其他频道 | Bialogardzka Telewizja Kablowa (1080p) | ✅ 正常 | 1 | 800x450 | 公网 | https://bsmbialogard.pl/live/index.m3u8 |
+| 587 | 其他频道 | Bloomberg TV Mongolia HD (720p) | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/BloombergMon/HLSv3-FTA/BloombergMon.m3u8 |
+| 588 | 其他频道 | Budapest Európa TV | ✅ 正常 | 1 | 720x576 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/bpetv.sdp/playlist.m3u8 |
+| 589 | 其他频道 | C1 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/C1/HLSv3-FTA/C1.m3u8 |
+| 590 | 其他频道 | CMC TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.cmctv.hr:49998/cmc/live.m3u8 |
+| 591 | 其他频道 | CNA 亚洲新闻台 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live1.mediadesk.al/cnatvlive.m3u8 |
+| 592 | 其他频道 | Cafe Tv 24 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://srvx1.selftv.video/cafe/live/playlist.m3u8 |
+| 593 | 其他频道 | Canal 1 | ✅ 正常 | 1 | 1280x720 | 公网 | https://vid.canal1cr.com:3424/multi_live/play_720.m3u8 |
+| 594 | 其他频道 | Canal Once | ✅ 正常 | 1 | 1920x1080 | 公网 | https://vivo.canaloncelive.tv/secureoncedos/oncedigital/playlist.m3u8 |
+| 595 | 其他频道 | Canale 10 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nrvideo1.newradio.it:1936/desxcerbht/desxcerbht/playlist.m3u8 |
+| 596 | 其他频道 | Canale 21 Extra | ✅ 正常 | 1 | 640x360 | 公网 | https://ch21extra-cdn.encoders.immergo.tv/master.m3u8 |
+| 597 | 其他频道 | Casa Sanremo Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://router.xdevel.com/video0s975911-633/stream/playlist_dvr.m3u8 |
+| 598 | 其他频道 | China Travel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8 |
+| 599 | 其他频道 | Cittaceleste Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://sportitaliaamd.akamaized.net/live/Cittaceleste/hls/A990687F506536598442FC5CD12C97CB78873FBA/index.m3u8 |
+| 600 | 其他频道 | CityTV (Belváros Lipótváros) | ✅ 正常 | 1 | 720x576 | 公网 | https://citytv.hu/playlist.m3u8 |
+| 601 | 其他频道 | DTV Ⓖ | ✅ 正常 | 1 | 1280x720 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/livestream002.sdp/playlist.m3u8 |
+| 602 | 其他频道 | Di.Tv 80 | ✅ 正常 | 1 | 720x576 | 公网 | https://5f22d76e220e1.streamlock.net/ditv80/ditv80/playlist.m3u8 |
+| 603 | 其他频道 | Enjoy Television | ✅ 正常 | 1 | 1280x720 | 公网 | https://str27.fluid.stream/EnjoyTelevision/livestream/playlist.m3u8 |
+| 604 | 其他频道 | Estrella TV | ✅ 正常 | 2 | 1920x1080 | 公网 | https://estrellatv-oando.amagi.tv/playlistR1080p.m3u8 |
+| 605 | 其他频道 | Euro Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/eurotv/eurotv/playlist.m3u8 |
+| 606 | 其他频道 | FehérvárTV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE046.sdp/playlist.m3u8 |
+| 607 | 其他频道 | Folketinget TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8 |
+| 608 | 其他频道 | France 24 Español | ✅ 正常 | 2 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8 |
+| 609 | 其他频道 | France 24 法语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8 |
+| 610 | 其他频道 | France 24 英语 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8 |
+| 611 | 其他频道 | GB News | ✅ 正常 | 1 | 640x360 | 公网 | https://rakutenaa-lightning-gbnews-rakuten-ccoa9.amagi.tv/playlist/rakutenAA-lightning-gbnews-rakuten/playlist.m3u8 |
+| 612 | 其他频道 | GO-TV Channel | ✅ 正常 | 1 | 1280x720 | 公网 | https://6zklxkbbdw9b-hls-live.mariatvcdn.it/msmotor/2f759512164fc6fe4acbed6a5648993a.sdp/playlist.m3u8 |
+| 613 | 其他频道 | Globo Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://nrvideo1.newradio.it:1936/awrgaebshj/awrgaebshj/playlist.m3u8 |
+| 614 | 其他频道 | Gnomi | ✅ 正常 | 1 | 1280x720 | 公网 | https://live.streams.ovh:8081/gnomitv/index.m3u8 |
+| 615 | 其他频道 | Graham Norton | ✅ 正常 | 2 | 1920x1080 | 公网 | https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist1080_p.m3u8 |
+| 616 | 其他频道 | Gyöngyös TV | ✅ 正常 | 1 | 720x420 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE043.sdp/playlist.m3u8 |
+| 617 | 其他频道 | Handicap TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://srv.webtvmanager.fr:3697/stream/play.m3u8 |
+| 618 | 其他频道 | Hebei TV (540p) | ✅ 正常 | 1 | 960x540 | 公网 | https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8 |
+| 619 | 其他频道 | History Hit | ✅ 正常 | 2 | 1920x1080 | 公网 | https://lds-timeline-rakuten.amagi.tv/1080p-cc/index.m3u8 |
+| 620 | 其他频道 | Huda TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8 |
+| 621 | 其他频道 | Hunan Politics & Law Channel | ✅ 正常 | 1 | 1280x720 | 公网 | https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_348.m3u8?auth_key=1827562234-0-0-3a3362dd1bca568e |
+| 622 | 其他频道 | Hír TV | ✅ 正常 | 1 | 1440x1080 | 公网 | https://video11.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8 |
+| 623 | 其他频道 | Iraq Future Ⓢ | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8 |
+| 624 | 其他频道 | Itage TV | ✅ 正常 | 1 | 854x480 | 公网 | https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8 |
+| 625 | 其他频道 | Iunior Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/iuniortv/iuniortv/playlist.m3u8 |
+| 626 | 其他频道 | Jilin City Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/7e8474e6daea44ccaa5aa2300191439e/index.m3u8 |
+| 627 | 其他频道 | Jilin Lifestyle Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/0a76740c72b74fabae611845aa21e06a/index.m3u8 |
+| 628 | 其他频道 | Jilin Movie Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/906341e6f19b4c4bacdc89941eb85d12/index.m3u8 |
+| 629 | 其他频道 | Jilin Rural Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/3ffc4824dce54b92be185555923ce382/index.m3u8 |
+| 630 | 其他频道 | Jim | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/jim/live.m3u8?src=freetv |
+| 631 | 其他频道 | Kanizsa TV | ✅ 正常 | 1 | 700x400 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/kanizsavtv.sdp/playlist.m3u8 |
+| 632 | 其他频道 | Kapos TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/broadcast004.sdp/playlist.m3u8 |
+| 633 | 其他频道 | Klasik | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnsk003.panaccess.com/local/Markiza_Klasik/index.m3u8 |
+| 634 | 其他频道 | Komáromi Televízió | ✅ 正常 | 1 | 700x400 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/HDE017.sdp/playlist.m3u8 |
+| 635 | 其他频道 | Kutonen | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/kutonen/live.m3u8?src=freetv |
+| 636 | 其他频道 | La 8 Mediterráneo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8 |
+| 637 | 其他频道 | Latina | ✅ 正常 | 1 | 1920x1080 | 公网 | https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8 |
+| 638 | 其他频道 | Libertas TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8 |
+| 639 | 其他频道 | Love Nature 4K | ✅ 正常 | 1 | 3840x2160 | 公网 | https://pb-ehs1glsha1juy.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ehs1glsha1juy/f2141f37-1f |
+| 640 | 其他频道 | MNB International | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/MNB_World/HLSv3-FTA/MNB_World.m3u8 |
+| 641 | 其他频道 | MNB Sport | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mnb.mn/hls/mnb_sport.stream.m3u8 |
+| 642 | 其他频道 | MNB Гэр бүл | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/MNB_Family/HLSv3-FTA/MNB_Family.m3u8 |
+| 643 | 其他频道 | MTV Ava | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/ava/live.m3u8?src=freetv |
+| 644 | 其他频道 | Made in BO | ✅ 正常 | 1 | 1920x1080 | 公网 | https://srvx1.selftv.video/dmchannel/live/playlist.m3u8 |
+| 645 | 其他频道 | Malchin TV | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Malchin/HLSv3-FTA/Malchin.m3u8 |
+| 646 | 其他频道 | Maria Vision | ✅ 正常 | 1 | 1920x1080 | 公网 | https://1601580044.rsc.cdn77.org/live/_jcn_/amls:CHANNEL_2/playlist.m3u8 |
+| 647 | 其他频道 | Markíza | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdnsk003.panaccess.com/local/Markiza/index.m3u8 |
+| 648 | 其他频道 | Medjugorje Italia Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/medjugorjeitaliatv/medjugorjeitaliatv/playlist.m3u8 |
+| 649 | 其他频道 | Mega | ✅ 正常 | 1 | 1920x1080 | 公网 | https://unlimited2-cl-isp.dps.live/mega/mega.smil/playlist.m3u8 |
+| 650 | 其他频道 | Moldova 1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://v0.trm.md/static/streaming-playlists/hls/9b79338b-1870-4cd7-91d4-0f6ce5cac7ca/master.m3u8 |
+| 651 | 其他频道 | Moldova 2 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://v0.trm.md/static/streaming-playlists/hls/d5fafab0-9c37-4746-9e7a-b2d6c0427015/master.m3u8 |
+| 652 | 其他频道 | MonacoInfo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://webtv.monacoinfo.com/live/prod/index.m3u8 |
+| 653 | 其他频道 | Mongolia Music | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Khugjim/HLSv3-FTA/Khugjim.m3u8 |
+| 654 | 其他频道 | Mongolian Plus1 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/VolumePlus/HLSv3-FTA/VolumePlus.m3u8 |
+| 655 | 其他频道 | MovieBox | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Moviebox/HLSv3-FTA/Moviebox.m3u8 |
+| 656 | 其他频道 | Mystery TV | ✅ 正常 | 2 | 1920x1080 | 公网 | https://aenetworks-mysterytv-rakuten.amagi.tv/1080p-vtt/index.m3u8 |
+| 657 | 其他频道 | México Travel TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://5ca9af4645e15.streamlock.net/mexicotravel/videomexicotravel/playlist.m3u8 |
+| 658 | 其他频道 | NEWS1 | ✅ 正常 | 2 | 1280x720 | 公网 | https://server1.streamssl.com/stream/news1_mid.m3u8 |
+| 659 | 其他频道 | NH Nieuws | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rrr.sz.xlcdn.com/?account=nhnieuws&file=live&type=live&service=wowza&protocol=https&output=playlist.m3u8 |
+| 660 | 其他频道 | Negocios | ✅ 正常 | 1 | 1280x720 | 公网 | https://streaming013.gestec-video.com/hls/negociostv.m3u8 |
+| 661 | 其他频道 | NewTV (1080p) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://1409502578.rsc.cdn77.org/live/stream-1/chunklist.m3u8 |
+| 662 | 其他频道 | News 24 Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tv.balkanweb.com/news24/livestream/playlist.m3u8 |
+| 663 | 其他频道 | Newsmax Balkans | ✅ 正常 | 1 | 480x270 | 公网 | https://newsmaxadria.mts-si.tv/newsmaxadria/index.m3u8 |
+| 664 | 其他频道 | Nour Al Koddas | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8 |
+| 665 | 其他频道 | Nour Al Sharq | ✅ 正常 | 1 | 1920x1080 | 公网 | https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8 |
+| 666 | 其他频道 | NourSAT | ✅ 正常 | 1 | 1024x576 | 公网 | https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8 |
+| 667 | 其他频道 | Nuova TV Nazionale | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream4.xdevel.com/video0s975955-782/stream/playlist.m3u8 |
+| 668 | 其他频道 | När-TV Ⓢ | ✅ 正常 | 1 | 640x360 | 公网 | https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8 |
+| 669 | 其他频道 | OcioNews TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.ocionews.com/ocionews/index.m3u8 |
+| 670 | 其他频道 | Onda Tv Sicilia | ✅ 正常 | 1 | 940x560 | 公网 | https://5926fc9c7c5b2.streamlock.net/9040/9040/playlist.m3u8 |
+| 671 | 其他频道 | One Channel | ✅ 正常 | 1 | 1920x1080 | 公网 | https://onechannel.siliconweb.com/one/stream/chunks_dvr.m3u8 |
+| 672 | 其他频道 | OnniTV | ✅ 正常 | 1 | 854x480 | 公网 | https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8?organizationId=83459409&suiteItemId=83459780 |
+| 673 | 其他频道 | Ora News | ✅ 正常 | 1 | 1280x720 | 公网 | https://live1.mediadesk.al/oranews.m3u8 |
+| 674 | 其他频道 | Orler Tv | ✅ 正常 | 1 | 720x410 | 公网 | https://w1.mediastreaming.it/orlertv/livestream/playlist.m3u8 |
+| 675 | 其他频道 | Oroszlányi Városi Televízió | ✅ 正常 | 1 | 1280x720 | 公网 | https://cloudfront44.lexanetwork.com:1344/relay01/broadcast002.sdp/playlist.m3u8 |
+| 676 | 其他频道 | Pac-12 Insider | ✅ 正常 | 2 | 1920x1080 | 公网 | https://pac12-firetv.amagi.tv/1080p-en-cc/index.m3u8 |
+| 677 | 其他频道 | Padre Pio Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8 |
+| 678 | 其他频道 | Parole di Vita | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.paroledivita.org/paroledivita.m3u8 |
+| 679 | 其他频道 | Peer TV Südtirol | ✅ 正常 | 1 | 1920x1080 | 公网 | https://iptv.peer.biz/live/peertv.m3u8 |
+| 680 | 其他频道 | Peer Tv Alto Adige | ✅ 正常 | 1 | 1920x1080 | 公网 | https://iptv.peer.biz/live/peertv-it.m3u8 |
+| 681 | 其他频道 | Pella | ✅ 正常 | 1 | 1280x720 | 公网 | https://video.streams.ovh:1936/pellatv/pellatv/playlist.m3u8 |
+| 682 | 其他频道 | Pet Club TV | ✅ 正常 | 2 | 1920x1080 | 公网 | https://petclub-samsungaus.amagi.tv/playlist1080p.m3u8 |
+| 683 | 其他频道 | Praha TV | ✅ 正常 | 1 | 640x360 | 公网 | https://1977134029.rsc.cdn77.org/1977134029/index.m3u8 |
+| 684 | 其他频道 | Prima Tv Napoli | ✅ 正常 | 1 | 1280x720 | 公网 | https://57068da1deb21.streamlock.net/primatvnapoli/primatvnapoli/playlist.m3u8 |
+| 685 | 其他频道 | PrimaFREE | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/primafree/primafree/playlist.m3u8 |
+| 686 | 其他频道 | Primocanale | ✅ 正常 | 1 | 1920x1080 | 公网 | https://msh0203.stream.seeweb.it/live/flv:stream2.sdp/playlist.m3u8 |
+| 687 | 其他频道 | Qello Concerts | ✅ 正常 | 2 | 640x360 | 公网 | https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8 |
+| 688 | 其他频道 | RIK Sat | ✅ 正常 | 1 | 1280x720 | 公网 | https://l3.cloudskep.com/cybcsat/abr/playlist.m3u8 |
+| 689 | 其他频道 | RT Documentary | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rt-rtd.rttv.com/live/rtdoc/playlist_4500Kb.m3u8 |
+| 690 | 其他频道 | RTL 102.5 + Plus | ✅ 正常 | 1 | 1920x1080 | 公网 | https://streamcdng14-dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S82929343/cAcsSu4Wecc5/chunklist_b5256000.m3u8 |
+| 691 | 其他频道 | RTL Télé Lëtzebuerg | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live-edge.rtl.lu/channel1/smil:channel1/playlist.m3u8 |
+| 692 | 其他频道 | RTN Napoli | ✅ 正常 | 1 | 1280x720 | 公网 | https://rst2.saiuzwebnetwork.it:8081/saiuz-2/index.m3u8 |
+| 693 | 其他频道 | RTV BN | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream2.rtvbn.tv:8080/live_1935/bnstream/index.m3u8 |
+| 694 | 其他频道 | RTV HB Ⓢ | ✅ 正常 | 1 | 436x240 | 公网 | https://prd-hometv-live-open.spectar.tv/ERO_1_083/playlist.m3u8 |
+| 695 | 其他频道 | Radio Arancia TV | ✅ 正常 | 1 | 1440x810 | 公网 | https://stream3.xdevel.com/video0s975447-164/stream/playlist.m3u8 |
+| 696 | 其他频道 | Radio Birikina Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvd-bk.fluid.stream/RadioBirikinaTV/livestream/chunklist_w84398277.m3u8 |
+| 697 | 其他频道 | Radio Delta 1 TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream6.xdevel.com/video0s976486-1271/stream/playlist.m3u8 |
+| 698 | 其他频道 | Radio Ibiza | ✅ 正常 | 1 | 1280x720 | 公网 | https://str48.fluid.stream/RadioIbizaTV/livestream/playlist.m3u8 |
+| 699 | 其他频道 | Radio Juke Box TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://5926fc9c7c5b2.streamlock.net/9108/9108/playlist.m3u8 |
+| 700 | 其他频道 | Radio Kiss Kiss Italia TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/KKTV01/livestream/playlist.m3u8 |
+| 701 | 其他频道 | Radio Kiss Kiss Napoli TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58f12ffd2447a.streamlock.net/KKTVNapoli/livestream/playlist.m3u8 |
+| 702 | 其他频道 | Radio Monte Kronio Tv (R.M.K.) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://648026e87a75e.streamlock.net/rmktv/rmktv/playlist.m3u8 |
+| 703 | 其他频道 | Radio Norba Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://router.xdevel.com/video0s975885-462/stream/playlist_dvr.m3u8 |
+| 704 | 其他频道 | Radio Padova TV | ✅ 正常 | 1 | 1280x720 | 公网 | https://58d921499d3d3.streamlock.net/RadioPadova/livestream/playlist.m3u8 |
+| 705 | 其他频道 | Radio Piter Pan Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvd-piter.fluid.stream/RadioPiterpanTV/livestream/chunklist_w1866496033.m3u8 |
+| 706 | 其他频道 | Radio Punto Zero TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://58d921499d3d3.streamlock.net/RPZ/livestream/playlist.m3u8 |
+| 707 | 其他频道 | Radio Radiosa Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream7.zivoli.it/radiosatv/radiosatv/playlist.m3u8 |
+| 708 | 其他频道 | Radio Studio TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream10.xdevel.com/video0s978116-2477/stream/playlist.m3u8 |
+| 709 | 其他频道 | Radio Taormina TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream2.xdevel.com/video1s3-7/stream/playlist.m3u8 |
+| 710 | 其他频道 | Radio Tivù Azzurra | ✅ 正常 | 1 | 1280x720 | 公网 | https://video.azotosolutions.com:9553/radiotivuazzurralive/radiotivuazzurralive/playlist.m3u8 |
+| 711 | 其他频道 | Radio24-IlSole24OreTV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8 |
+| 712 | 其他频道 | Ran Friul | ✅ 正常 | 1 | 1280x720 | 公网 | https://load-balancer.azotosolutions.com/cdnedge34/ranfriul/playlist.m3u8 |
+| 713 | 其他频道 | Rete 55 | ✅ 正常 | 1 | 1024x576 | 公网 | https://live1.giocabet.tv/stream/6/index.m3u8 |
+| 714 | 其他频道 | Rete 7 Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.ets-sistemi.it:2020/hls/rete7-live/rete7-live.m3u8 |
+| 715 | 其他频道 | Rete Biella Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://sb.top-ix.org/retebiella/streaming/playlist.m3u8 |
+| 716 | 其他频道 | Rete Oro Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5926fc9c7c5b2.streamlock.net/9094/9094/playlist.m3u8 |
+| 717 | 其他频道 | Rete Sole | ✅ 正常 | 1 | 400x224 | 公网 | https://5926fc9c7c5b2.streamlock.net/9332/9332/playlist.m3u8 |
+| 718 | 其他频道 | Rtp Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8 |
+| 719 | 其他频道 | Rttr | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5f204aff97bee.streamlock.net/RTTRlive/livestream/playlist.m3u8 |
+| 720 | 其他频道 | Sat/Sun 18:00-22:00 KST) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.koryocdn.org/sports/index.m3u8 |
+| 721 | 其他频道 | Set Tv Cilento | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream1.aswifi.it/settv/live/index.m3u8 |
+| 722 | 其他频道 | Seven Channel | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV7/HLS-FTA/TV7.m3u8 |
+| 723 | 其他频道 | Sfera TV (480p) [Not 24/7] Ⓢ | ✅ 正常 | 1 | 1024x576 | 公网 | https://stream.sferatv.pl/sferatvlive/live.m3u8 |
+| 724 | 其他频道 | Sharjah TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8 |
+| 725 | 其他频道 | Sicilia 24 Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://5f22d76e220e1.streamlock.net/sicilia24/sicilia24/playlist.m3u8 |
+| 726 | 其他频道 | Sky Racing 1 | ✅ 正常 | 2 | 1280x720 | 公网 | https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8 |
+| 727 | 其他频道 | Sky Racing 2 | ✅ 正常 | 2 | 1280x720 | 公网 | https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8 |
+| 728 | 其他频道 | Smash TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.smashmalta.com/live/webplayer/livestream/1.m3u8 |
+| 729 | 其他频道 | SoloTV | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.making.cl/memfs/ee909361-73e9-4e74-8391-5f1b0b8006c2.m3u8 |
+| 730 | 其他频道 | SportsGrid | ✅ 正常 | 2 | 1920x1080 | 公网 | https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8 |
+| 731 | 其他频道 | Star | ✅ 正常 | 1 | 1920x1080 | 公网 | https://livestar.siliconweb.com/starvod/star4/star4.m3u8 |
+| 732 | 其他频道 | Star International | ✅ 正常 | 1 | 1920x1080 | 公网 | https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8 |
+| 733 | 其他频道 | Star TV | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/Star/HLSv3-FTA/Star.m3u8 |
+| 734 | 其他频道 | Sundskanalen | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.sundskanalen.se/live/view/index.m3u8 |
+| 735 | 其他频道 | Super! | ✅ 正常 | 1 | 1280x720 | 公网 | https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8 |
+| 736 | 其他频道 | Syri | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.syritv.al/live/syritv/playlist.m3u8 |
+| 737 | 其他频道 | Syros TV1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://eco.streams.ovh:1936/syrostv1/syrostv1/playlist.m3u8 |
+| 738 | 其他频道 | TGS Telegiornale di Sicilia | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream9.xdevel.com/video1s975436-830/stream/playlist.m3u8 |
+| 739 | 其他频道 | TLT Molise | ✅ 正常 | 1 | 854x480 | 公网 | https://5f22d76e220e1.streamlock.net/tltmolise/tltmolise/playlist.m3u8 |
+| 740 | 其他频道 | TRT EBA Ortaokul | ✅ 正常 | 1 | 1280x720 | 公网 | https://tv-e-okul01.medya.trt.com.tr/master.m3u8 |
+| 741 | 其他频道 | TSD Tv Arezzo(Tele San Domenico) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream.mariatvcdn.com/tsd/7c59373bfdb38201b9215ff86f0ce6af.sdp/playlist.m3u8 |
+| 742 | 其他频道 | TV 21 Ⓢ Ⓖ | ✅ 正常 | 1 | 640x360 | 公网 | https://t2.tvmak.com/tv/TV21MK.m3u8?QScgsh2FfM |
+| 743 | 其他频道 | TV ASTA (720p) | ✅ 正常 | 1 | 1280x720 | 公网 | https://5cce8c6f0e84c.streamlock.net/LiveCast/smil:PlayStream9.smil/playlist.m3u8 |
+| 744 | 其他频道 | TV Alsace | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvs.kasumay.international/hls/radioalsace.m3u8 |
+| 745 | 其他频道 | TV Alsace International | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvs.kasumay.international/hls/radioalsaceintl.m3u8 |
+| 746 | 其他频道 | TV Brics | ✅ 正常 | 1 | 1920x1080 | 公网 | https://chibrics.mediacdn.ru/cdn/brics/chinese/tracks-v1a1/mono.m3u8 |
+| 747 | 其他频道 | TV Cultura | ✅ 正常 | 1 | 960x540 | 公网 | https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8 |
+| 748 | 其他频道 | TV Jadran | ✅ 正常 | 1 | 1280x720 | 公网 | https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8 |
+| 749 | 其他频道 | TV Nova | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.agatin.hr:3727/live/tvnovalive.m3u8 |
+| 750 | 其他频道 | TV5 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV5HD/HLSv3-FTA/TV5HD.m3u8 |
+| 751 | 其他频道 | TV5 Finland | ✅ 正常 | 1 | 1280x720 | 公网 | https://live-fi.tvkaista.net/tv5/live.m3u8?src=freetv |
+| 752 | 其他频道 | TV7 Békéscsaba | ✅ 正常 | 1 | 640x360 | 公网 | https://stream.y5.hu/stream/stream_bekescsaba/stream.m3u8 |
+| 753 | 其他频道 | TV9 | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/TV9HD/HLSv3-FTA/TV9HD.m3u8 |
+| 754 | 其他频道 | TVK Stella (576p) Ⓢ | ✅ 正常 | 1 | 854x480 | 公网 | https://stream.tvkstella.pl/stella/stella.m3u8 |
+| 755 | 其他频道 | TVL (TV Libera Pistoia) | ✅ 正常 | 1 | 1280x720 | 公网 | https://oj7lnw79lg82-hls-live.mariatvcdn.it/mariatvcdn/70564e1c6884c007c76f0c128d679eed.sdp/playlist.m3u8 |
+| 756 | 其他频道 | TVP Info Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash4.antik.sk/live/test_tvp_info/playlist.m3u8 |
+| 757 | 其他频道 | TVP Polonia Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash2.antik.sk/live/test_tvp_polonia/playlist.m3u8 |
+| 758 | 其他频道 | TVP World Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://dash2.antik.sk/live/test_tvp_world/playlist.m3u8 |
+| 759 | 其他频道 | TVR Craiova Ⓖ | ✅ 正常 | 1 | 426x240 | 公网 | https://tvr-craiova.lg.mncdn.com/tvrcraiova/smil:tvrcraiova.smil/playlist.m3u8 |
+| 760 | 其他频道 | TVR Timișoara Ⓖ | ✅ 正常 | 1 | 426x240 | 公网 | https://tvr-timisoara.lg.mncdn.com/tvrtimisoara/smil:tvrtimisoara.smil/playlist.m3u8 |
+| 761 | 其他频道 | Tcf Tv | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream10.xdevel.com/video1s977294-1864/stream/playlist.m3u8 |
+| 762 | 其他频道 | Tele Boario | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream7.xdevel.com/video0s976425-1244/stream/playlist_dvr.m3u8 |
+| 763 | 其他频道 | Tele Bruzzano | ✅ 正常 | 1 | 1920x1080 | 公网 | https://playerssl.telemia.tv/fileadmin/hls/Telebruzzano/telebruzzano_mediachunks.m3u8 |
+| 764 | 其他频道 | Tele Club Italia | ✅ 正常 | 1 | 1920x1080 | 公网 | https://www.theclubfactory.com/streaming/index.m3u8 |
+| 765 | 其他频道 | Tele Friuli | ✅ 正常 | 1 | 1920x1080 | 公网 | https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/playlist.m3u8 |
+| 766 | 其他频道 | Tele Ischia | ✅ 正常 | 1 | 720x576 | 公网 | https://57068da1deb21.streamlock.net/livetv/livetv/playlist.m3u8 |
+| 767 | 其他频道 | Tele Liban | ✅ 正常 | 1 | 1280x720 | 公网 | https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8 |
+| 768 | 其他频道 | Tele Mantova | ✅ 正常 | 1 | 1280x720 | 公网 | https://5ce9406b73c33.streamlock.net/TeleMantova/livestream/playlist.m3u8 |
+| 769 | 其他频道 | Tele Mia | ✅ 正常 | 1 | 1920x1080 | 公网 | https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8 |
+| 770 | 其他频道 | Tele Mistretta | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mariatvcdn.com/telemistretta/8fbcd205ada81b295ee6c211c3a80dde.sdp/playlist.m3u8 |
+| 771 | 其他频道 | Tele One | ✅ 正常 | 1 | 1920x1080 | 公网 | https://648026e87a75e.streamlock.net/teleone/teleone/playlist.m3u8 |
+| 772 | 其他频道 | Tele Radio Ercolano | ✅ 正常 | 1 | 1280x720 | 公网 | https://rst2.saiuzwebnetwork.it:8081/teleradioercolano/index.m3u8 |
+| 773 | 其他频道 | Tele Radio Pace 1 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://jk3lz2bwlw79-hls-live.mariatvcdn.it/teleradiopace1/efcc8fc46cab26315ce3f5845d76008f.sdp/playlist.m3u8 |
+| 774 | 其他频道 | Tele Radio Pace 2 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://zkpywrbgdbeg-hls-live.mariatvcdn.it/teleradiopace2/254c9b5c52a73a94ef0f6169cbd05dc2.sdp/playlist.m3u8 |
+| 775 | 其他频道 | Tele Radio Pace 3 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://932y4273djv8-hls-live.mariatvcdn.it/teleradiopace3/d2274c22e9ee09eb2eda01ed0496f8f5.sdp/playlist.m3u8 |
+| 776 | 其他频道 | Tele Ritmo | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ed04.top-ix.org/avtvlive/teleritmo/streaming/playlist.m3u8 |
+| 777 | 其他频道 | Tele8 Tv | ✅ 正常 | 1 | 640x360 | 公网 | https://57068da1deb21.streamlock.net/teletv8/teletv8/playlist.m3u8 |
+| 778 | 其他频道 | TeleRomaDue | ✅ 正常 | 1 | 1280x720 | 公网 | https://57068da1deb21.streamlock.net/teletibur/teletibur/playlist.m3u8 |
+| 779 | 其他频道 | Telecolore Salerno | ✅ 正常 | 1 | 1920x1080 | 公网 | https://stream10.xdevel.com/video14s975955-1911/stream/playlist.m3u8 |
+| 780 | 其他频道 | Telerama | ✅ 正常 | 1 | 720x576 | 公网 | https://58d921499d3d3.streamlock.net/TeleRama/livestream/playlist.m3u8 |
+| 781 | 其他频道 | Telestar1 | ✅ 正常 | 1 | 640x360 | 公网 | https://dvb.tennet.ro/mobile_tv/telestar.m3u8 |
+| 782 | 其他频道 | Teleticino | ✅ 正常 | 1 | 1280x720 | 公网 | https://vstream-cdn.ch/hls/teleticino_720p/index.m3u8 |
+| 783 | 其他频道 | Televisión Canaria Ⓨ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8 |
+| 784 | 其他频道 | Telewizja Regionalna Zary Ⓢ | ✅ 正常 | 1 | 1920x1080 | 公网 | https://tvregfull.mailfull.pl/tvregfull/memfs/e64b3e05-649c-4939-9ff6-584e79285ccd_output_0.m3u8 |
+| 785 | 其他频道 | The First | ✅ 正常 | 1 | 426x240 | 公网 | https://thefirst-oando.amagi.tv/playlist.m3u8 |
+| 786 | 其他频道 | Totalmusic Concerts | ✅ 正常 | 2 | 1920x1080 | 公网 | https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8 |
+| 787 | 其他频道 | Trace Sport Stars | ✅ 正常 | 2 | 1920x1080 | 公网 | https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8 |
+| 788 | 其他频道 | Tv Prato | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.mariatvcdn.com/tvprato/2db0dd5674586686a867ec52c3aa8e06.sdp/mono.m3u8 |
+| 789 | 其他频道 | UlZii | ✅ 正常 | 1 | 854x480 | 公网 | https://cdn4.skygo.mn/live/disk1/UlziiTV/HLSv3-FTA/UlziiTV.m3u8 |
+| 790 | 其他频道 | UniNettuno University TV Ⓖ | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream6-rai-it.akamaized.net/live/uninettuno/playlist.m3u8 |
+| 791 | 其他频道 | Uno4 Tv | ✅ 正常 | 1 | 1920x1080 | 公网 | https://cdn.uno4.it/index.m3u8 |
+| 792 | 其他频道 | Video Calabria | ✅ 正常 | 1 | 1024x576 | 公网 | https://a8a02dd9a49a4fc9810743615c65ab73.msvdn.net/live/S76734991/i6NeNqLYaspb/playlist.m3u8 |
+| 793 | 其他频道 | Videonovara | ✅ 正常 | 1 | 1920x1080 | 公网 | https://ed04.top-ix.org/avtvlive/videonovara/streaming/playlist.m3u8 |
+| 794 | 其他频道 | VoA TV China (1080p) | ✅ 正常 | 1 | 1920x1080 | 公网 | https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8 |
+| 795 | 其他频道 | Vocea Basarabiei | ✅ 正常 | 1 | 1920x1080 | 公网 | https://media.voceabasarabiei.md/vocea/bitrate_1080p.m3u8 |
+| 796 | 其他频道 | W Polsce PL (720p) | ✅ 正常 | 1 | 1280x720 | 公网 | https://str.onnetwork.tv/hls/onnet-358726_hi/index.m3u8 |
+| 797 | 其他频道 | WildEarth | ✅ 正常 | 1 | 1920x1080 | 公网 | https://wildearth-plex.amagi.tv/masterR1080p.m3u8 |
+| 798 | 其他频道 | World of Freesports | ✅ 正常 | 2 | 1920x1080 | 公网 | https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/1080p-en/index.m3u8 |
+| 799 | 其他频道 | Zalaegerszeg TV | ✅ 正常 | 1 | 720x480 | 公网 | https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8 |
+| 800 | 其他频道 | beIN Sports Xtra | ✅ 正常 | 2 | 1920x1080 | 公网 | https://bein-xtra-bein.amagi.tv/playlistR1080p.m3u8 |
+| 801 | 其他频道 | inter TV | ✅ 正常 | 1 | 1920x1080 | 公网 | https://streamtv.intervenhosting.net:3439/hybrid/play.m3u8 |
+| 802 | 其他频道 | Óčko Expres Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist.m3u8 |
+| 803 | 其他频道 | Óčko Star Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist.m3u8 |
+| 804 | 其他频道 | Óčko Ⓢ | ✅ 正常 | 1 | 720x400 | 公网 | https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist.m3u8 |
+| 805 | 其他频道 | Министерство Идей | ✅ 正常 | 1 | 720x576 | 公网 | https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8 |
+| 806 | 其他频道 | Наша ТВ | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream.nasatv.com.mk/hls/nasatv_live.m3u8 |
+| 807 | 其他频道 | СТВ | ✅ 正常 | 1 | 1280x720 | 公网 | https://ctv.dc.beltelecom.by/ctv/ctv.stream/playlist.m3u8 |
+| 808 | 其他频道 | ערוץ 14 | ✅ 正常 | 1 | 960x540 | 公网 | https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8 |
+| 809 | 其他频道 | 【内网】Bloomberg TV Asia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-asia.m3u8 |
+| 810 | 其他频道 | 【内网】Bloomberg TV Europe | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-europe.m3u8 |
+| 811 | 其他频道 | 【内网】Bloomberg TV US | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-bloomberg-tv-us.m3u8 |
+| 812 | 其他频道 | 【内网】CETV1 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287154 |
+| 813 | 其他频道 | 【内网】CETV2 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287211 |
+| 814 | 其他频道 | 【内网】CETV4 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/923287339 |
+| 815 | 其他频道 | 【内网】CNA | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/asian-live-cna |
+| 816 | 其他频道 | 【内网】Documentary+ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-documentary.m3u8 |
+| 817 | 其他频道 | 【内网】FashionTV Paris L'Original | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-fashiontv-paris-l-original.m3u8 |
+| 818 | 其他频道 | 【内网】France 24 Français | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/asian-live-france24-fr |
+| 819 | 其他频道 | 【内网】Gusto TV | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-gusto-tv.m3u8 |
+| 820 | 其他频道 | 【内网】InTravel | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-intravel.m3u8 |
+| 821 | 其他频道 | 【内网】Mediaset Italia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-mediaset-italia.m3u8 |
+| 822 | 其他频道 | 【内网】MovieSphere | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-moviesphere.m3u8 |
+| 823 | 其他频道 | 【内网】NASA+ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-nasa.m3u8 |
+| 824 | 其他频道 | 【内网】NHK World | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/asian-live-nhk-world.m3u8 |
+| 825 | 其他频道 | 【内网】Rai Italia | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-rai-italia.m3u8 |
+| 826 | 其他频道 | 【内网】Rai World Premium | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-rai-world-premium.m3u8 |
+| 827 | 其他频道 | 【内网】Thai PBS | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-thai-pbs.m3u8 |
+| 828 | 其他频道 | 【内网】Wipeout Xtra | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/overseas-wipeout-xtra.m3u8 |
+| 829 | 其他频道 | 【内网】YTN News | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/asian-live-ytn.m3u8 |
+| 830 | 其他频道 | 【内网】[超清] Joshua_Punkhead · 全日本锦标赛 女单短节目 纯净流 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-935042.m3u8 |
+| 831 | 其他频道 | 【内网】[超清] 大勇财经 · 金融护盘！科技下跌！能止跌吗？？？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1963659477.m3u8 |
+| 832 | 其他频道 | 【内网】[超清] 央视频 · 新闻正在直播 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21623527.m3u8 |
+| 833 | 其他频道 | 【内网】[超清] 无畏契约赛事 · 恭喜IRON获得2026无畏契约解说主持杯冠军！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-22908869.m3u8 |
+| 834 | 其他频道 | 【内网】[超清] 昕财说 · A股冲高回落，下午能拉回来吗？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1840176703.m3u8 |
+| 835 | 其他频道 | 【内网】[超清] 游资混江龙 · 紧急加播！加仓还是跑路？ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-30441956.m3u8 |
+| 836 | 其他频道 | 【内网】[超清] 第五人格赛事 · 【重播】2026高校推演盛会决赛 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-6650029.m3u8 |
+| 837 | 其他频道 | 【内网】[超清] 老王叨笔叨 · 聊聊天呀 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-4258994.m3u8 |
+| 838 | 其他频道 | 【内网】[超清] 老蒋巨靠谱 · 用AI一周极限学习 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21587367.m3u8 |
+| 839 | 其他频道 | 【内网】[超清] 财经导师大将之风 · 每日实时梳理与重点关注 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-31281208.m3u8 |
+| 840 | 其他频道 | 【内网】[超清] 财经彭教主 · 来了！大盘关键变盘点！ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-1708078286.m3u8 |
+| 841 | 其他频道 | 【内网】[高清] 哔哩哔哩王者荣耀赛事 · 30日14点直播 KPL常规赛第一周 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/bili-21144080.m3u8 |
+| 842 | 其他频道 | 【内网】─「 橙記 最人气港剧间 」─ | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/douyu-4549169 |
+| 843 | 其他频道 | 【内网】信宜风光 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-3710-1629.m3u8 |
+| 844 | 其他频道 | 【内网】天津教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/tianjin-education.m3u8 |
+| 845 | 其他频道 | 【内网】安徽农业科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/anhui-nykjtv.m3u8 |
+| 846 | 其他频道 | 【内网】山东教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/609154353 |
+| 847 | 其他频道 | 【内网】江苏教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/jstv-666.m3u8 |
+| 848 | 其他频道 | 【内网】浙江教科影视 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/cztv-104.m3u8 |
+| 849 | 其他频道 | 【内网】湖北教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/hbtv-437.m3u8 |
+| 850 | 其他频道 | 【内网】珠海金湾 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-3819-2756.m3u8 |
+| 851 | 其他频道 | 【内网】珠海金湾二 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gdy-4024-2756.m3u8 |
+| 852 | 其他频道 | 【内网】甘肃科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/relay/gansu-5.m3u8 |
+| 853 | 其他频道 | 【内网】电影频道云影院 · 直播丨𝐂𝐂𝐓𝐕𝟔电影频道🎬 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/douyinfilm-232551178364 |
+| 854 | 其他频道 | 【内网】贵州科教健康 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/gzstv-science-health.m3u8 |
+| 855 | 其他频道 | 【内网】青岛教育 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/qingdao-5.m3u8 |
+| 856 | 其他频道 | 【内网】黑龙江农业科教 | 🏠 内网未测 | 1 | 内网未测 | 内网 | http://192.168.3.60:1905/proxy/heilongjiang-hljgg_hd.m3u8 |
+| 857 | 其他频道 | ショップチャンネル | ✅ 正常 | 1 | 1280x720 | 公网 | https://stream3.shopch.jp/HLS/master.m3u8 |
+| 858 | 其他频道 | 南京教育科技 | ✅ 正常 | 1 | 1280x720 | 公网 | https://nklive.nbs.cn/hls/18f88094-0532-427e-8933-e29a481942a0/index.m3u8 |
+| 859 | 其他频道 | 洛阳科教 | ✅ 正常 | 1 | 1920x1080 | 公网 | https://live.lytv.com.cn/live/LYTV2.m3u8 |
+| 860 | 央视频道 | CCTV-16 奥林匹克 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 861 | 港澳台频道 | 凤凰卫视中文台 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 862 | 港澳台频道 | 凤凰卫视资讯台 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 863 | 港澳台频道 | 无线新闻台 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 864 | 港澳台频道 | 港台电视31 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 865 | 港澳台频道 | 港台电视32 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
+| 866 | 广东频道 | 广东经济科教 | ❌ 缺失 | 0 | — | — | 未找到可用源，等待下次自动补充 |
 
 ## 缺失频道
 
 - CCTV-16 奥林匹克
 - 凤凰卫视中文台
+- 凤凰卫视资讯台
 - 无线新闻台
 - 港台电视31
 - 港台电视32

@@ -26,6 +26,7 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -42,7 +43,24 @@ SOURCES = [
     ("local_all", str(ROOT / "playlist_all.m3u")),
     ("interface", INTERFACE_URL),
 ]
+# 每轮追加的公开上游候选源：只补充候选，全部照常实测，失败不影响本轮
+UPSTREAM = [
+    ("up_cn", "https://iptv-org.github.io/iptv/countries/cn.m3u"),
+    ("up_hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
+    ("up_mo", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
+    ("up_tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
+    ("up_mytvb", "https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8"),
+    ("up_freetv", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
+]
+# Free-TV 为全球大列表（2000+ 条），只保留中文相关频道，避免无关候选拖慢实测
+UPSTREAM_TARGET = re.compile(
+    r"CCTV|CGTN|央视|凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线|無綫|TVB|RTHK|港台|"
+    r"澳门|澳門|澳视|澳視|TDM|Macau|广东|廣東|珠江|广州|廣州|深圳|大湾区|大灣區|"
+    r"卫视|衛視|中国|中國|China|华语|華語", re.I)
 BRANCH = "main"
+# 实测并发数与总时长上限（分钟级卡死源不能让每日任务无限等待）
+PROBE_WORKERS = 40
+PROBE_BUDGET_SEC = 1500
 # 与本机另一台电脑同时更新导致分叉时置位：本轮只更新本地文件，不向远端推送
 PUSH_BLOCKED = False
 INTERFACE_HOST = (urllib.parse.urlparse(INTERFACE_URL).hostname or "").lower()
@@ -171,7 +189,19 @@ def http_get(url, timeout=9, max_bytes=262144, prefer_proxy=False, allow_proxy=T
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with opener.open(req, timeout=timeout) as resp:
-                data = resp.read(max_bytes)
+                # 分块读取并设总时长预算：避免个别源以极慢速度持续吐数据导致线程长期阻塞
+                chunks = []
+                got = 0
+                t_end = time.time() + timeout
+                while got < max_bytes:
+                    part = resp.read(min(65536, max_bytes - got))
+                    if not part:
+                        break
+                    chunks.append(part)
+                    got += len(part)
+                    if time.time() > t_end:
+                        break
+                data = b"".join(chunks)
                 status, headers, final_url = resp.status, dict(resp.headers), resp.geturl()
                 if status == 200 or not modes[1:] or proxy == modes[-1]:
                     return status, headers, data, final_url
@@ -357,6 +387,9 @@ def parse_m3u(text, source_tag):
 
 def canon_name(s):
     s = re.sub(r"【(内网|LAN|公网)】", "", s or "")
+    m = re.search(r"(?:RTHK|RHK)\s*3[1-5]", s, re.I) or re.search(r"港台(?:电视|電視)\s*3[1-5]", s)
+    if m:
+        return "港台电视" + re.search(r"3[1-5]", m.group(0)).group(0)
     s = re.sub(r"[\s\u3000·\-_—]+", "", s)
     return s.upper()
 
@@ -559,16 +592,23 @@ def main():
     candidates = []
     fetch_stats = {}
     lan_reachable = False
-    for tag, url in SOURCES:
+    for tag, url in SOURCES + UPSTREAM:
         try:
             if str(url).startswith("http"):
-                _, _, data, _ = http_get(url, timeout=20, max_bytes=4 * 1024 * 1024,
+                _, _, data, _ = http_get(url, timeout=20, max_bytes=8 * 1024 * 1024,
                                          prefer_proxy=("githubusercontent.com" in url))
                 text = data.decode("utf-8-sig", "replace")
             else:
                 # 本地上一版播放列表作为基线（已在更新前与远端同步），避免网络受限时丢基线
                 text = Path(url).read_text(encoding="utf-8-sig", errors="replace")
             parsed = parse_m3u(text, tag)
+            if tag == "up_freetv":
+                parsed = [it for it in parsed if UPSTREAM_TARGET.search(it["name"] + " " + it["group"])]
+            if tag.startswith("up_"):
+                # 上游频道名常带分辨率后缀，去掉以保持与本列表命名一致
+                for it in parsed:
+                    it["name"] = (re.sub(r"\s*[\(（]\d{3,4}[pPiI][\)）]\s*$", "", it["name"]).strip()
+                                  or it["name"])
             candidates.extend(parsed)
             fetch_stats[tag] = len(parsed)
             if tag == "interface":
@@ -587,13 +627,52 @@ def main():
         log("本地基线 playlist.m3u 读取为空，本轮中止，避免输出空列表")
         return 4
 
+    # 上游频道名写法与基线不一致（如 CCTV-1 / CCTV-1 综合）：按唯一前缀归并，避免重复频道
+    base_names = {}
+    for it in candidates:
+        if it["source"] in ("local", "local_all", "interface"):
+            base_names.setdefault(canon_name(it["name"]), it["name"])
+    upstream_total = 0
+    upstream_merged = 0
+    upstream_dropped = 0
+    kept = []
+    for it in candidates:
+        if it["source"] in ("local", "local_all", "interface"):
+            kept.append(it)
+            continue
+        upstream_total += 1
+        c = canon_name(it["name"])
+        if c in base_names:
+            it["name"] = base_names[c]
+            it["canon"] = c
+            upstream_merged += 1
+            kept.append(it)
+            continue
+        hits = {b for b in base_names
+                if (len(c) >= 4 and b.startswith(c)) or (len(b) >= 4 and c.startswith(b))}
+        if len(hits) == 1:
+            b = hits.pop()
+            it["name"] = base_names[b]
+            it["canon"] = b
+            upstream_merged += 1
+            kept.append(it)
+        elif hits:
+            # 与多个已有频道歧义（如“凤凰卫视”同时像中文台/资讯台）：丢弃，避免生成重复频道
+            upstream_dropped += 1
+        else:
+            it["canon"] = c
+            kept.append(it)
+    candidates = kept
+    log("上游候选 %d 条：与已有频道归并 %d 条，歧义丢弃 %d 条，新增频道 %d 条" % (
+        upstream_total, upstream_merged, upstream_dropped, upstream_total - upstream_merged - upstream_dropped))
+
     by_url = {}
     for it in candidates:
         if is_bad_url(it["url"]):
             continue
         if it["url"] not in by_url:
             it["group"] = map_group(it["group"], it["name"])
-            it["canon"] = canon_name(it["name"])
+            it.setdefault("canon", canon_name(it["name"]))
             by_url[it["url"]] = it
     lan_skipped = 0
     to_probe = []
@@ -609,27 +688,52 @@ def main():
 
     ok_items = [it for it in by_url.values() if it.get("probe", {}).get("reason") == "lan_skipped"]
     fail_reasons = collections.Counter()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=28) as ex:
-        futs = {ex.submit(probe_url, it["url"]): it for it in to_probe}
-        done = 0
-        for fut in concurrent.futures.as_completed(futs):
-            it = futs[fut]
-            try:
-                p = fut.result()
-            except Exception as e:
-                p = {"ok": False, "reason": type(e).__name__}
-            if not p.get("ok") and p.get("reason", "").split(":")[0] in (
-                    "TimeoutError", "HTTPError", "URLError", "segment_decode_failed"):
+    # 用守护线程 + 总时长上限并发实测：个别源会长时间不返回，不能让整轮更新卡死
+    pending = collections.deque(to_probe)
+    lock = threading.Lock()
+    deadline = time.time() + PROBE_BUDGET_SEC
+    state = {"done": 0}
+
+    def worker():
+        while True:
+            with lock:
+                if not pending or time.time() > deadline:
+                    return
+                it = pending.popleft()
+            p = probe_url(it["url"])
+            # 基线线路失败后再给一次机会；上游候选只测一次，避免无效链接拖慢整轮
+            if (not p.get("ok") and it["source"] in ("local", "local_all", "interface")
+                    and p.get("reason", "").split(":")[0] in (
+                        "TimeoutError", "HTTPError", "URLError", "segment_decode_failed")):
                 time.sleep(0.25)
                 p = probe_url(it["url"])
-            it["probe"] = p
-            if p.get("ok"):
-                ok_items.append(it)
-            else:
-                fail_reasons[p.get("reason", "unknown").split(":")[0]] += 1
-            done += 1
-            if done % 200 == 0:
+            with lock:
+                it["probe"] = p
+                if p.get("ok"):
+                    ok_items.append(it)
+                else:
+                    fail_reasons[p.get("reason", "unknown").split(":")[0]] += 1
+                state["done"] += 1
+                done = state["done"]
+            if done % 50 == 0:
                 log("实测进度 %d/%d，通过 %d" % (done, len(to_probe), len(ok_items)))
+
+    workers = [threading.Thread(target=worker, daemon=True)
+               for _ in range(min(PROBE_WORKERS, len(to_probe)))]
+    for t in workers:
+        t.start()
+    for t in workers:
+        t.join(max(0.0, deadline - time.time()) + 5)
+    with lock:
+        ok_items = list(ok_items)
+        stuck = [it for it in to_probe if "probe" not in it]
+    for it in stuck:
+        it["probe"] = {"ok": False, "reason": "probe_deadline", "codec": "", "width": 0,
+                       "height": 0, "elapsed": 0.0, "seg_hash": "", "final_url": it["url"]}
+        fail_reasons["probe_deadline"] += 1
+    if stuck:
+        log("实测超时：%d 条未在 %d 秒内返回，按不可用处理（不影响其余线路）" % (
+            len(stuck), PROBE_BUDGET_SEC))
 
     hash_names = collections.defaultdict(set)
     for it in ok_items:
@@ -715,7 +819,7 @@ def main():
         "updated_at": now.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "updated_at_cn": updated_cn,
         "run_mode": "local-daily-schedule",
-        "sources": SOURCES,
+        "sources": SOURCES + UPSTREAM,
         "fetched": fetch_stats,
         "probed": len(to_probe),
         "channels": len(selected),
