@@ -52,6 +52,17 @@ UPSTREAM = [
     ("up_mytvb", "https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/output/channels.m3u8"),
     ("up_freetv", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
 ]
+# 上游用英文频道名时映射到本列表的中文频道名，保证同一频道不会重复出现
+UPSTREAM_ALIAS = {
+    "PHOENIXCHINESECHANNEL": "凤凰卫视中文台",
+    "PHOENIXINFONEWSCHANNEL": "凤凰卫视资讯台",
+    "JADE": "翡翠台",
+    "TVBJADE": "翡翠台",
+    "PEARL": "明珠台",
+    "TVBPEARL": "明珠台",
+    "TVBPLUS": "TVB Plus",
+    "TVBNEWS": "无线新闻台",
+}
 # Free-TV 为全球大列表（2000+ 条），只保留中文相关频道，避免无关候选拖慢实测
 UPSTREAM_TARGET = re.compile(
     r"CCTV|CGTN|央视|凤凰|鳳凰|Phoenix|翡翠|Jade|明珠|Pearl|无线|無綫|TVB|RTHK|港台|"
@@ -642,6 +653,9 @@ def main():
             continue
         upstream_total += 1
         c = canon_name(it["name"])
+        if c in UPSTREAM_ALIAS:
+            it["name"] = UPSTREAM_ALIAS[c]
+            c = canon_name(it["name"])
         if c in base_names:
             it["name"] = base_names[c]
             it["canon"] = c
