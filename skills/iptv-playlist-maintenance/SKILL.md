@@ -33,6 +33,7 @@ description: "本机每日更新并推送 IPTV-24h 播放列表：源检测、�
 | 历史交付文档（非脚本更新） | 根目录 `IPTV直播源检测明细.xlsx`、`IPTV源整理报告.html` |
 | Skill 自带脚本备份 | 本目录 `scripts\`（与仓库主脚本保持一致） |
 | 深搜补充源种子 | `IPTV-24h\seeds\extra.m3u`（2026-12-30 深搜实测通过线路，作为基线每轮复测） |
+| 更新日志 | `IPTV-24h\CHANGELOG.md`（每次运行自动追加：规模、必需频道、新增/消失频道），README 顶部统计块同步更新；GitHub Release 说明从该文件摘取 |
 | 每轮上游候选源 | `local_update.py` 的 `UPSTREAM`：iptv-org cn/hk/mo/tw、MyTVB-live-sources、Free-TV、vbskycn/iptv、suxuang/myIPTV（后两者为 2026-12-30 深搜筛出，suxuang 每轮限 400 条） |
 
 订阅链接（给播放器/其他设备）：
