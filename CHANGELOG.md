@@ -3,6 +3,13 @@
 每次自动更新后由 `local_update.py` 自动追加（最新在最上方），GitHub Release 说明从本文件摘取。
 
 <!-- ENTRIES -->
+## 2027-01-01 03:00 北京时间
+
+- 规模：频道 911 ｜ 线路 1042（公网 504 / 内网 407）
+- 必需频道：31/41 正常（内网未测 3）；缺失：CCTV-16 奥林匹克、凤凰卫视中文台、凤凰卫视资讯台、无线新闻台、港台电视31、港台电视32、广东经济科教
+- 新增频道（34）：CCTV-14 HD、CCTV-17 HD、CCTV-6 HD、CCTV-8K HD、CCTV-Billiards、CCTV-Culture of Quality SD、CCTV-Golf & Tennis、CCTV-Health、CCTV-Nostalgia Theater、CCTV-Storm Football、CCTV-Storm Music、CCTV-Storm Theater、CCTV-The First Theater、CCTV-Weapon & Technology、CCTV-Women's Fashion SD、CCTV-World Geography SD、CGNTV Chinese、Chuxiong News Channel、Hunan Entertainment Channel、Hunan Politics & Law Channel等 34 个
+- 消失频道（8）：RT DE（德语）、RTV HB Ⓢ、TV5 Finland、TV Alsace、TV Alsace International、港台电视31、港台电视32、鱼嘴
+
 ## 2026-12-31 03:00 北京时间
 
 - 规模：频道 885 ｜ 线路 973（公网 470 / 内网 415）
