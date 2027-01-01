@@ -3,6 +3,13 @@
 每次自动更新后由 `local_update.py` 自动追加（最新在最上方），GitHub Release 说明从本文件摘取。
 
 <!-- ENTRIES -->
+## 2027-01-02 03:00 北京时间
+
+- 规模：频道 896 ｜ 线路 1009（公网 479 / 内网 417）
+- 必需频道：31/41 正常（内网未测 3）；缺失：CCTV-16 奥林匹克、凤凰卫视中文台、凤凰卫视资讯台、无线新闻台、港台电视31、港台电视32、广东经济科教
+- 新增频道（6）：Beijing Satellite TV HD、RT DE（德语）、东森美洲卫视、天祝综合、央视台球、央视文化精品
+- 消失频道（21）：Anhui TV、Changsha News Channel、Chuxiong News Channel、Hunan Entertainment Channel、Jim、NTD TV Asia-Pacific、Pet Club TV、Radio Norba Tv、RT Arabic（阿语）、RT News（英语国际）、Star TV、Supreme Master TV、Tele8 Tv、TTV News、ViuTV、云南卫视、四川卫视、来宾综合、辽宁卫视、青川综合等 21 个
+
 ## 2027-01-01 03:00 北京时间
 
 - 规模：频道 911 ｜ 线路 1042（公网 504 / 内网 407）
