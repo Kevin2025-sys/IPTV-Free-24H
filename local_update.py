@@ -36,17 +36,16 @@ ROOT = Path(__file__).resolve().parent
 LOG_DIR = ROOT / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
-INTERFACE_URL = os.environ.get("IPTV_INTERFACE_URL", "http://192.168.3.60:1905/interface.m3u")
 REPO_RAW = "https://raw.githubusercontent.com/Kevin2025-sys/IPTV-Free-24H/main"
 SEEDS = ROOT / "seeds" / "extra.m3u"
+# 内网订阅源（192.168.3.60）已按要求取消：清单只保留公网可直接播放的线路
 SOURCES = [
     ("local", str(ROOT / "playlist.m3u")),
     ("local_all", str(ROOT / "playlist_all.m3u")),
     ("seeds", str(SEEDS)),
-    ("interface", INTERFACE_URL),
 ]
 # 基线来源（参与频道名归并与失败重试）；其余为每轮候选
-BASELINE_TAGS = ("local", "local_all", "seeds", "interface")
+BASELINE_TAGS = ("local", "local_all", "seeds")
 # 每轮追加的公开上游候选源：只补充候选，全部照常实测，失败不影响本轮
 # 第三项为该源每轮最多取多少条（0 表示不限制），用于控制实测耗时
 UPSTREAM = [
@@ -81,7 +80,6 @@ PROBE_WORKERS = 40
 PROBE_BUDGET_SEC = 1500
 # 与本机另一台电脑同时更新导致分叉时置位：本轮只更新本地文件，不向远端推送
 PUSH_BLOCKED = False
-INTERFACE_HOST = (urllib.parse.urlparse(INTERFACE_URL).hostname or "").lower()
 
 # 只保留本轮实测通过线路；拒绝回环/本机地址；内网订阅源地址按配置保留并标注
 BAD_HOSTS = {"epg.pw", "jdshipin", "freetv.fun", "163189.xyz", "files4.ott.pm"}
@@ -169,16 +167,9 @@ def log(msg):
 
 
 def is_lan(url):
+    """内网/回环地址一律不收录：清单需在任意终端直接播放。"""
     host = urllib.parse.urlparse(url).hostname or ""
     return host.startswith(("192.168.", "10.", "127.", "169.254.")) or host == "localhost"
-
-
-def is_allowed_lan(url):
-    """仅允许配置的订阅源主机；禁止回环/本机地址。"""
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
-    if host in ("127.0.0.1", "localhost", "0.0.0.0", "::1") or host.startswith(("10.", "169.254.")):
-        return False
-    return host == INTERFACE_HOST
 
 
 def is_bad_url(url):
@@ -302,8 +293,8 @@ def probe_url(url, depth=0):
     if is_bad_url(url):
         res["reason"] = "bad_host_or_asset"
         return res
-    if is_lan(url) and not is_allowed_lan(url):
-        res["reason"] = "local_host"
+    if is_lan(url):
+        res["reason"] = "lan_excluded"
         return res
     try:
         status, headers, data, final_url = http_get(
@@ -314,7 +305,7 @@ def probe_url(url, depth=0):
         if status != 200 or not data:
             res["reason"] = "http_%s" % status
             return res
-        if is_bad_url(final_url) or (is_lan(final_url) and not is_allowed_lan(final_url)):
+        if is_bad_url(final_url) or is_lan(final_url):
             res["reason"] = "redirect_to_bad"
             return res
 
@@ -469,13 +460,22 @@ def group_key(g):
     return (GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER), g)
 
 
-def line_rank(item):
-    """同一频道多条线路时的优先级：公网优先，实测快、分辨率高优先。"""
+def quality_rank(item):
+    """体验优先的打分（越小越好）：可播放 > 速度 > 清晰度；响应超过 8 秒的线路大幅降权。"""
     p = item["probe"]
+    h = p.get("height", 0) or 0
+    e = p.get("elapsed", 99) or 99
+    speed = 0 if e <= 2 else 1 if e <= 4 else 2 if e <= 8 else 3
+    res = 0 if h >= 1080 else 1 if h >= 720 else 2 if h >= 480 else 3
+    return res + speed + (5 if speed >= 3 else 0)
+
+
+def line_rank(item):
+    """同一频道多条线路的优先级：公网 > 体验分（速度/清晰度）> 实测耗时 > 地址。"""
     return (
         1 if is_lan(item["url"]) else 0,
-        -(p.get("width", 0) * p.get("height", 0)),
-        p.get("elapsed", 99),
+        quality_rank(item),
+        item["probe"].get("elapsed", 99),
         item["url"],
     )
 
@@ -603,6 +603,11 @@ def git_push(updated_cn):
 
 
 README_STATS_RE = re.compile(r"<!-- STATS -->.*?<!-- /STATS -->", re.S)
+README_HISTORY_RE = re.compile(r"<!-- HISTORY -->.*?<!-- /HISTORY -->", re.S)
+HISTORY_HEAD = ("\n\n## 更新记录（自动维护，最近 10 次）\n\n"
+                "| 更新时间 | 频道 | 线路 | 必需 | 新增频道 | 消失频道 |\n"
+                "|---|---:|---:|---:|---|---|\n"
+                "<!-- HISTORY -->\n<!-- /HISTORY -->\n")
 CHANGELOG_MARK = "<!-- ENTRIES -->"
 
 
@@ -614,22 +619,31 @@ def _brief(names, limit=20):
 
 
 def update_docs(updated_cn, channels, lines, pub, lan, req_ok, req_unver, missing, added, removed):
-    """把本轮结果写进 README 统计块与 CHANGELOG，便于在 GitHub 上直接查看更新日志。"""
-    stats = "最近自动更新：%s ｜ 频道 %d 个 ｜ 线路 %d 条（公网 %d / 内网 %d） ｜ 必需频道 %d/%d" % (
-        updated_cn, channels, lines, pub, lan, req_ok, len(REQUIRED))
+    """把本轮结果写进 README（统计块 + 更新记录表）与 CHANGELOG，便于在 GitHub 上直接查看。"""
+    stats = "最近自动更新：%s ｜ 频道 %d 个 ｜ 线路 %d 条 ｜ 必需频道 %d/%d" % (
+        updated_cn, channels, lines, req_ok, len(REQUIRED))
+    row = "| %s | %d | %d | %d/%d | %s | %s |" % (
+        updated_cn, channels, lines, req_ok, len(REQUIRED), _brief(added, 3), _brief(removed, 3))
     try:
         p = ROOT / "README.md"
         text = p.read_text(encoding="utf-8")
-        new = README_STATS_RE.sub("<!-- STATS -->%s<!-- /STATS -->" % stats, text)
-        if new != text:
-            p.write_text(new, encoding="utf-8")
-    except OSError as e:
-        log("更新 README 统计失败: %s" % e)
+        text = README_STATS_RE.sub("<!-- STATS -->%s<!-- /STATS -->" % stats, text, count=1)
+        if "<!-- HISTORY -->" not in text:
+            m = README_STATS_RE.search(text)
+            text = (text[:m.end()] + HISTORY_HEAD + text[m.end():]) if m else (text + HISTORY_HEAD)
+        block = README_HISTORY_RE.search(text).group(0)
+        rows = [l for l in block.splitlines() if l.startswith("| 20")]
+        rows = [r for r in rows if not r.startswith("| %s " % updated_cn)]
+        new_block = "<!-- HISTORY -->\n" + "\n".join([row] + rows[:9]) + "\n<!-- /HISTORY -->"
+        text = README_HISTORY_RE.sub(new_block, text, count=1)
+        p.write_text(text, encoding="utf-8")
+    except (OSError, AttributeError) as e:
+        log("更新 README 失败: %s" % e)
 
     entry = ["## %s" % updated_cn, "",
-             "- 规模：频道 %d ｜ 线路 %d（公网 %d / 内网 %d）" % (channels, lines, pub, lan),
-             "- 必需频道：%d/%d 正常（内网未测 %d）%s" % (
-                 req_ok, len(REQUIRED), req_unver,
+             "- 规模：频道 %d ｜ 线路 %d（均为公网实测通过线路）" % (channels, lines),
+             "- 必需频道：%d/%d 正常%s" % (
+                 req_ok, len(REQUIRED),
                  ("；缺失：" + "、".join(missing)) if missing else ""),
              "- 新增频道（%d）：%s" % (len(added), _brief(added)),
              "- 消失频道（%d）：%s" % (len(removed), _brief(removed)),
@@ -660,7 +674,6 @@ def main():
 
     candidates = []
     fetch_stats = {}
-    lan_reachable = False
     for tag, url, cap in [(t, u, 0) for t, u in SOURCES] + UPSTREAM:
         try:
             if str(url).startswith("http"):
@@ -683,15 +696,10 @@ def main():
                 parsed = parsed[:cap]
             candidates.extend(parsed)
             fetch_stats[tag] = len(parsed)
-            if tag == "interface":
-                lan_reachable = True
             log("拉取 %s: %d 条" % (tag, len(parsed)))
         except Exception as e:
             fetch_stats[tag] = 0
             log("拉取 %s 失败: %s" % (tag, e))
-    log("内网订阅源（%s）本轮%s，内网线路将%s" % (
-        INTERFACE_HOST, "可达" if lan_reachable else "不可达",
-        "正常实测" if lan_reachable else "跳过实测并原样保留（由局域网内设备自行验证）"))
     if not candidates:
         log("未获取到任何候选（本地基线与内网源均不可用），本轮中止，原播放列表保持不变")
         return 4
@@ -757,18 +765,10 @@ def main():
     if skipped_non_ascii:
         log("跳过非 ASCII 地址 %d 条" % skipped_non_ascii)
     lan_skipped = 0
-    to_probe = []
-    for it in by_url.values():
-        if is_lan(it["url"]) and not lan_reachable:
-            # 本机不在该局域网：不探测、不剔除，原样保留并标注内网，交由局域网内设备验证
-            it["probe"] = {"ok": True, "reason": "lan_skipped", "codec": "", "width": 0,
-                           "height": 0, "elapsed": 0.0, "seg_hash": "", "final_url": it["url"]}
-            lan_skipped += 1
-        else:
-            to_probe.append(it)
-    log("待实测候选 %d 条，内网线路 %d 条跳过实测" % (len(to_probe), lan_skipped))
+    to_probe = list(by_url.values())
+    log("待实测候选 %d 条（内网/回环地址已全部剔除，不再进入清单）" % len(to_probe))
 
-    ok_items = [it for it in by_url.values() if it.get("probe", {}).get("reason") == "lan_skipped"]
+    ok_items = []
     fail_reasons = collections.Counter()
     # 用守护线程 + 总时长上限并发实测：个别源会长时间不返回，不能让整轮更新卡死
     pending = collections.deque(to_probe)
@@ -916,7 +916,6 @@ def main():
         "groups": dict(group_counts),
         "fail_reasons": dict(fail_reasons.most_common(12)),
         "lan_skipped": lan_skipped,
-        "lan_reachable": lan_reachable,
         "required_total": len(REQUIRED),
         "required_ok": len(REQUIRED) - len(missing) - req_unverified,
         "required_unverified": req_unverified,
@@ -937,16 +936,13 @@ def main():
     status = [
         "# IPTV-24h 运行状态", "",
         "- 最近检测：%s" % updated_cn,
-        "- 本次结果：频道 **%d** 个 ｜ 线路 **%d** 条（公网 %d，内网标注 %d）" % (
-            len(selected), len(all_lines), pub_count, lan_count),
-        "- 必需清单：**%d** 项，正常 **%d** 项%s，缺失 **%d** 项" % (
-            len(REQUIRED), len(REQUIRED) - len(missing) - req_unverified,
-            ("，内网未测 **%d** 项" % req_unverified) if req_unverified else "", len(missing)),
+        "- 本次结果：频道 **%d** 个 ｜ 线路 **%d** 条（均为公网线路）" % (
+            len(selected), len(all_lines)),
+        "- 必需清单：**%d** 项，正常 **%d** 项，缺失 **%d** 项" % (
+            len(REQUIRED), len(REQUIRED) - len(missing) - req_unverified, len(missing)),
         "- 运行方式：本机每日定时更新脚本 local_update.py，仅输出本轮实测通过的线路，更新后自动推送 GitHub",
-        "- 内网线路：本轮共 **%d** 条%s。" % (
-            lan_skipped, "，本机不在该局域网，已跳过实测并原样保留（公网线路正常实测校验）" if lan_skipped else
-            "，已随公网线路一并实测"),
-        "- 说明：标注 `【内网】` / `x-origin=\"LAN\"` 的线路指向订阅源所在局域网地址，仅局域网内可播放；公网线路可在任意网络播放。",
+        "- 内网源：已按用户要求取消，`192.168.*` / `10.*` / 回环地址不再合并进清单。",
+        "- 实测优先级：可播放（ffprobe 可解码 + 首帧非占位）> 响应速度 > 分辨率清晰度。",
         "", "> 本文件由 local_update.py 自动生成，检查清单逐个列出全部频道的实测状态。",
         "", "## 分组统计", "", "| 分组 | 频道数 |", "|---|---:|",
     ]
