@@ -74,6 +74,11 @@ powershell -ExecutionPolicy Bypass -File .\install_daily_task.ps1
 - 中继源码位于 `gdtv_cloud/`（Node.js 20 FunctionWeb，无第三方依赖，部署在 Trae deployment 公开站点 `gdtv-relay`）：服务端用官方前端 WASM 签名器 → `getParam` → 官方 WebSocket 获取 `wsnode` → 完成同源 `OPTIONS` 预检（携带 `acw_tc` Cookie）后调用频道接口换取最新 `play_token`，再拉取官方 m3u8 并以 `200` 返回（不返回 302，避免播放器缓存短效地址）；token 缓存 60 秒、上游 403 自动强制刷新重试；m3u8 内分片由官方 CDN 直接提供给播放器。
 - 接口：`/health`、`/gdtv/channels.json`、`/gdtv/playlist.m3u`、`/gdtv/<code或pk>.m3u8`。
 
+### 2027-01-02 临时状态说明
+
+- 广东台公网中继 `gdtv-relay` 本身正常（`/health` 返回 17 个频道），但其指向的官方 CDN `tx-zjlizhi.gdtv.cn`（171.105.26.57）在本机网络 TCP 不可达，广东珠江/体育/新闻/民生/影视/少儿/大湾区等线路本轮实测失败，已自动下架，网络恢复后每日更新会自动回归。
+- 同期尝试的第三方替补（`jdshipin` 中转、`107.150.60.122`）未能通过抽帧核验，按“不收录未验证线路”原则未加入。
+
 ### 每次更新做什么
 
 1. **先同步远端**：`git fetch origin main` 后仅允许快进合并；若本机与远端已分叉（另一台电脑同时更新），本轮直接中止，避免播放列表版本混乱；
