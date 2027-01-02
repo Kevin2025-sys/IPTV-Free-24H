@@ -792,6 +792,13 @@ def main():
                     return
                 it = pending.popleft()
             p = probe_url(it["url"])
+            # 中继域名（traesite.cn）偶发不可达，多给两次机会，避免广东台被误判失效
+            if not p.get("ok") and "traesite.cn" in it["url"]:
+                for _ in range(2):
+                    time.sleep(3)
+                    p = probe_url(it["url"])
+                    if p.get("ok"):
+                        break
             # 基线线路失败后再给一次机会；上游候选只测一次，避免无效链接拖慢整轮
             if (not p.get("ok") and it["source"] in BASELINE_TAGS
                     and p.get("reason", "").split(":")[0] in (
