@@ -4,13 +4,14 @@
 更新方式：**本地电脑运行更新脚本 → 自动提交并推送到 GitHub**（不使用 GitHub Actions）。  
 说明：项目目录与文档名称统一为 `IPTV-24h`；GitHub 仓库名与 Raw 订阅地址保持原样，以确保原订阅链接继续有效。
 
-<!-- STATS -->最近自动更新：2027-01-02 18:35 北京时间 ｜ 频道 495 个 ｜ 线路 559 条 ｜ 必需频道 26/41<!-- /STATS -->
+<!-- STATS -->最近自动更新：2027-01-02 18:49 北京时间 ｜ 频道 494 个 ｜ 线路 544 条 ｜ 必需频道 26/41<!-- /STATS -->
 
 ## 更新记录（自动维护，最近 10 次）
 
 | 更新时间 | 频道 | 线路 | 必需 | 新增频道 | 消失频道 |
 |---|---:|---:|---:|---|---|
 <!-- HISTORY -->
+| 2027-01-02 18:49 北京时间 | 494 | 544 | 26/41 | Astro 欢喜台、Discovery Asia Taiwan | BRTV Kaku Childrens Channel、东森美洲卫视、海峡卫视 |
 | 2027-01-02 18:35 北京时间 | 495 | 559 | 26/41 | Good TV (Taiwan)、RT Arabic（阿语）、RT Balkan （塞尔维亚语）等 13 个 | Astro 欢喜台、RT Français（法语）、TVBS-Asia |
 | 2027-01-02 18:22 北京时间 | 485 | 528 | 26/41 | Changsha News Channel、Chuxiong News Channel、NTD TV Asia-Pacific等 7 个 | Astra、Good 2、Good TV (Taiwan)等 7 个 |
 | 2027-01-02 16:39 北京时间 | 485 | 526 | 27/41 | BRTV Kaku Childrens Channel、Good TV (Taiwan)、TVBS-Asia等 4 个 | Hunan Politics & Law Channel、RT DE（德语）、RT Français（法语）等 15 个 |
