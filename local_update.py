@@ -774,10 +774,27 @@ def main():
     if skipped_non_ascii:
         log("跳过非 ASCII 地址 %d 条" % skipped_non_ascii)
     lan_skipped = 0
-    to_probe = list(by_url.values())
-    log("待实测候选 %d 条（内网/回环地址已全部剔除，不再进入清单）" % len(to_probe))
+    all_items = list(by_url.values())
+    # 中继域名对并发敏感：单独低并发实测（每条最多 3 次），避免整轮 40 并发把中继打满导致误判
+    relay_items = [it for it in all_items if "traesite.cn" in it["url"]]
+    to_probe = [it for it in all_items if "traesite.cn" not in it["url"]]
+    log("待实测候选 %d 条（中继线路 %d 条单独低并发实测；内网/回环地址已全部剔除）" % (
+        len(all_items), len(relay_items)))
 
     ok_items = []
+    for it in relay_items:
+        p = probe_url(it["url"])
+        tries = 1
+        while not p.get("ok") and tries < 3:
+            tries += 1
+            time.sleep(4)
+            p = probe_url(it["url"])
+        it["probe"] = p
+        if p.get("ok"):
+            ok_items.append(it)
+    if relay_items:
+        log("中继线路实测完成：通过 %d/%d" % (
+            sum(1 for it in relay_items if it["probe"].get("ok")), len(relay_items)))
     fail_reasons = collections.Counter()
     # 用守护线程 + 总时长上限并发实测：个别源会长时间不返回，不能让整轮更新卡死
     pending = collections.deque(to_probe)
