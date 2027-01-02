@@ -3,6 +3,13 @@
 每次自动更新后由 `local_update.py` 自动追加（最新在最上方），GitHub Release 说明从本文件摘取。
 
 <!-- ENTRIES -->
+## 2027-01-02 16:30 北京时间
+
+- 规模：频道 496 ｜ 线路 539（均为公网实测通过线路）
+- 必需频道：33/41 正常；缺失：CCTV-16 奥林匹克、凤凰卫视中文台、凤凰卫视资讯台、凤凰卫视香港台、无线新闻台、澳门澳视澳门、广东经济科教、广州新闻
+- 新增频道（17）：Anhui TV、CCTV16、Good 2、Hunan Entertainment Channel、Pet Club TV、RT Arabic（阿语）、RT News（英语国际）、Supreme Master TV、TTV News、ViuTV、津南一套、港台电视31、港台电视32、湖南卫视、辽宁卫视、韩国EBS少儿、音乐欣赏
+- 消失频道（417）：【内网】ACCDN、Beijing Satellite TV HD、【内网】Bloomberg TV Asia、【内网】Bloomberg TV Europe、【内网】Bloomberg TV US、BRTV Kaku Childrens Channel、【内网】CETV1、【内网】CETV2、【内网】CETV4、【内网】CNA、【内网】CQTV新闻、【内网】Documentary+、【内网】FashionTV Paris L'Original、【内网】FIFA+、【内网】FloRacing、【内网】France 24 English、【内网】France 24 Français、【内网】Gusto TV、【内网】InTravel、【内网】Mediaset Italia等 417 个
+
 ## 2027-01-02 03:00 北京时间
 
 - 规模：频道 896 ｜ 线路 1009（公网 479 / 内网 417）
