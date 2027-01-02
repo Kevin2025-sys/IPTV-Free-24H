@@ -79,7 +79,37 @@ https://idclive.hljtv.com:4430/live/hljws_own.m3u8
 https://idclive.hljtv.com:4430/live/hljwy_hd.m3u8
 #EXTINF:-1 tvg-name="黑龙江都市" tvg-logo="" group-title="地方频道",黑龙江都市
 https://idclive.hljtv.com:4430/live/dushi_hd.m3u8
-#EXTINF:-1 tvg-name="湖南卫视" tvg-logo="" group-title="卫视频道",湖南卫视
-http://38.75.136.137:98/gslb/dsdqpub/hnwshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="浙江卫视" tvg-logo="" group-title="卫视频道",浙江卫视
-http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="广东卫视" tvg-logo="" group-title="广东频道",广东卫视
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdws.m3u8
+#EXTINF:-1 tvg-name="广东珠江" tvg-logo="" group-title="广东频道",广东珠江
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdzj.m3u8
+#EXTINF:-1 tvg-name="广东新闻" tvg-logo="" group-title="广东频道",广东新闻
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/xwpd.m3u8
+#EXTINF:-1 tvg-name="广东民生" tvg-logo="" group-title="广东频道",广东民生
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdgg.m3u8
+#EXTINF:-1 tvg-name="广东体育" tvg-logo="" group-title="广东频道",广东体育
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdty.m3u8
+#EXTINF:-1 tvg-name="大湾区卫视" tvg-logo="" group-title="广东频道",大湾区卫视
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/nfws.m3u8
+#EXTINF:-1 tvg-name="大湾区卫视（海外版）" tvg-logo="" group-title="广东频道",大湾区卫视（海外版）
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdgj.m3u8
+#EXTINF:-1 tvg-name="广东影视" tvg-logo="" group-title="广东频道",广东影视
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdys.m3u8
+#EXTINF:-1 tvg-name="广东4K超高清" tvg-logo="" group-title="广东频道",广东4K超高清
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdzy.m3u8
+#EXTINF:-1 tvg-name="广东少儿" tvg-logo="" group-title="广东频道",广东少儿
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/gdse.m3u8
+#EXTINF:-1 tvg-name="嘉佳卡通" tvg-logo="" group-title="广东频道",嘉佳卡通
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/jjkt.m3u8
+#EXTINF:-1 tvg-name="岭南戏曲" tvg-logo="" group-title="广东频道",岭南戏曲
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/lnxq.m3u8
+#EXTINF:-1 tvg-name="广东移动" tvg-logo="" group-title="广东频道",广东移动
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/ydpd.m3u8
+#EXTINF:-1 tvg-name="广东台经典剧" tvg-logo="" group-title="广东频道",广东台经典剧
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/lizhi.m3u8
+#EXTINF:-1 tvg-name="广东台纪录片" tvg-logo="" group-title="广东频道",广东台纪录片
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/jilupian.m3u8
+#EXTINF:-1 tvg-name="广东台健康" tvg-logo="" group-title="广东频道",广东台健康
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/health.m3u8
+#EXTINF:-1 tvg-name="GRTN生活" tvg-logo="" group-title="广东频道",GRTN生活
+http://37rgxrlbwv370sk6f1s.traesite.cn/gdtv/life.m3u8

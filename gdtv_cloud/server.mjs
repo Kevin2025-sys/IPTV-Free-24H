@@ -37,6 +37,55 @@ function m3uForAll(base) {
   return lines.join('\n') + '\n';
 }
 
+const SEG_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+
+// 官方 CDN 对部分网络不可达：把清单内的分片/密钥地址改写为经由本中继转发，
+// 客户端只需访问中继域名即可播放（中继出口能访问官方 CDN）。
+function proxyPlaylist(txt, base) {
+  // 始终使用 https 的分片地址，避免 https 播放器拦截混合内容
+  const segBase = base.replace(/^http:\/\//i, 'https://');
+  const wrap = (abs) => `${segBase}/gdtv/seg?u=${encodeURIComponent(abs)}`;
+  const abs = (ref) => {
+    try {
+      return new URL(ref, 'https://tx-zjlizhi.gdtv.cn/').toString();
+    } catch {
+      return ref;
+    }
+  };
+  return txt.split('\n').map((line) => {
+    const t = line.trim();
+    if (!t) return line;
+    if (t.startsWith('#')) {
+      return line.replace(/URI="([^"]+)"/g, (m, p1) => `URI="${wrap(abs(p1))}"`);
+    }
+    return wrap(abs(t));
+  }).join('\n');
+}
+
+async function proxySegment(req, res, cors, target, isHead) {
+  const upstream = await fetch(target, {
+    headers: { 'User-Agent': SEG_UA, Referer: 'https://www.gdtv.cn/' },
+    redirect: 'follow',
+  });
+  if (!upstream.ok) {
+    res.writeHead(upstream.status, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(isHead ? undefined : 'segment upstream ' + upstream.status);
+    return;
+  }
+  const ct = upstream.headers.get('content-type') || (/\.m4s(\?|$)/.test(target) ? 'video/iso.segment' : 'video/mp2t');
+  res.writeHead(200, {
+    ...cors,
+    'Content-Type': ct,
+    'Cache-Control': 'public, max-age=6',
+  });
+  if (isHead) {
+    res.end();
+    return;
+  }
+  const buf = Buffer.from(await upstream.arrayBuffer());
+  res.end(buf);
+}
+
 async function getPlaylistShared(ch) {
   const key = ch.code;
   if (PLAYLIST_INFLIGHT.has(key)) return PLAYLIST_INFLIGHT.get(key);
@@ -108,6 +157,45 @@ const server = http.createServer(async (req, res) => {
       }
       return;
     }
+    if (u.pathname === '/hls') {
+      const target = u.searchParams.get('u') || '';
+      if (!/^https?:\/\/[^\s]+$/i.test(target)) {
+        res.writeHead(400, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(isHead ? undefined : 'bad url');
+        return;
+      }
+      try {
+        const up = await fetch(target, { headers: { 'User-Agent': SEG_UA, Referer: 'https://www.gdtv.cn/' }, redirect: 'follow' });
+        if (!up.ok) throw new Error('upstream ' + up.status);
+        const txt = await up.text();
+        const body = txt.trimStart().startsWith('#EXTM3U') ? proxyPlaylist(txt, base) : txt;
+        res.writeHead(200, { ...cors, 'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(isHead ? undefined : body);
+      } catch (e) {
+        log('hls fail', target.slice(0, 80), e && e.message ? e.message : String(e));
+        res.writeHead(502, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(isHead ? undefined : 'hls proxy failed');
+      }
+      return;
+    }
+    if (u.pathname === '/gdtv/seg') {
+      const target = u.searchParams.get('u') || '';
+      if (!/^https?:\/\/[^\s]+$/i.test(target)) {
+        res.writeHead(400, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(isHead ? undefined : 'bad url');
+        return;
+      }
+      try {
+        await proxySegment(req, res, cors, target, isHead);
+      } catch (e) {
+        log('segment fail', target.slice(0, 80), e && e.message ? e.message : String(e));
+        if (!res.headersSent) {
+          res.writeHead(502, { ...cors, 'Content-Type': 'text/plain; charset=utf-8' });
+        }
+        res.end(isHead ? undefined : 'segment proxy failed');
+      }
+      return;
+    }
     const m = u.pathname.match(/^\/gdtv\/([a-z0-9_]+)\.m3u8$/i);
     if (m) {
       const ch = lookupChannel(m[1]);
@@ -118,12 +206,13 @@ const server = http.createServer(async (req, res) => {
       }
       try {
         const txt = await getPlaylistShared(ch);
+        const body = proxyPlaylist(txt, base);
         res.writeHead(200, {
           ...cors,
           'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
           'Cache-Control': 'no-store, max-age=0',
         });
-        res.end(isHead ? undefined : txt);
+        res.end(isHead ? undefined : body);
       } catch (e) {
         log('playlist fail', ch.code, e && e.message ? e.message : String(e));
         res.writeHead(502, { ...cors, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
