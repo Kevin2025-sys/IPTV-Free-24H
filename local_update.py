@@ -115,6 +115,8 @@ REQUIRED_ALIAS = {
     "广东公共": ["广东民生"],
     "澳门澳视澳门": ["澳视澳门"],
     "凤凰卫视香港台": ["凤凰香港"],
+    "CCTV-16 奥林匹克": ["CCTV16", "CCTV-16"],
+    "CCTV-5+ 体育赛事": ["CCTV5+", "CCTV-5+"],
 }
 
 SSL_CTX = ssl.create_default_context()
@@ -486,8 +488,9 @@ def extinf_line(item, mark_lan=True):
         attrs.append('tvg-id="%s"' % item["tvg_id"])
     if item.get("tvg_name"):
         attrs.append('tvg-name="%s"' % item["tvg_name"])
-    if item.get("tvg_logo"):
-        attrs.append('tvg-logo="%s"' % item["tvg_logo"])
+    logo = item.get("tvg_logo") or ""
+    if logo and not is_lan(logo):
+        attrs.append('tvg-logo="%s"' % logo)
     attrs.append('group-title="%s"' % item["group"])
     lan = is_lan(item["url"])
     if lan:
@@ -622,8 +625,13 @@ def update_docs(updated_cn, channels, lines, pub, lan, req_ok, req_unver, missin
     """把本轮结果写进 README（统计块 + 更新记录表）与 CHANGELOG，便于在 GitHub 上直接查看。"""
     stats = "最近自动更新：%s ｜ 频道 %d 个 ｜ 线路 %d 条 ｜ 必需频道 %d/%d" % (
         updated_cn, channels, lines, req_ok, len(REQUIRED))
+    lan_removed = [n for n in removed if "【内网】" in n]
+    other_removed = [n for n in removed if "【内网】" not in n]
+    rem_text = _brief(other_removed, 3)
+    if lan_removed:
+        rem_text += ("；" if other_removed else "") + "内网源频道 %d 个（已取消）" % len(lan_removed)
     row = "| %s | %d | %d | %d/%d | %s | %s |" % (
-        updated_cn, channels, lines, req_ok, len(REQUIRED), _brief(added, 3), _brief(removed, 3))
+        updated_cn, channels, lines, req_ok, len(REQUIRED), _brief(added, 3), rem_text)
     try:
         p = ROOT / "README.md"
         text = p.read_text(encoding="utf-8")
@@ -646,7 +654,7 @@ def update_docs(updated_cn, channels, lines, pub, lan, req_ok, req_unver, missin
                  req_ok, len(REQUIRED),
                  ("；缺失：" + "、".join(missing)) if missing else ""),
              "- 新增频道（%d）：%s" % (len(added), _brief(added)),
-             "- 消失频道（%d）：%s" % (len(removed), _brief(removed)),
+             "- 消失频道（%d）：%s" % (len(removed), rem_text),
              ""]
     try:
         p = ROOT / "CHANGELOG.md"
@@ -689,7 +697,8 @@ def main():
             if tag.startswith("up_"):
                 # 上游频道名常带分辨率后缀与 [Geo-blocked] 等标注，去掉以保持与本列表命名一致
                 for it in parsed:
-                    name = re.sub(r"\s*\[[^\]]*\]", "", it["name"])
+                    name = re.sub(r"【(内网|公网|LAN)】", "", it["name"])
+                    name = re.sub(r"\s*\[[^\]]*\]", "", name)
                     name = re.sub(r"\s*[\(（]\d{3,4}[pPiI][\)）]\s*$", "", name).strip()
                     it["name"] = name or it["name"]
             if cap:
