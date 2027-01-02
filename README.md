@@ -4,13 +4,14 @@
 更新方式：**本地电脑运行更新脚本 → 自动提交并推送到 GitHub**（不使用 GitHub Actions）。  
 说明：项目目录与文档名称统一为 `IPTV-24h`；GitHub 仓库名与 Raw 订阅地址保持原样，以确保原订阅链接继续有效。
 
-<!-- STATS -->最近自动更新：2027-01-02 16:39 北京时间 ｜ 频道 485 个 ｜ 线路 526 条 ｜ 必需频道 27/41<!-- /STATS -->
+<!-- STATS -->最近自动更新：2027-01-02 18:22 北京时间 ｜ 频道 485 个 ｜ 线路 528 条 ｜ 必需频道 26/41<!-- /STATS -->
 
 ## 更新记录（自动维护，最近 10 次）
 
 | 更新时间 | 频道 | 线路 | 必需 | 新增频道 | 消失频道 |
 |---|---:|---:|---:|---|---|
 <!-- HISTORY -->
+| 2027-01-02 18:22 北京时间 | 485 | 528 | 26/41 | Changsha News Channel、Chuxiong News Channel、NTD TV Asia-Pacific等 7 个 | Astra、Good 2、Good TV (Taiwan)等 7 个 |
 | 2027-01-02 16:39 北京时间 | 485 | 526 | 27/41 | BRTV Kaku Childrens Channel、Good TV (Taiwan)、TVBS-Asia等 4 个 | Hunan Politics & Law Channel、RT DE（德语）、RT Français（法语）等 15 个 |
 | 2027-01-02 16:30 北京时间 | 496 | 539 | 33/41 | Anhui TV、CCTV16、Good 2 等 17 个 | 内网源频道 417 个（按要求取消） |
 <!-- /HISTORY -->
