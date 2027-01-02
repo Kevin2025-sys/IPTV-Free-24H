@@ -782,7 +782,11 @@ def main():
         len(all_items), len(relay_items)))
 
     ok_items = []
+    relay_deadline = time.time() + 420  # 中继整体最多等 7 分钟，避免域名不可达时整轮卡死
     for it in relay_items:
+        if time.time() > relay_deadline:
+            log("中继线路实测超时，剩余 %d 条按不可用处理" % len(relay_items))
+            break
         p = probe_url(it["url"])
         tries = 1
         while not p.get("ok") and tries < 3:
